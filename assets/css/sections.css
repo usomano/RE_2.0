@@ -1142,48 +1142,6 @@
 }
 
 /* ===================== */
-/* FIGURE LIGHTBOX       */
-/* ===================== */
-/* Figures are cut to the grid, so a big picture is only ever partly on show.
-   Clicking one lifts it out whole, over a ground of the page's own colour. */
-.blk-figure--auto img {
-    cursor: zoom-in;
-}
-
-.lightbox {
-    position: fixed;
-    inset: 0;
-    z-index: 200;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: var(--cell);
-    border: 0;
-    background: var(--bg);
-}
-
-.lightbox img {
-    max-width: 100%;
-    max-height: 100%;
-    object-fit: contain;
-}
-
-.lightbox__close {
-    position: absolute;
-    top: 1px;
-    right: 0;
-    width: calc(var(--cell) - 1px);
-    height: calc(var(--cell) - 1px);
-    border: 0;
-    background: var(--band);
-    color: var(--on-band);
-    font-family: var(--font-menu);
-    font-size: 18px;
-    line-height: 1;
-    cursor: pointer;
-}
-
-/* ===================== */
 /* DROPS MASTHEAD        */
 /* ===================== */
 /* The row under the header carries the publication's name — one row tall — on
@@ -1582,7 +1540,6 @@
     height: 100%;
     object-fit: cover;
     scroll-snap-align: start;
-    cursor: zoom-in;
 }
 
 .gallery-nav {

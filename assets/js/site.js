@@ -318,48 +318,6 @@
         sync();
     });
 
-    /* ---- Figure lightbox ----
-       Every figure is cut to a whole number of grid rows, so a tall image is
-       only ever partly on show. Clicking it lifts the whole thing out. */
-    const figures = document.querySelectorAll('.blk-figure--auto img, .gallery__item');
-
-    if (figures.length) {
-        let box = null;
-
-        const close = () => {
-            if (!box) return;
-            box.close();
-            box.remove();
-            box = null;
-        };
-
-        const open = (img) => {
-            close();
-            box = document.createElement('dialog');
-            box.className = 'lightbox';
-            const close_btn = document.createElement('button');
-            close_btn.className = 'lightbox__close';
-            close_btn.type = 'button';
-            close_btn.setAttribute('aria-label', 'Close');
-            close_btn.innerHTML = '&#215;';
-            const full = document.createElement('img');
-            full.src = img.currentSrc || img.src;
-            full.alt = img.alt;
-            box.append(close_btn, full);
-            document.body.appendChild(box);
-            box.showModal();
-            box.addEventListener('click', (e) => {
-                // the backdrop and the button close; the picture itself does not
-                if (e.target !== full) close();
-            });
-            box.addEventListener('close', close);
-        };
-
-        figures.forEach((img) => {
-            img.addEventListener('click', () => open(img));
-        });
-    }
-
     /* ---- Writing: one year at a time ----
        Every card is in the page; the band decides which year is on show, so the
        list works untouched without JS. The two halves of the timeline live on

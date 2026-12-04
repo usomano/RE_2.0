@@ -277,8 +277,6 @@ is whole without JS:
   not the document: the footer and the next-drop band are not part of the read.
 - **Reading time.** Counted at build time (`reading_minutes`, 200 wpm) from the
   copy that actually ships, and printed in the kicker — nothing shifts on load.
-- **The figure lightbox.** Figures are cut to whole grid rows, so clicking one
-  lifts it out whole in a `<dialog>` over the page colour.
 - **The byline.** The cell right after the reading column (`--read-end`)
   carries `authors` from `drops.json`, first name over surname. Three names
   still fit inside the square, so the row stays one cell tall — keep it that
