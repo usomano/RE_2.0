@@ -911,6 +911,35 @@
 .r-12x7 { height: calc(var(--cell) * 7 - 1px); }
 .r-7x4, .r-6x4, .r-4x4 { height: calc(var(--cell) * 4 - 1px); }
 
+/* ---- nCHANT #01: image frames follow whole grid modules ---- */
+/* The artwork is composed for each frame ratio; the frame never crops it.
+   16-column desktop: 12x6 / 4x6 / 7x7.
+   13-column desktop: 9x6 / 4x6 / 4x4.
+   Mobile: 11x6 for every figure. */
+.article .nchant-figure--wide,
+.article .nchant-figure--portrait {
+    height: calc(var(--cell) * 6 - 1px);
+}
+
+.article .nchant-figure--square {
+    height: calc(var(--cell) * 7 - 1px);
+}
+
+@media (min-width: 1350px) and (max-width: 1599px) {
+    .article .nchant-figure--square {
+        height: calc(var(--cell) * 4 - 1px);
+    }
+}
+
+@media (max-width: 768px) {
+    .article .nchant-figure--wide,
+    .article .nchant-figure--portrait,
+    .article .nchant-figure--square {
+        height: calc(var(--cell) * 6 - 1px);
+    }
+}
+
+
 /* A figure placed straight on the page grid (not inside a group) still needs
    its own 1px inset. */
 .article > .blk-figure,
