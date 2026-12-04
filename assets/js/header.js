@@ -148,6 +148,11 @@ document.addEventListener('DOMContentLoaded', () => {
      menu.setAttribute('aria-expanded','false'); panel.dataset.open='false';
    }
  });
+ document.addEventListener('keydown',event=>{
+   if(event.key==='Escape'&&menu.getAttribute('aria-expanded')==='true'){
+     menu.setAttribute('aria-expanded','false'); panel.dataset.open='false'; menu.focus();
+   }
+ });
 });
 
 /* Shared responsive footer: replaces older generated footers without changing

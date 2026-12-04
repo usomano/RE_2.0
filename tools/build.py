@@ -56,8 +56,8 @@ def head(title, desc, up):
     <link rel="preload" href="{up}assets/fonts/ApfelGrotezk-Mittel.woff2" as="font" type="font/woff2" crossorigin>
 
     <link rel="stylesheet" href="{up}assets/css/styles.css?v=type-scale-20261028">
-    <link rel="stylesheet" href="{up}assets/css/sections.css?v=testata-b-20261106">
-    <link rel="stylesheet" href="{up}assets/css/header.css?v=canonical-desktop-20261106">
+    <link rel="stylesheet" href="{up}assets/css/sections.css?v=drops-audit-20261110">
+    <link rel="stylesheet" href="{up}assets/css/header.css?v=drops-audit-20261110">
 
     <!-- Not deferred: applies the stored palette before first paint. -->
     <script src="{up}assets/js/theme.js"></script>
@@ -69,7 +69,10 @@ def head(title, desc, up):
 
 
 def header(current, up):
-    """Canonical animated header, identical to the hand-maintained pages."""
+    """Canonical animated header, identical to the hand-maintained pages.
+    The current section carries aria-current, which is what underlines it."""
+    def cur(name):
+        return ' aria-current="page"' if current == name else ''
     return f"""
     <header class="plugin-header">
       <a class="plugin-logo" href="{up}index.html" aria-label="Reincantamento home">
@@ -78,18 +81,18 @@ def header(current, up):
         <video class="plugin-logo__source" id="blink-source" muted playsinline preload="auto" aria-hidden="true"><source src="{up}assets/videos/blink.mp4" type="video/mp4"></video>
       </a>
       <nav class="plugin-nav" aria-label="Primary navigation">
-        <a href="{up}writing/index.html">Drops</a>
-        <a href="{up}publishing/index.html">Publishing</a>
-        <a href="{up}artworks/index.html">Artworks</a>
+        <a href="{up}writing/index.html"{cur('Writings')}>Drops</a>
+        <a href="{up}publishing/index.html"{cur('Publishing')}>Publishing</a>
+        <a href="{up}artworks/index.html"{cur('Artworks')}>Artworks</a>
         <span>Workshops</span><span>Talks</span><span>Learning</span>
       </nav>
       <a class="plugin-about" href="{up}about.html">About</a>
       <button class="plugin-menu" id="plugin-menu" type="button" aria-expanded="false" aria-controls="plugin-mobile-panel">Menu</button>
     </header>
     <nav class="plugin-mobile-panel" id="plugin-mobile-panel" data-open="false" aria-label="Mobile navigation">
-      <a href="{up}writing/index.html">Drops</a>
-      <a href="{up}publishing/index.html">Publishing</a>
-      <a href="{up}artworks/index.html">Artworks</a>
+      <a href="{up}writing/index.html"{cur('Writings')}>Drops</a>
+      <a href="{up}publishing/index.html"{cur('Publishing')}>Publishing</a>
+      <a href="{up}artworks/index.html"{cur('Artworks')}>Artworks</a>
       <span>Workshops</span><span>Talks</span><span class="desktop-learning-only">Learning</span><a href="{up}about.html">About</a>
     </nav>
 """
@@ -113,8 +116,8 @@ def footer(up, switch=True):
       <a class="footer-redesign__subscribe" href="https://reincantamentox.substack.com/subscribe" target="_blank" rel="noopener noreferrer">SUBSCRIBE TO DROPS</a>
     </footer>
 {corner}
-    <script src="{up}assets/js/site.js?v=testata-b-20261106" defer></script>
-    <script src="{up}assets/js/header.js?v=canonical-desktop-20261106" defer></script>
+    <script src="{up}assets/js/site.js?v=drops-audit-20261110" defer></script>
+    <script src="{up}assets/js/header.js?v=drops-audit-20261110" defer></script>
 </body>
 </html>
 """
@@ -407,7 +410,8 @@ def writing_card(it):
         kicker = it['number']
         meta = it['date']
         href, ext = it['href'], ''
-        media = cover_img('assets/images/covers/drop%d.webp' % it['n'], it['number'])
+        # decorative: the kicker in the same link already reads "Drop #N"
+        media = cover_img('assets/images/covers/drop%d.webp' % it['n'], '')
     else:
         kicker = it['outlet']
         meta = f"{it['date']} &#183; {it['outlet']}"
@@ -604,7 +608,7 @@ def convert_body(html_src):
     # or set as a quote — never travels either (design system: no support
     # request in a drop).
     CHROME = ('runs on voluntary work', 'paid subscriber', 'off forever',
-              'one-time donation', 'Subscribers will get access', 'Leave a comment',
+              'one-time donation', 'Subscribers will get access', 'Subscribers get access', 'Leave a comment',
               'Share Reincantamento', 'Thanks for reading', 'Monthly:', 'Yearly:',
               'continually shrinking', 'sustained by voluntary work', 'consider donating',
               'ko-fi', 'support our work', 'continue supporting')
@@ -627,7 +631,7 @@ def convert_body(html_src):
                 blocks.append(('quote', t))
         elif p.strip():
             t = strip_support(clean_inline(p), CHROME)
-            if (t and t not in ('&nbsp;', '&#160;') and not is_support(t, CHROME)
+            if (t and plain(t.replace('&#160;', ' ')) and not is_support(t, CHROME)
                     and plain(t).lower().rstrip('!. ') not in BUTTONS):
                 para.append(t)
     flush()
@@ -696,6 +700,29 @@ def editorial_cuts(blocks, slug):
                 rest = re.sub(r'^(\s*<br\s*/?>)+', '', rest)
                 paras.insert(0, ''.join('<%s>' % t for t in opened) + rest.strip())
             blocks = blocks[:i] + ([('text', Intro(paras))] if paras else []) + blocks[i + 1:]
+        break
+    return join_opener(blocks)
+
+
+def join_opener(blocks):
+    """Every drop opens on a drop cap, as #53 does, and a cap wants a real
+    paragraph. Where the note opens on a single line of its own ("Welcome back
+    to DROPS, REINCANTAMENTO's newsletter.") that line runs on into the
+    paragraph after it — the way the issues that wrote it as one paragraph
+    already read — instead of leaving the page without a cap."""
+    for i, (kind, val) in enumerate(blocks):
+        if kind == 'heading':
+            break
+        if kind != 'text':
+            continue
+        if len(val) > 1 and len(plain(val[0])) <= 120 and plain(val[0])[:1].isalpha():
+            a, b = val[0].strip(), val[1].strip()
+            whole_em = lambda t: t.startswith('<em>') and t.endswith('</em>') and t.count('<em>') == 1
+            if whole_em(a) and whole_em(b):
+                joined = a[:-len('</em>')].rstrip() + ' ' + b[len('<em>'):].lstrip()
+            else:
+                joined = a + ' ' + b
+            blocks = blocks[:i] + [(kind, type(val)([joined] + list(val[2:])))] + blocks[i + 1:]
         break
     return blocks
 

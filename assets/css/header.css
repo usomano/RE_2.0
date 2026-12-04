@@ -72,7 +72,7 @@ body:not(.home-video-test) .plugin-mobile-panel{z-index:200}
 .site-footer.site-footer--redesign{
   position:relative;box-sizing:border-box;width:100%;height:auto;
   aspect-ratio:1440 / 218;min-height:160px;margin:0;padding:0;
-  background:#0009ff;color:#fff;isolation:isolate;z-index:1;
+  background:var(--band);color:var(--on-band);isolation:isolate;z-index:1;
   font-family:'Redaction35','Times New Roman',serif;
 }
 .site-footer--redesign .footer-redesign__social{
@@ -80,7 +80,7 @@ body:not(.home-video-test) .plugin-mobile-panel{z-index:200}
   display:flex;align-items:center;white-space:nowrap;gap:.42em;
   font-size:clamp(12px,1.12vw,16px);line-height:1.2;
 }
-.site-footer--redesign .footer-redesign__social a{color:#fff;text-decoration:none}
+.site-footer--redesign .footer-redesign__social a{color:var(--on-band);text-decoration:none}
 .site-footer--redesign .footer-redesign__social a:hover{text-decoration:underline;text-underline-offset:.2em}
 .site-footer--redesign .footer-redesign__eye{
   position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
@@ -91,13 +91,13 @@ body:not(.home-video-test) .plugin-mobile-panel{z-index:200}
   position:absolute;right:3.4%;top:50%;transform:translateY(-50%);
   box-sizing:border-box;display:flex;align-items:center;justify-content:center;
   width:14.45%;height:23.4%;min-height:34px;
-  padding:0 8px;background:#fff;color:#0009ff;
+  padding:0 8px;background:var(--on-band);color:var(--band);
   font-size:clamp(11px,1.12vw,16px);line-height:1.1;
   white-space:nowrap;text-decoration:none;
 }
-.site-footer--redesign .footer-redesign__subscribe:hover{background:#dedede}
-.site-footer--redesign a:focus-visible{outline:2px solid #fff;outline-offset:4px}
-.site-footer--redesign .footer-redesign__subscribe:focus-visible{outline-color:#fff}
+.site-footer--redesign .footer-redesign__subscribe:hover{opacity:.85}
+.site-footer--redesign a:focus-visible{outline:2px solid var(--on-band);outline-offset:4px}
+.site-footer--redesign .footer-redesign__subscribe:focus-visible{outline-color:var(--on-band)}
 @media(max-width:768px){
   .site-footer.site-footer--redesign{aspect-ratio:390 / 440;min-height:0}
   .site-footer--redesign .footer-redesign__eye{left:50%;top:21.7%;width:35.25%}
@@ -218,3 +218,21 @@ body:has(.next-band) .site-footer {
 @media(min-width:769px){.plugin-header .plugin-logo{left:0;top:0}}
 
 @media(max-width:768px){.plugin-mobile-panel .desktop-learning-only{display:none!important}}
+
+/* Acid mode. The footer paints with the band tokens above; the eye is a flat
+   BLU image (header: SVG fallback and the keyed video canvas; footer: the SVG
+   turned white by a filter), so it is reached the way the DROPS mark and the
+   home eye are — BLU swung round to the acid green. */
+:root[data-theme="acid"] .plugin-logo__fallback,
+:root[data-theme="acid"] .plugin-logo__canvas,
+:root[data-theme="acid"] .site-footer--redesign .footer-redesign__eye {
+  filter: hue-rotate(228deg) brightness(4.2) saturate(0.6);
+}
+
+/* The current section is underlined, in the row and in the panel. */
+.plugin-nav a[aria-current],
+.plugin-mobile-panel a[aria-current] {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .35em;
+}

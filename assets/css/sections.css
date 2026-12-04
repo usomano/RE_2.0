@@ -23,6 +23,15 @@
     --card-pad: calc(var(--cell) * 0.211);
 }
 
+/* No-JS fallback for the 13-column desktop band (header.css switches the
+   header at the same widths; site.js does the same for the page). */
+@media (min-width: 1350px) and (max-width: 1599px) {
+    :root {
+        --cols: 13;
+        --cell: calc(100vw / 13);
+    }
+}
+
 /* ===================== */
 /* PAGE SHELL            */
 /* ===================== */
@@ -1123,10 +1132,11 @@
 /* ===================== */
 /* YEAR BAND             */
 /* ===================== */
-/* On the last five cells of the masthead row: an arrow, the year over two
-   cells, an arrow, and a cell crossing to the other half of the timeline.
-   The drops start in 2023 and the archive ends in 2022, so stepping off either
-   end follows that link — 2020 … 2026 reads as one line across two pages.
+/* On the last four cells of the masthead row: an arrow, the year over two
+   cells, an arrow. The crossing to the other half of the timeline is a cell of
+   its own at the foot of the list (.drops-archive). The drops start in 2023
+   and the archive ends in 2022, so stepping back from 2023 follows that
+   crossing — 2020 … 2026 reads as one line across two pages.
    Filled blocks, inset 1px like everything else on the grid.
 
    display:contents so the cells below are placed on the masthead's own grid
@@ -1166,8 +1176,8 @@
     opacity: 0.8;
 }
 
-/* At the end of the run in a direction that leads nowhere — 2026 forward, 2020
-   back — the arrow is not drawn at all, and the year block takes its cell so
+/* At the end of the run in a direction that leads nowhere — the newest year
+   forward — the arrow is not drawn at all, and the year block takes its cell so
    the band stays a solid run of squares. site.js marks the end it reached. */
 .year-nav__step[aria-disabled="true"] {
     display: none;
@@ -1183,8 +1193,13 @@
     line-height: 1;
 }
 
-/* Without JS nothing filters, so every year shows as a plain row of links.
-   With it, the band names the year on show and the others step in behind it. */
+/* Without JS nothing filters and every card is listed, so the arrows have
+   nothing to step through: they go, and the years take the whole band as a
+   plain row. With JS the band names the year on show. */
+:root:not(.js) .year-nav__step { display: none; }
+:root:not(.js) .year-nav > :nth-child(2) { grid-column: -5 / -1; }
+:root:not(.js) .year-nav__years { font-size: clamp(14px, calc(var(--cell) * 0.24), 26px); }
+
 .js .year-nav__year {
     display: none;
 }
@@ -1212,6 +1227,11 @@
     grid-column: -2 / -1;
 }
 
+/* Below ~1000px a single cell is narrower than the word: two cells. */
+@media (min-width: 769px) and (max-width: 1023px) {
+    .drops-archive .year-nav__other { grid-column: -3 / -1; }
+}
+
 /* One column: the band spreads over the content width, the year taking
    whatever the arrows and the crossing cell leave. */
 @media (max-width: 768px) {
@@ -1223,12 +1243,6 @@
     .masthead__mark {
         grid-column: 2 / -2;
         min-height: calc(var(--cell) * 3 - 1px);
-        font-size: clamp(40px, calc(var(--cell) * 1.6), 72px);
-    }
-
-    .masthead__mark img {
-        width: 100%;
-        height: auto;
     }
 
     /* The band lands between the two here, so the standfirst opens a group of
@@ -1247,6 +1261,7 @@
 
     .year-nav[data-end="next"] > :nth-child(2) { grid-column: 3 / -2; }
     .year-nav[data-end="prev"] > :nth-child(2) { grid-column: 2 / -3; }
+    :root:not(.js) .year-nav > :nth-child(2) { grid-column: 2 / -2; }
 
     /* Testata B on one column: title module, byline, metadata — stacked on the
        content width, each a whole number of rows (site.js), a grid line apart. */

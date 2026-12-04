@@ -226,8 +226,8 @@ keep the 8-cell measure for both.
 
 `writing/index.html` is the newsletter's own front page, so it carries the mark:
 `assets/images/drops-mark.png`, the 2026 wordmark — pixel serif between two
-drop-eyes — two rows tall on the left of the row under the header, with the year
-band on the last five cells of that same row and a cell of air between them. The
+drop-eyes — one row tall, four cells wide, on the left of the row under the
+header, with the year band on the last four cells of that same row. The
 mark ships as BLU on transparency so it sits on the page ground; acid mode
 reaches it through the same `hue-rotate` as the home eye, both being flat
 images. It was cut from `drops-newbranding2026/Layer_2-1.png` (build input,
@@ -252,12 +252,15 @@ fifty-three drops and only thirty-odd archive pieces.
 `writing/index.html` shows one year of drops at a time (2023 → 2026). Every card
 is in the page carrying a `data-year`; `site.js` hides the rest, so without JS
 the page simply lists everything. The band sits on the five cells at the end of
-the row under the nav — arrow, year over two cells, arrow, and a cell crossing
-to the archive. Stepping off either end follows that crossing
-(`archive.html#2022`), so 2020 … 2026 reads as one line across the two pages. At
-the ends of the run — 2026 forward, 2023 back — there is nowhere to go: that
-arrow is not drawn at all and the year block takes its cell, so the band stays a
-solid run of squares. `site.js` puts `data-end` on the band.
+the row under the nav — arrow, year over two cells, arrow. The crossing to the
+archive is a cell of its own at the foot of the list (`.drops-archive`, two
+cells wide below ~1000px where one is narrower than the word). Stepping back
+from 2023 follows that crossing (`archive.html#2022`), so 2020 … 2026 reads as
+one line across the two pages. Forward from the newest year there is nowhere to
+go: that arrow is not drawn at all and the year block takes its cell, so the
+band stays a solid run of squares. `site.js` puts `data-end` on the band. The
+URL takes `#year` only once the reader steps; without JS the arrows are hidden
+and the four years fill the band as plain links.
 
 `writing/archive.html` is one scroll instead, newest year first. Each year opens
 with a band of its own carrying the year (`.divider__band`, the same band the
@@ -312,10 +315,20 @@ towards the old shape.
    (`body:has(.next-band) .site-footer`, in `header.css`) — on publishing and
    artworks pages too.
 
-The generated HTML and `build.py` drifted apart on the shared shell (head
-assets, footer markup). Until that is reconciled, regenerate drops by building
-in a copy and splicing only the `reading-progress` … `</main>` region into the
-committed pages, then check that nothing but the intended change moved.
+8. **Every drop opens on a drop cap.** A one-line opener ("Welcome back to
+   DROPS, REINCANTAMENTO's newsletter.") runs on into the paragraph after it
+   (`join_opener`) so the cap has a real paragraph to sit in.
+
+`writing/` is reconciled with `build.py`: the committed pages are the
+generator's output, shell included (static footer, `aria-current` on the
+current section). `publishing/` and `artworks/` still carry a legacy shell the
+generator does not emit, so do not run `build.py` in place — build in a copy and
+bring across `writing/*.html` only, then check that nothing but the intended
+change moved.
+
+The desktop module is 16 columns except between 1350 and 1599px, where the six
+nav cells need more room and both `header.css` and `site.js` switch to 13. The
+section index then takes the first two columns instead of its usual margin.
 
 ## Layout — home
 

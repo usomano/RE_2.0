@@ -15,7 +15,8 @@
     const MOBILE_BP = 768;
     const MOBILE_COLS = 13;
     const DESKTOP_COLS = 16;
-    // Same column count as the canonical homepage/header at every desktop width.
+    // 16 columns on desktop, except 1350–1599px where the header's six nav
+    // cells need a wider module: 13 there, the same switch header.css makes.
 
     let queued = false;
 
@@ -34,17 +35,26 @@
 
     const fitGrid = () => {
         queued = false;
+        // Two widths: the breakpoints read the viewport, as the CSS media
+        // queries do, so both always agree on the column count; the module is
+        // cut from the document width, which leaves out a classic scrollbar.
+        const vw = window.innerWidth;
         const w = root.clientWidth;
-        const cols = w <= MOBILE_BP ? MOBILE_COLS : (w >= 1350 && w < 1600 ? 13 : DESKTOP_COLS);
+        const cols = vw <= MOBILE_BP ? MOBILE_COLS : (vw >= 1350 && vw < 1600 ? 13 : DESKTOP_COLS);
         const cell = w / cols;
         root.style.setProperty('--cols', String(cols));
         root.style.setProperty('--cell', cell + 'px');
         root.style.setProperty('--site-cell', cell + 'px');
+        // The header measures itself in 100vw; hand it the same module so its
+        // cells stay on the page grid when a scrollbar takes part of the width.
+        root.style.setProperty('--test-cell', cell + 'px');
         // The colourway switch sits in the last WHOLE row of the first screen.
         // The module is square here, so the viewport height rarely divides by
         // it: measure where that row starts rather than hanging off the bottom.
         const rows = Math.max(1, Math.floor(window.innerHeight / cell));
-        root.style.setProperty('--screen-last-row', ((rows - 1) * cell) + 'px');
+        // Never above the fourth row: on a short window it would land on the
+        // year band, which holds the same column two rows under the header.
+        root.style.setProperty('--screen-last-row', (Math.max(rows - 1, 3) * cell) + 'px');
         snapNavItem(cell);
         snapBlocks(cell);
         fitFigures(cell, cols, rows);
@@ -106,11 +116,15 @@
 
     const placeToc = (cell, readStart) => {
         if (!toc) return;
-        const span = readStart - 3;     // cells between line 2 and readStart - 1
+        let span = readStart - 3;       // cells between line 2 and readStart - 1
+        let from = 1;                   // …starting a cell in from the edge
+        // On the 13-column module that leaves a single cell. The index then
+        // gives up its margin and takes the first two columns instead.
+        if (span < 2 && readStart - 2 >= 2) { span = 2; from = 0; }
         const ok = span >= 2;
         toc.classList.toggle('is-placed', ok);
         if (!ok) return;
-        toc.style.left = (cell + 1) + 'px';
+        toc.style.left = (from * cell + 1) + 'px';
         toc.style.top = (cell * 2 + 1) + 'px';
         toc.style.width = (Math.min(span, 3) * cell - 1) + 'px';
         toc.style.maxHeight = (window.innerHeight - cell * 3) + 'px';
@@ -152,7 +166,7 @@
     const READ_WIDTH = 720;     // px — about 75 characters of body copy
 
     const fitFigures = (cell, cols, screenRows) => {
-        const mobile = root.clientWidth <= MOBILE_BP;
+        const mobile = window.innerWidth <= MOBILE_BP;
         const content = mobile ? cols - 2 : cols - 4;
         const firstLine = mobile ? 2 : 3;
         // The reading column: the width in cells nearest 720px, of the same
@@ -345,7 +359,7 @@
             });
             cards.forEach((c) => { c.hidden = c.dataset.year !== shown; });
             const i = years.indexOf(shown);
-            // The end of the whole timeline (2026 forward, 2020 back): that
+            // The end of the whole timeline (the newest year, forward): that
             // arrow is dropped rather than greyed out, and the band records
             // which side it lost so the year block can take the empty cell.
             let end = '';
@@ -363,10 +377,13 @@
             else band.removeAttribute('data-end');
         };
 
-        const show = (year) => {
+        // The address only takes the year once the reader picks one: a plain
+        // visit keeps a clean URL.
+        const show = (year, record) => {
             if (!years.includes(year)) return;
             shown = year;
             render();
+            if (!record) return;
             try { history.replaceState(null, '', '#' + year); } catch (e) { /* file:// */ }
         };
 
@@ -377,7 +394,7 @@
             // an arrow at the end of the run points at the other page: let it go
             if (!href.startsWith('#')) return;
             e.preventDefault();
-            show(href.slice(1));
+            show(href.slice(1), true);
         });
 
         const fromHash = (location.hash || '').slice(1);

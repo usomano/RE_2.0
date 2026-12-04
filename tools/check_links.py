@@ -26,7 +26,8 @@ for p in sorted(pages):
     for ref in re.findall(r'(?:href|src)="([^"]+)"', src):
         if ref.startswith(SKIP_PREFIX):
             continue
-        target = os.path.normpath(os.path.join(base, ref.split('#')[0]))
+        # a cache-busting ?v=… is part of the URL, not of the file name
+        target = os.path.normpath(os.path.join(base, ref.split('#')[0].split('?')[0]))
         if os.path.isdir(target):
             problems.append((p, ref, 'points at a directory — use .../index.html'))
         elif not os.path.isfile(target):
