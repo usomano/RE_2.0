@@ -470,6 +470,9 @@
 .c-r7     { grid-column: 8 / -3; }      /*  7 cells, right of a pair          */
 .c-l7     { grid-column: 3 / 10; }      /*  7 cells, left of a pair           */
 .c-r4     { grid-column: 11 / -3; }     /*  4 cells, right of a pair          */
+/*  4 cells, centred on the page: --cols is published by site.js. On an odd
+    content width the half cell rounds to the right. */
+.c-mid4   { grid-column: calc(var(--cols, 16) / 2 - 1) / span 4; }
 .c-third  { grid-column: span 4; }      /*  one of three credit blocks        */
 .c-start  { grid-column: 3 / span 4; }  /*  opens a row of thirds at column 3 */
 
@@ -910,6 +913,16 @@
     object-fit: contain;
 }
 
+/* An embedded player (Vimeo) fills its whole rows; the player letterboxes
+   the 16:9 film inside on its own black ground. */
+.blk-figure--embed { background: #000; }
+.blk-figure--embed iframe {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
 /* Height is stated in grid rows, not as a ratio: the width already comes from
    the column span, and a ratio resolves to a fractional height (a 7-cell figure
    is 629px wide, so 630/360 gives 359.43) whose remainder accumulates down the
@@ -1072,7 +1085,7 @@
 
     /* One column: every block spans the content width, and pairs stack. */
     .c-wide, .c-narrow, .c-fig, .c-read, .c-right, .c-quote, .c-half,
-    .c-l4, .c-r7, .c-l7, .c-r4, .c-third, .c-start {
+    .c-l4, .c-r7, .c-l7, .c-r4, .c-mid4, .c-third, .c-start {
         grid-column: 2 / -2;
     }
 

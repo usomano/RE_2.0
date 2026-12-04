@@ -975,6 +975,12 @@ def art_cover(a):
     alt = a['card_title'].split('<br>')[0]
     return '<img src="../%s" alt="%s" loading="lazy">' % (rel, alt)
 
+def card_text(a):
+    # Index copy: the 'card' paragraphs when set, else the first two of the intro.
+    # Links are dropped, since the whole row is already a link.
+    ps = a.get('card') or a['intro'][:2]
+    return "\n".join('                            <p>%s</p>' % re.sub(r'</?a\b[^>]*>', '', t) for t in ps)
+
 rows = []
 for a in arts:
     rows.append(f"""                <li class="media-row">
@@ -982,8 +988,7 @@ for a in arts:
                         <div class="media-row__still">{art_cover(a)}</div>
                         <div class="media-row__body">
                             <h2 class="media-row__title">{a['card_title']}</h2>
-                            <p>{a['intro'][0]}</p>
-                            <p>{a['intro'][1]}</p>
+{card_text(a)}
                             <p class="media-row__meta">{a['date']} &#183; {', '.join(a.get('authors', []))}</p>
                         </div>
                     </a>

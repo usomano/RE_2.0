@@ -69,7 +69,6 @@
        the bottom edge of an unusually long block falls off the grid. */
     const SNAP = '.blk, .card__body, .title-band, .next-band, .title-head, .title-meta';
     const CLEARANCE = 4;    // px of breathing room required under the last line
-    const ARTWORKS = /\/artworks\//.test(location.pathname);
 
     const snapBlocks = (cell) => {
         const blocks = document.querySelectorAll(SNAP);
@@ -93,14 +92,9 @@
                 - padBottom + Math.min(padBottom, CLEARANCE) + 1;
             // A hair of tolerance: Firefox measures a one-row block a fraction
             // of a pixel over the row, which would tip it into a second one.
-            // Artworks: when the copy reaches less than half into its last
-            // row, that row is left to the grid instead of being filled.
+            // Always round up: the copy never runs past its block.
             const exact = needed / cell - 0.02;
-            const spill = exact - Math.floor(exact);
-            const after = el.nextElementSibling;
-            const room = !after || after.classList.contains('is-spaced');   // an empty row follows
-            const loose = ARTWORKS && room && el.classList.contains('blk') && exact > 1 && spill > 0 && spill <= 0.5;
-            rows.push(Math.max(1, loose ? Math.floor(exact) : Math.ceil(exact)));
+            rows.push(Math.max(1, Math.ceil(exact)));
         });
         blocks.forEach((el, i) => { el.style.height = (rows[i] * cell - 1) + 'px'; });
     };
