@@ -12,3 +12,6 @@ Thumbs.db
 # Python
 __pycache__/
 *.pyc
+
+# Original images and documents the site assets are cut from (not served)
+_sources/

@@ -984,7 +984,7 @@ for a in arts:
                             <h2 class="media-row__title">{a['card_title']}</h2>
                             <p>{a['intro'][0]}</p>
                             <p>{a['intro'][1]}</p>
-                            <p class="media-row__meta">{a['date']} &#183; {a['tags']}</p>
+                            <p class="media-row__meta">{a['date']} &#183; {', '.join(a.get('authors', []))}</p>
                         </div>
                     </a>
                 </li>""")
@@ -1023,10 +1023,7 @@ for i, a in enumerate(arts):
     for label, href, text in a['links']:
         sections.append((label, [f'<a href="{href}" target="_blank" rel="noopener">{text}</a>']))
     main = (title_row(a['title'], 'index.html', 'Back to Artworks') + f"""
-            <div class="title-card c-wide is-spaced">
-                <h2 class="title-card__title">{a['card_title']}</h2>
-                <p class="title-card__meta">{a['date']} &#183; {a['tags']}</p>
-            </div>
+            <div class="title-card title-card--cover c-wide is-spaced">{art_cover(a).replace(' loading="lazy"', '')}</div>
 
             <div class="blk c-wide is-spaced">
 {intro}

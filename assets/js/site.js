@@ -69,6 +69,7 @@
        the bottom edge of an unusually long block falls off the grid. */
     const SNAP = '.blk, .card__body, .title-band, .next-band, .title-head, .title-meta';
     const CLEARANCE = 4;    // px of breathing room required under the last line
+    const ARTWORKS = /\/artworks\//.test(location.pathname);
 
     const snapBlocks = (cell) => {
         const blocks = document.querySelectorAll(SNAP);
@@ -92,7 +93,14 @@
                 - padBottom + Math.min(padBottom, CLEARANCE) + 1;
             // A hair of tolerance: Firefox measures a one-row block a fraction
             // of a pixel over the row, which would tip it into a second one.
-            rows.push(Math.max(1, Math.ceil(needed / cell - 0.02)));
+            // Artworks: when the copy reaches less than half into its last
+            // row, that row is left to the grid instead of being filled.
+            const exact = needed / cell - 0.02;
+            const spill = exact - Math.floor(exact);
+            const after = el.nextElementSibling;
+            const room = !after || after.classList.contains('is-spaced');   // an empty row follows
+            const loose = ARTWORKS && room && el.classList.contains('blk') && exact > 1 && spill > 0 && spill <= 0.5;
+            rows.push(Math.max(1, loose ? Math.floor(exact) : Math.ceil(exact)));
         });
         blocks.forEach((el, i) => { el.style.height = (rows[i] * cell - 1) + 'px'; });
     };
@@ -289,10 +297,37 @@
         window.addEventListener('resize', queueProgress, { passive: true });
     }
 
+    /* ---- Gallery ----
+       The strip is plain CSS scroll-snap. Here: flag it when it overflows (the
+       arrow squares only show then), step one card per press, and grey out an
+       arrow at either end. */
+    document.querySelectorAll('.gallery').forEach((strip) => {
+        const nav = strip.nextElementSibling;
+        const btns = nav && nav.classList.contains('gallery-nav')
+            ? Array.from(nav.querySelectorAll('.gallery-nav__btn')) : [];
+        const step = () => {
+            const item = strip.querySelector('.gallery__item');
+            return item ? item.getBoundingClientRect().width + 1 : strip.clientWidth;
+        };
+        const sync = () => {
+            const max = strip.scrollWidth - strip.clientWidth;
+            strip.toggleAttribute('data-overflow', max > 2);
+            btns.forEach((b) => {
+                b.disabled = Number(b.dataset.step) < 0 ? strip.scrollLeft <= 2 : strip.scrollLeft >= max - 2;
+            });
+        };
+        btns.forEach((b) => b.addEventListener('click', () => {
+            strip.scrollBy({ left: Number(b.dataset.step) * step(), behavior: 'smooth' });
+        }));
+        strip.addEventListener('scroll', () => requestAnimationFrame(sync), { passive: true });
+        window.addEventListener('resize', sync, { passive: true });
+        sync();
+    });
+
     /* ---- Figure lightbox ----
        Every figure is cut to a whole number of grid rows, so a tall image is
        only ever partly on show. Clicking it lifts the whole thing out. */
-    const figures = document.querySelectorAll('.blk-figure--auto img');
+    const figures = document.querySelectorAll('.blk-figure--auto img, .gallery__item');
 
     if (figures.length) {
         let box = null;

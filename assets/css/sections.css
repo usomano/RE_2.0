@@ -294,13 +294,14 @@
 
 .media-row > a {
     display: grid;
-    grid-template-columns: 6fr 8fr;
+    /* The still is 7 cells by 4: the nearest whole-cell shape to 16:9. */
+    grid-template-columns: calc(var(--cell) * 7) 1fr;
     color: inherit;
 }
 
 .media-row__still {
     margin: 1px 0 0 1px;
-    height: calc(var(--cell) * 4 - 1px);   /* 6 cells × 4 cells */
+    height: calc(var(--cell) * 4 - 1px);   /* 7 cells × 4 cells, 16:9 */
     background: var(--media);
     overflow: hidden;
 }
@@ -421,7 +422,7 @@
     }
 
     .media-row__still {
-        height: calc(var(--cell) * 8 - 1px);
+        height: calc(var(--cell) * 6 - 1px);   /* 11 cells × 6 cells, 16:9 */
     }
 }
 
@@ -884,6 +885,14 @@
     object-fit: cover;
 }
 
+/* An embedded player (YouTube) fills its figure box like an image. */
+.blk-figure iframe {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
 /* Drop figures are not a fixed frame. The newsletter carries images of every
    shape — square, 16:9, portrait — and one 8x5 box cropped most of them to a
    band. build.py measures each file and states its own height in whole grid
@@ -987,6 +996,32 @@
     color: var(--on-band);
 }
 
+/* Artworks: a step back along the sequence, in the cell left of the band. */
+.prev-cell {
+    grid-column: 2 / 3;
+    margin-left: 1px;
+    min-height: calc(var(--cell) - 1px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--band);
+    color: var(--on-band);
+}
+
+.prev-cell svg {
+    width: calc(var(--cell) * 0.147);
+    height: auto;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 2;
+}
+
+.prev-cell:hover { opacity: 0.8; }
+
+/* The last artwork has no next one: the band leads back and takes the
+   arrow's cell too. */
+.next-band--end { grid-column: 3 / -3; }
+
 /* ---- Artworks: the opening title card ---- */
 .title-card {
     margin-left: 1px;
@@ -998,6 +1033,19 @@
     padding: var(--card-pad);
     background: var(--media);
     color: var(--on-media);
+}
+
+/* Artworks: the card is the project's 16:9 cover, with no title over it
+   (the title band above already names the work). 12 x 7 cells on desktop. */
+.title-card--cover {
+    padding: 0;
+    overflow: hidden;
+}
+
+.title-card--cover img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
 }
 
 .title-card__title {
@@ -1036,6 +1084,8 @@
 
     .next-band { grid-column: 2 / -3; }
     .next-cell { grid-column: -3 / -2; }
+    .prev-cell + .next-band { grid-column: 3 / -3; }
+    .prev-cell + .next-band--end { grid-column: 3 / -2; }
 
     /* One column is wider than the desktop reading column, so a figure needs
        more rows to keep its shape. */
@@ -1044,6 +1094,7 @@
     }
 
     .title-card { height: calc(var(--cell) * 11 - 1px); }
+    .title-card--cover { height: calc(var(--cell) * 6 - 1px); }   /* 11 x 6, 16:9 */
 
     /* A narrow column of English breaks better with hyphens. */
     .c-read .blk-text { hyphens: auto; }
@@ -1488,3 +1539,92 @@
     .page .blk-lede { font-size: clamp(24px, 5.7vw, 32px); }
     .page .blk-heading { font-size: clamp(22px, 5.2vw, 28px); }
 }
+
+/* Gallery (Tech Collapse cards): a CSS scroll-snap strip. Every card sits on
+   3 x 4 grid squares (5 x 7 on mobile) with a 1px gutter, so each one lands on
+   the painted lines; the files are exported at 3:4 and fill their squares.
+   Where the content width holds them all the strip is still; where it does not
+   it scrolls sideways card by card, and the two arrow squares under its right
+   end appear (site.js sets data-overflow). Nothing is laid over the cards. */
+.gallery {
+    --g-w: 3;
+    --g-h: 4;
+    margin-left: 1px;
+    height: calc(var(--cell) * var(--g-h) - 1px);
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: calc(var(--cell) * var(--g-w) - 1px);
+    column-gap: 1px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+}
+
+.gallery::-webkit-scrollbar { display: none; }
+
+.gallery__item {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    scroll-snap-align: start;
+    cursor: zoom-in;
+}
+
+.gallery-nav {
+    display: none;
+    justify-content: flex-end;
+    gap: 1px;
+}
+
+.gallery[data-overflow] + .gallery-nav { display: flex; }
+
+.gallery-nav__btn {
+    width: calc(var(--cell) - 1px);
+    height: calc(var(--cell) - 1px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 0;
+    padding: 0;
+    background: var(--band);
+    color: var(--on-band);
+    cursor: pointer;
+}
+
+.gallery-nav__btn:disabled { opacity: 0.35; cursor: default; }
+.gallery-nav__btn:not(:disabled):hover { opacity: 0.8; }
+
+.gallery-nav__btn svg {
+    width: calc(var(--cell) * 0.147);
+    height: auto;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 2;
+}
+
+@media (max-width: 768px) {
+    .gallery { --g-w: 5; --g-h: 7; }
+}
+
+/* 13-column desktop (1350-1599px): the content is 9 cells, too narrow for a
+   7 + 4 or 4 + 7 pair side by side. The right-hand figure keeps its own width
+   and moves to the next row, flush with the right edge of the content, so
+   every figure keeps its shape and its squares. */
+@media (min-width: 1350px) and (max-width: 1599px) {
+    .c-r7 { grid-column: -10 / -3; }
+    .c-r4 { grid-column: -7 / -3; }
+
+    /* Credits: three thirds of 3 cells instead of 4. */
+    .c-third { grid-column: span 3; }
+    .c-start { grid-column: 3 / span 3; }
+
+    /* A full-width figure is 9 cells here, not 12: it takes the row count
+       computed for that width (--fig-rows-t) when the page states one. */
+    .blk-figure--auto { height: calc(var(--cell) * var(--fig-rows-t, var(--fig-rows)) - 1px); }
+
+    /* The 16:9 cover on 9 cells: 9 x 5. */
+    .title-card--cover { height: calc(var(--cell) * 5 - 1px); }
+}
+

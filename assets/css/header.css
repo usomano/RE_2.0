@@ -236,3 +236,8 @@ body:has(.next-band) .site-footer {
   text-decoration-thickness: 1px;
   text-underline-offset: .35em;
 }
+
+/* Artworks list: a whole empty grid row between the last project and the footer. */
+body:has(.media-list) .site-footer {
+  margin-top: var(--cell, var(--test-cell));
+}
