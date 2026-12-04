@@ -58,33 +58,53 @@
   "card_title": "Programma 101<br>Who Killed Mario Tchou?",
   "date": "September 2025",
   "intro": [
-   "PROGRAMMA 101 is a mixed media installation commissioned by MFRU Festival in Maribor: a theory-fiction excavation of Olivetti&#8217;s legacy, using conspiracy as a lens.",
-   "The research behind the installation is published in Drop #44, <a href=\"../writing/drop-44-programma-101.html\">PROGRAMMA 101 &#8212; Who Killed Mario Tchou?</a>"
+   "History unfolds as a non-linear process, rich with bifurcations and untaken paths. Yet we always find ourselves bound to a single trajectory. To tell a story, to weave a conspiracy, is to slip back into those forgotten possibilities, to walk the roads that history left behind.",
+   "PROGRAMMA 101 &#8211; REINCANTAMENTO&#8217;s installation for MFRU31 &#8211; moves between narrative and factuality, uncovering the hidden fragments buried at the origin of our digital present. The work explores the unique experience of Olivetti, the most successful 20th-century Italian technological company. An almost utopian model of technical and social development, Olivetti&#8217;s experience was rooted in humanistic principles and social solidarity, with its roots in catholic heresy and anti-fascist resistance. A project that peaked in the early 1960s before coming to a very abrupt end."
   ],
   "credits": [
    [
-    "Commission",
+    "Research",
     [
-     "MFRU Festival",
-     "Maribor"
+     "Alessandro Y. Longo",
+     "Anna Fasolato"
     ]
    ],
    [
-    "Medium",
+    "Video editing",
     [
-     "Mixed media installation"
+     "Lapo Sorride"
     ]
    ],
    [
-    "Materials",
+    "Web design",
     [
-     "Two-channel video",
-     "Archival materials",
-     "Web environment"
+     "osiom"
+    ]
+   ],
+   [
+    "Graphic design",
+    [
+     "Giorgio Craparo"
+    ]
+   ],
+   [
+    "Special thanks to the curators",
+    [
+     "Davide Bevilacqua",
+     "Lara Meja&#269;"
     ]
    ]
   ],
-  "sections": [],
+  "sections": [
+   [
+    "The installation",
+    [
+     "Infused with the aesthetics and logic of conspiracy, PROGRAMMA 101 invites viewers to navigate hidden connections and obscured truths about Italy&#8217;s Cold War trajectory, the influence of the US Empire, and its impact on the current Western technological landscape. Rather than presenting a singular truth, the work engages with an evidentiary paradigm, shifting between absences, suggestions, and fleeting impressions. Its truth is not a whole, but a fragmented mosaic to be reassembled.",
+     "The two videos facing each other tell the enigmatic story from two differing perspectives, while the terminal receives cryptic messages and prompts from the PROGRAMMA 101 archive. The installation becomes a space for active interpretation, where visitors piece together clues to form their own understanding of this pivotal moment in technological history. You can visit the project&#8217;s archive <a href=\"https://osiom.github.io/programma101/index.html\" target=\"_blank\" rel=\"noopener\">here</a>.",
+     "The research behind the installation is published in Drop #44, <a href=\"../writing/drop-44-programma-101.html\">PROGRAMMA 101 &#8212; Who Killed Mario Tchou?</a>"
+    ]
+   ]
+  ],
   "links": [],
   "authors": [
    "Alessandro Y. Longo",
@@ -157,15 +177,15 @@
      "REINCANTAMENTO conceives FORMICAIO as a playful sandbox to explore urgent questions about tactical media in times of AI. How can emancipatory movements strategically deploy automated agents for political propaganda and organizing? What role might these tools play in advancing labour rights and care work? And, most crucially, how can we steer generative technologies toward liberatory ends?",
      "The Formicaio User Manual expands the FORMICAIO micro-verse: blurring the lines of theory and fiction, the Manual unfolds the project&#8217;s conceptual constellation and enriches the narrative engine. <a href=\"https://files.cargocollective.com/c1076387/FORMICAIO-MANUAL-FINAL.pdf\">Read the manual</a>."
     ]
-   ]
-  ],
-  "links": [
+   ],
    [
     "The exhibition",
-    "https://fondazionemacte.com/it/digital/we-are-all-users-till-we-are-not",
-    "we are all users until we are not &#8212; MacTe Digital"
+    [
+     "FORMICAIO was presented in <a href=\"https://fondazionemacte.com/en/digital/we-are-all-users-till-we-are-not\" target=\"_blank\" rel=\"noopener\">we are all users, till we are not</a>, the online exhibition curated by Marialaura Ghidini for MACTE Digital, the digital programme of the Museo di Arte Contemporanea di Termoli, alongside works by Renee Carmichael / MOC, Mara Oscar Cassiani and Tara Kelton."
+    ]
    ]
   ],
+  "links": [],
   "authors": [
    "Alessandro Y. Longo",
    "Matteo Gevi",
