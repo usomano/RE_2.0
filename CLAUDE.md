@@ -21,7 +21,7 @@ writing/    publishing/  artworks/    generated from content/
 |---|---|
 | `writing/` | The DROPS newsletter (53 issues, 2023 →), one page per drop. `writing/archive.html` holds the pre-2023 essays published elsewhere; those cards link out. |
 | `publishing/` | nCHANT #01 and Arcane Affinities. Copy, specs, availability and shots come from the Metalabel records. |
-| `artworks/` | Formicaio, Harvesting the Net, Tech Collapse, Dolphinology, Vectorial Baptism. |
+| `artworks/` | SOLIDE INCANTI, Programma 101, Formicaio, Harvesting the Net, Tech Collapse, Dolphinology, Vectorial Baptism. |
 
 **One header, on every page.** The home shell's header is the header: the eye in
 the first cell (and the way back to the home page), the five sections on a mask

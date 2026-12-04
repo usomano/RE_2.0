@@ -39,7 +39,7 @@ lab.html              animation playground (noindex, not linked)
 writing/              Writing: the DROPS newsletter, a year at a time
 writing/archive.html  the pre-2023 essays published elsewhere, a year at a time
 publishing/           Publishing: nCHANT, Arcane Affinities
-artworks/             Artworks: five projects
+artworks/             Artworks: seven projects
 
 assets/css/           styles.css (shared) · sections.css (section pages) · lab.css
 assets/js/            theme.js · main.js (home) · site.js (section pages) · lab.js

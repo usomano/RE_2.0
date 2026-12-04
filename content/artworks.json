@@ -1,5 +1,90 @@
 [
  {
+  "slug": "artwork-solide-incanti.html",
+  "title": "SOLIDE INCANTI",
+  "card_title": "SOLIDE INCANTI<br>A Temporary Digital Archive",
+  "date": "April 2026",
+  "tags": "#archive #uploadingsituationism #raspberrypi",
+  "intro": [
+   "An <em>edicola</em> is a compact green newspaper kiosk rising across Italian cities, at crossroads, in piazzas, by tram stops, or in front of that tunnel that takes you to the other side of town.",
+   "SOLIDE INCANTI reimagines that architecture as a temporary digital archive running off a single Raspberry Pi: a curated community library that travels across events and venues in Berlin (and beyond), available locally for a limited time at each stop. The archive doesn&#8217;t broadcast and doesn&#8217;t sit on anyone&#8217;s server: you plug in, you copy, and take something away."
+  ],
+  "credits": [
+   [
+    "Format",
+    [
+     "Temporary digital archive",
+     "Newspaper kiosk"
+    ]
+   ],
+   [
+    "Hardware",
+    [
+     "Raspberry Pi",
+     "Local network"
+    ]
+   ],
+   [
+    "First appearance",
+    [
+     "Cables of Resistance",
+     "FMP1, Berlin"
+    ]
+   ]
+  ],
+  "sections": [
+   [
+    "Uploading Situationism",
+    [
+     "SOLIDE INCANTI fosters dynamics of <em>Uploading Situationism</em>: encounters with digital archiving that are embodied, place-bound, and social. For the length of a gathering, the kiosk suspends the unmonitored flow of data from our personal devices to the service providers who usually mediate everything. The curatorial approach favours a slow, local exploration of gems surfacing from the network."
+    ]
+   ],
+   [
+    "Cables of Resistance",
+    [
+     "SOLIDE INCANTI made its first appearance at Cables of Resistance, the movements conference against Big Tech that filled FMP1 at Franz-Mehring-Platz over three days in April. The monumental conference space was built as the printing house of the SED&#8217;s Neues Deutschland, a single state monolith where one party&#8217;s voice was set in type and irradiated downward to the masses."
+    ]
+   ]
+  ],
+  "links": []
+ },
+ {
+  "slug": "artwork-programma-101.html",
+  "title": "Programma 101",
+  "card_title": "Programma 101<br>Who Killed Mario Tchou?",
+  "date": "2025",
+  "tags": "#Olivetti #theoryfiction #conspiracy #installation",
+  "intro": [
+   "PROGRAMMA 101 is a mixed media installation commissioned by MFRU Festival in Maribor: a theory-fiction excavation of Olivetti&#8217;s legacy, using conspiracy as a lens.",
+   "The research behind the installation is published in Drop #44, <a href=\"../writing/drop-44-programma-101.html\">PROGRAMMA 101 &#8212; Who Killed Mario Tchou?</a>"
+  ],
+  "credits": [
+   [
+    "Commission",
+    [
+     "MFRU Festival",
+     "Maribor"
+    ]
+   ],
+   [
+    "Medium",
+    [
+     "Mixed media installation"
+    ]
+   ],
+   [
+    "Materials",
+    [
+     "Two-channel video",
+     "Archival materials",
+     "Web environment"
+    ]
+   ]
+  ],
+  "sections": [],
+  "links": []
+ },
+ {
   "slug": "artwork-formicaio.html",
   "title": "Formicaio",
   "card_title": "Formicaio",

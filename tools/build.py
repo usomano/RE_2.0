@@ -964,11 +964,22 @@ for i, p in enumerate(pubs):
 
 # ----------------------------------------------------------------- ARTWORKS
 arts = load('artworks.json')
+
+
+def art_cover(a):
+    # Index cover: assets/images/artworks/<slug>-cover.webp, 3:2 for the 6x4 still.
+    slug = a['slug'].replace('artwork-', '').replace('.html', '')
+    rel = 'assets/images/artworks/%s-cover.webp' % slug
+    if not os.path.exists(os.path.join(ROOT, rel)):
+        return ''
+    alt = a['card_title'].split('<br>')[0]
+    return '<img src="../%s" alt="%s" loading="lazy">' % (rel, alt)
+
 rows = []
 for a in arts:
     rows.append(f"""                <li class="media-row">
                     <a href="{a['slug'].replace('artwork-', '').replace('.html', '')}.html">
-                        <div class="media-row__still"></div>
+                        <div class="media-row__still">{art_cover(a)}</div>
                         <div class="media-row__body">
                             <h2 class="media-row__title">{a['card_title']}</h2>
                             <p>{a['intro'][0]}</p>
