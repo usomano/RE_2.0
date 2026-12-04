@@ -913,7 +913,7 @@
 
 /* ---- nCHANT #01: image frames follow whole grid modules ---- */
 /* The artwork is composed for each frame ratio; the frame never crops it.
-   16-column desktop: 12x6 / 4x6 / 7x7.
+   16-column desktop: 12x6 / 4x6 / 7x6.
    13-column desktop: 9x6 / 4x6 / 4x4.
    Mobile: 11x6 for every figure. */
 .article .nchant-figure--wide,
@@ -922,7 +922,7 @@
 }
 
 .article .nchant-figure--square {
-    height: calc(var(--cell) * 7 - 1px);
+    height: calc(var(--cell) * 6 - 1px);
 }
 
 @media (min-width: 1350px) and (max-width: 1599px) {
