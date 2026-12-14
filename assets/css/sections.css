@@ -1578,6 +1578,14 @@
     .gallery { --g-w: 5; --g-h: 7; }
 }
 
+/* A strip of 16:9 frames (the Formicaio slides): 7 x 4 squares on desktop,
+   the whole 11-cell column by 6 on mobile. */
+.gallery--wide { --g-w: 7; --g-h: 4; }
+
+@media (max-width: 768px) {
+    .gallery--wide { --g-w: 11; --g-h: 6; }
+}
+
 /* 13-column desktop (1350-1599px): the content is 9 cells, too narrow for a
    7 + 4 or 4 + 7 pair side by side. The right-hand figure keeps its own width
    and moves to the next row, flush with the right edge of the content, so
