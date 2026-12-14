@@ -10,24 +10,24 @@
   ],
   "credits": [
    [
-    "Format",
+    "Media",
     [
-     "Temporary digital archive",
-     "Newspaper kiosk"
+     "Digital archive",
+     "Newspaper kiosk",
+     "Raspberry Pi"
     ]
    ],
    [
-    "Hardware",
-    [
-     "Raspberry Pi",
-     "Local network"
-    ]
-   ],
-   [
-    "First appearance",
+    "Commission",
     [
      "Cables of Resistance",
      "FMP1, Berlin"
+    ]
+   ],
+   [
+    "Credits",
+    [
+     "REINCANTAMENTO"
     ]
    ]
   ],
@@ -63,35 +63,29 @@
   ],
   "credits": [
    [
-    "Research",
+    "Media",
     [
-     "Alessandro Y. Longo",
-     "Anna Fasolato"
+     "Installation",
+     "Video"
     ]
    ],
    [
-    "Video editing",
+    "Commission",
     [
-     "Lapo Sorride"
+     "MFRU31, Esoteric Ecotechnics",
+     "MFRU, Maribor"
     ]
    ],
    [
-    "Web design",
+    "Credits",
     [
-     "osiom"
-    ]
-   ],
-   [
-    "Graphic design",
-    [
-     "Giorgio Craparo"
-    ]
-   ],
-   [
-    "Special thanks to the curators",
-    [
-     "Davide Bevilacqua",
-     "Lara Meja&#269;"
+     "Alessandro Y. Longo<span class=\"blk-credit__role\">Research</span>",
+     "Anna Fasolato<span class=\"blk-credit__role\">Research</span>",
+     "Lapo Sorride<span class=\"blk-credit__role\">Video editing</span>",
+     "osiom<span class=\"blk-credit__role\">Web design</span>",
+     "Giorgio Craparo<span class=\"blk-credit__role\">Graphic design</span>",
+     "Davide Bevilacqua<span class=\"blk-credit__role\">Curator</span>",
+     "Lara Meja&#269;<span class=\"blk-credit__role\">Curator</span>"
     ]
    ]
   ],
@@ -125,42 +119,28 @@
   ],
   "credits": [
    [
-    "Concept",
+    "Media",
     [
-     "Alessandro Y. Longo"
+     "Web experience",
+     "Conversational AI agent"
     ]
    ],
    [
-    "Research &amp; writing",
+    "Commission",
     [
-     "Alessandro Y. Longo",
-     "Arianna Longo"
+     "we are all users, till we are not",
+     "MACTE Digital, Termoli"
     ]
    ],
    [
-    "Soundtrack",
+    "Credits",
     [
-     "Kinked"
-    ]
-   ],
-   [
-    "Frontend development",
-    [
-     "Matteo Gevi",
-     "Alessandro Y. Longo"
-    ]
-   ],
-   [
-    "Backend development",
-    [
-     "Matteo Gevi"
-    ]
-   ],
-   [
-    "Special thanks",
-    [
-     "Marialaura Ghidini",
-     "Simone Robutti"
+     "Alessandro Y. Longo<span class=\"blk-credit__role\">Concept, research &amp; writing, frontend development</span>",
+     "Arianna Longo<span class=\"blk-credit__role\">Research &amp; writing</span>",
+     "Kinked<span class=\"blk-credit__role\">Soundtrack</span>",
+     "Matteo Gevi<span class=\"blk-credit__role\">Frontend &amp; backend development</span>",
+     "Marialaura Ghidini<span class=\"blk-credit__role\">Curator</span>",
+     "Simone Robutti<span class=\"blk-credit__role\">Special thanks</span>"
     ]
    ]
   ],
@@ -204,44 +184,31 @@
   ],
   "credits": [
    [
-    "Research &amp; writing",
+    "Media",
     [
-     "Alessandro Y. Longo",
-     "Jeein Shein",
-     "Anna Fasolato"
+     "Video essay"
     ]
    ],
    [
-    "Artistic direction",
+    "Commission",
     [
-     "Alessandro Y. Longo",
-     "Anna Fasolato"
+     "Codici Magici",
+     "MO.CA, Brescia"
     ]
    ],
    [
-    "Direction assistant",
+    "Credits",
     [
-     "Alessandro Barbetti"
-    ]
-   ],
-   [
-    "Video editing",
-    [
-     "Stranding Production",
-     "Anna Fasolato"
-    ]
-   ],
-   [
-    "Title design",
-    [
-     "Giorgio Craparo"
-    ]
-   ],
-   [
-    "Sound design &amp; original tracks",
-    [
-     "Kinked",
-     "Dori Sorride"
+     "Alessandro Y. Longo<span class=\"blk-credit__role\">Research &amp; writing, artistic direction</span>",
+     "Jeein Shein<span class=\"blk-credit__role\">Research &amp; writing</span>",
+     "Anna Fasolato<span class=\"blk-credit__role\">Research &amp; writing, artistic direction, video editing</span>",
+     "Alessandro Barbetti<span class=\"blk-credit__role\">Direction assistant</span>",
+     "Stranding Production<span class=\"blk-credit__role\">Video editing</span>",
+     "Giorgio Craparo<span class=\"blk-credit__role\">Title design</span>",
+     "Kinked<span class=\"blk-credit__role\">Sound design &amp; original tracks</span>",
+     "Dori Sorride<span class=\"blk-credit__role\">Sound design &amp; original tracks</span>",
+     "Marialaura Ghidini<span class=\"blk-credit__role\">Curator</span>",
+     "Sara Bortoletto<span class=\"blk-credit__role\">Curator</span>"
     ]
    ]
   ],
@@ -290,23 +257,24 @@
   ],
   "credits": [
    [
-    "Concept &amp; research",
+    "Media",
     [
-     "Anna Fasolato",
-     "Alessandro Y. Longo"
+     "Board game"
     ]
    ],
    [
-    "Artistic direction",
-    [
-     "Giorgio Craparo"
-    ]
-   ],
-   [
-    "Presented at",
+    "Commission",
     [
      "48h Neuk&#246;lln 2023",
-     "Berlin"
+     "48 Stunden Neuk&#246;lln, Berlin"
+    ]
+   ],
+   [
+    "Credits",
+    [
+     "Anna Fasolato<span class=\"blk-credit__role\">Concept &amp; research</span>",
+     "Alessandro Y. Longo<span class=\"blk-credit__role\">Concept &amp; research</span>",
+     "Giorgio Craparo<span class=\"blk-credit__role\">Artistic direction</span>"
     ]
    ]
   ],
@@ -350,16 +318,23 @@
   ],
   "credits": [
    [
-    "Authors",
+    "Media",
     [
-     "Vincenzo Grasso",
-     "ALMARE"
+     "Listening session, in Italian"
     ]
    ],
    [
-    "Language",
+    "Commission",
     [
-     "Italian"
+     "Verso",
+     "Fondazione Sandretto Re Rebaudengo, Turin"
+    ]
+   ],
+   [
+    "Credits",
+    [
+     "Vincenzo Grasso<span class=\"blk-credit__role\">Author</span>",
+     "ALMARE<span class=\"blk-credit__role\">Author</span>"
     ]
    ]
   ],
@@ -388,24 +363,25 @@
   ],
   "credits": [
    [
-    "Created by",
+    "Media",
     [
-     "<a href=\"https://www.instagram.com/ma.amnd/\" target=\"_blank\" rel=\"noopener\">Marcello Ammendolia</a>",
-     "Daniele Rigante",
-     "Alessandro Y. Longo"
+     "Performance",
+     "Installation"
     ]
    ],
    [
-    "Presented at",
+    "Commission",
     [
-     "<a href=\"https://www.facebook.com/events/341704747763037/\" target=\"_blank\" rel=\"noopener\">Holy Waters</a> &#8212; <a href=\"https://www.instagram.com/corrupted_visions/\" target=\"_blank\" rel=\"noopener\">Corrupted Vision</a>",
+     "<a href=\"https://www.facebook.com/events/341704747763037/\" target=\"_blank\" rel=\"noopener\">Holy Waters</a>, <a href=\"https://www.instagram.com/corrupted_visions/\" target=\"_blank\" rel=\"noopener\">Corrupted Vision</a>",
      "STASIS, Turin"
     ]
    ],
    [
-    "Date",
+    "Credits",
     [
-     "20 December 2021"
+     "<a href=\"https://www.instagram.com/ma.amnd/\" target=\"_blank\" rel=\"noopener\">Marcello Ammendolia</a><span class=\"blk-credit__role\">Author</span>",
+     "Daniele Rigante<span class=\"blk-credit__role\">Author</span>",
+     "Alessandro Y. Longo<span class=\"blk-credit__role\">Author</span>"
     ]
    ]
   ],

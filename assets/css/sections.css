@@ -704,6 +704,16 @@
     line-height: 17px;
 }
 
+/* Credits: the role sits under the name, one step quieter. */
+.blk-credit__role {
+    display: block;
+    opacity: 0.6;
+}
+
+.blk-credit dd:has(.blk-credit__role) + dd {
+    margin-top: 6px;
+}
+
 /* ---- A drop's long read ----
    The body is set a step up from the section pages' 16px and given more air:
    this is the one place on the site meant to be read for twenty minutes. */
