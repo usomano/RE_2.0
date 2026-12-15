@@ -529,16 +529,22 @@ talks = json.load(io.open(os.path.join(CONTENT, 'talks.json'), encoding='utf-8')
 
 
 def talk_card(t):
-    # As on the drops, the byline is there only when someone else is on stage.
-    sp = t.get('speakers') or []
-    by = f'<span class="card__by">{" &#183; ".join(sp)}</span>' if len(sp) > 1 else ''
     sub = f'<p class="card__abstract">{t["subtitle"]}</p>' if t.get('subtitle') else ''
+    # A talk given more than once (a launch in two cities) is one card with a
+    # line per occasion; the people on stage with Alessandro close the card.
+    when = "\n                            ".join(
+        f'<p class="card__meta">{i["date"]}' + (f' &#183; {i["venue"]}' if i['venue'] else '') + '</p>'
+        for i in t['instances'])
+    w = t.get('with') or []
+    names = (", ".join(w[:-1]) + " and " + w[-1]) if len(w) > 1 else (w[0] if w else '')
+    withp = f'<p class="card__meta">With {names}</p>' if names else ''
     body = f"""
                         <div class="card__body">
-                            <p class="card__kicker"><span class="card__no">{t['event']}</span>{by}</p>
+                            <p class="card__kicker"><span class="card__no">{t['event']}</span></p>
                             <h2 class="card__title">{t['title']}</h2>
                             {sub}
-                            <p class="card__meta">{t['date']} &#183; {t['venue']}</p>
+                            {when}
+                            {withp}
                         </div>
                     """
     inner = f'<a href="{t["href"]}">{body}</a>' if t.get('href') else f'<div class="card__static">{body}</div>'

@@ -1,15 +1,202 @@
 [
- {"title": "Matematica Automatizzata?", "subtitle": "", "event": "REINCANTAMENTO", "venue": "Palazzo Campana, Turin", "date": "December 2026", "year": 2026, "speakers": ["Alessandro Y. Longo"], "href": ""},
- {"title": "Persone Sintetiche", "subtitle": "Verso un&#8217;interpretabilit&#224; semiotica", "event": "Rust Speculative", "venue": "Universit&#224; Iuav di Venezia, Venice", "date": "November 2026", "year": 2026, "speakers": ["Alessandro Y. Longo", "Marco Mattei", "Giorgio Craparo"], "href": "../writing/drop-52-the-persona-space.html"},
- {"title": "Alchimia", "subtitle": "Storia di un&#8217;utopia perduta", "event": "Accademia Albertina", "venue": "Turin", "date": "January 2026", "year": 2026, "speakers": ["Alessandro Y. Longo"], "href": ""},
- {"title": "REINCANTAMENTO", "subtitle": "A Speculative Walkthrough", "event": "NABA", "venue": "Milan", "date": "November 2025", "year": 2025, "speakers": ["Alessandro Y. Longo"], "href": ""},
- {"title": "Alchemy", "subtitle": "Tale of a Forgotten Utopia", "event": "Raise Your Voice", "venue": "Post-Graduate Design Programme, Vienna", "date": "November 2025", "year": 2025, "speakers": ["Alessandro Y. Longo"], "href": ""},
- {"title": "Synthetic Intimacies", "subtitle": "", "event": "HackThePromise Festival", "venue": "Basel", "date": "October 2025", "year": 2025, "speakers": ["Alessandro Y. Longo"], "href": ""},
- {"title": "The Story of Programma 101", "subtitle": "", "event": "MFRU Festival", "venue": "Maribor", "date": "September 2025", "year": 2025, "speakers": ["Alessandro Y. Longo"], "href": "../artworks/programma-101.html"},
- {"title": "La follia del vedere", "subtitle": "", "event": "MAST Festival", "venue": "Scicli", "date": "August 2025", "year": 2025, "speakers": ["Alessandro Y. Longo"], "href": "../writing/drop-33-the-madness-of-vision.html"},
- {"title": "nCHANT #01", "subtitle": "On Digital Gardens", "event": "Launch", "venue": "Turin, Milan", "date": "July 2025", "year": 2025, "speakers": ["Alessandro Y. Longo"], "href": "../publishing/nchant-01.html"},
- {"title": "nCHANT #01", "subtitle": "On Digital Gardens", "event": "Launch", "venue": "Berlin", "date": "May 2025", "year": 2025, "speakers": ["Alessandro Y. Longo"], "href": "../publishing/nchant-01.html"},
- {"title": "Dissonant Cartomancies", "subtitle": "A God That Plays Dice", "event": "Unsound Festival", "venue": "Discourse Programme, Krak&#243;w", "date": "October 2024", "year": 2024, "speakers": ["Alessandro Y. Longo"], "href": ""},
- {"title": "Re-Enchanting the World?", "subtitle": "Looking for Fireflies in Times of Fascism", "event": "Casting a Spell", "venue": "Somos Gallery, Berlin", "date": "October 2024", "year": 2024, "speakers": ["Alessandro Y. Longo"], "href": "../writing/drop-18-looking-for-fireflies-in.html"},
- {"title": "Scraps from the Imaginary of Labour", "subtitle": "", "event": "L ABOR", "venue": "SAVVY Contemporary, Berlin", "date": "July 2024", "year": 2024, "speakers": ["Alessandro Y. Longo"], "href": ""}
+ {
+  "title": "Matematica Automatizzata?",
+  "subtitle": "",
+  "event": "REINCANTAMENTO",
+  "year": 2026,
+  "href": "",
+  "with": [],
+  "instances": [
+   {
+    "date": "December 2026",
+    "venue": "Palazzo Campana, Turin"
+   }
+  ]
+ },
+ {
+  "title": "Persone Sintetiche",
+  "subtitle": "Verso un&#8217;interpretabilit&#224; semiotica",
+  "event": "Rust Speculative",
+  "year": 2026,
+  "href": "../writing/drop-52-the-persona-space.html",
+  "with": [
+   "Marco Mattei",
+   "Giorgio Craparo"
+  ],
+  "instances": [
+   {
+    "date": "November 2026",
+    "venue": "Universit&#224; Iuav di Venezia, Venice"
+   }
+  ]
+ },
+ {
+  "title": "Alchimia",
+  "subtitle": "Storia di un&#8217;utopia perduta",
+  "event": "Accademia Albertina",
+  "year": 2026,
+  "href": "",
+  "with": [],
+  "instances": [
+   {
+    "date": "January 2026",
+    "venue": "Turin"
+   }
+  ]
+ },
+ {
+  "title": "REINCANTAMENTO",
+  "subtitle": "A Speculative Walkthrough",
+  "event": "NABA",
+  "year": 2025,
+  "href": "",
+  "with": [],
+  "instances": [
+   {
+    "date": "November 2025",
+    "venue": "Milan"
+   }
+  ]
+ },
+ {
+  "title": "Alchemy",
+  "subtitle": "Tale of a Forgotten Utopia",
+  "event": "Raise Your Voice",
+  "year": 2025,
+  "href": "",
+  "with": [],
+  "instances": [
+   {
+    "date": "November 2025",
+    "venue": "Post-Graduate Design Programme, Vienna"
+   }
+  ]
+ },
+ {
+  "title": "(We Need) A Manifestation, Not a Manifesto",
+  "subtitle": "Arcane Affinities",
+  "event": "Launch",
+  "year": 2025,
+  "with": [
+   "Anna Fasolato",
+   "Simone Robutti",
+   "Giorgio Craparo"
+  ],
+  "instances": [
+   {
+    "date": "November 2025",
+    "venue": ""
+   }
+  ],
+  "href": "../publishing/arcane-affinities.html"
+ },
+ {
+  "title": "Synthetic Intimacies",
+  "subtitle": "",
+  "event": "HackThePromise Festival",
+  "year": 2025,
+  "href": "",
+  "with": [],
+  "instances": [
+   {
+    "date": "October 2025",
+    "venue": "Basel"
+   }
+  ]
+ },
+ {
+  "title": "The Story of Programma 101",
+  "subtitle": "",
+  "event": "MFRU Festival",
+  "year": 2025,
+  "href": "../artworks/programma-101.html",
+  "with": [],
+  "instances": [
+   {
+    "date": "September 2025",
+    "venue": "Maribor"
+   }
+  ]
+ },
+ {
+  "title": "La follia del vedere",
+  "subtitle": "",
+  "event": "MAST Festival",
+  "year": 2025,
+  "href": "../writing/drop-33-the-madness-of-vision.html",
+  "with": [],
+  "instances": [
+   {
+    "date": "August 2025",
+    "venue": "Scicli"
+   }
+  ]
+ },
+ {
+  "title": "nCHANT #01",
+  "subtitle": "On Digital Gardens",
+  "event": "Launch",
+  "year": 2025,
+  "with": [
+   "Edin Barbi Cinti",
+   "Giorgio Craparo",
+   "Marco Mattei",
+   "Elisa Carini"
+  ],
+  "instances": [
+   {
+    "date": "July 2025",
+    "venue": "Milan &#183; Production by Merge"
+   },
+   {
+    "date": "May 2025",
+    "venue": "Berlin &#183; Music by Kinked"
+   }
+  ],
+  "href": "../publishing/nchant-01.html"
+ },
+ {
+  "title": "A Road to Nowhere",
+  "subtitle": "",
+  "event": "FMR 2026 Prolog",
+  "year": 2025,
+  "with": [
+   "Anna Fasolato"
+  ],
+  "instances": [
+   {
+    "date": "May 2025",
+    "venue": "Linz"
+   }
+  ],
+  "href": ""
+ },
+ {
+  "title": "Re-Enchanting the World?",
+  "subtitle": "Looking for Fireflies in Times of Fascism",
+  "event": "Casting a Spell",
+  "year": 2024,
+  "href": "../writing/drop-18-looking-for-fireflies-in.html",
+  "with": [],
+  "instances": [
+   {
+    "date": "October 2024",
+    "venue": "Somos Gallery, Berlin"
+   }
+  ]
+ },
+ {
+  "title": "Scraps from the Imaginary of Labour",
+  "subtitle": "",
+  "event": "L ABOR",
+  "year": 2024,
+  "href": "",
+  "with": [],
+  "instances": [
+   {
+    "date": "July 2024",
+    "venue": "SAVVY Contemporary, Berlin"
+   }
+  ]
+ }
 ]
