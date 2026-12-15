@@ -15,64 +15,20 @@
    "Digital gardens represent realms for autonomous knowledge organisation and self-expression, elements that commercial platforms continue to short-circuit. They function as fields of seeded ideas and unfinished thoughts, waiting for their time to flourish, die, and be born again. A wilder, more personal Web waiting to be rediscovered."
   ],
   "credits": [
-   [
-    "Contributors",
-    [
-     "Alessandro Y. Longo",
-     "Christopher Dake-Outhet",
-     "Simone Robutti",
-     "Federico Poni",
-     "Elisa Carini",
-     "Marco Mattei",
-     "Edin Barbi Cinti"
-    ]
-   ],
-   [
-    "Design",
-    [
-     "Giorgio Craparo"
-    ]
-   ],
-   [
-    "Proofreading",
-    [
-     "Gabriele Tomasi"
-    ]
-   ],
-   [
-    "Printer",
-    [
-     "SkillPress, Venice"
-    ]
-   ],
-   [
-    "Funded by",
-    [
-     "Trust Community"
-    ]
-   ],
-   [
-    "Special thanks",
-    [
-     "Anna Fasolato",
-     "Jeein",
-     "Kinked"
-    ]
-   ]
+   ["Contributors", ["Alessandro Y. Longo", "Christopher Dake-Outhet", "Simone Robutti", "Federico Poni", "Elisa Carini", "Marco Mattei", "Edin Barbi Cinti"]],
+   ["Design", ["Giorgio Craparo"]],
+   ["Proofreading", ["Gabriele Tomasi"]],
+   ["Printer", ["SkillPress, Venice"]],
+   ["Funded by", ["Trust Community"]],
+   ["Special thanks", ["Anna Fasolato", "Jeein", "Kinked"]]
   ],
   "sections": [
-   [
-    "Contents",
-    [
-     "This 92-page publication features a research report based on interviews with 20+ practitioners from the Trust community in Berlin, alongside thoughts on fractal software structures, practical guides for creating self-hosted digital gardens, philosophical dialogue on desire, and spatial analyses of garden environments."
-    ]
-   ],
-   [
-    "Specifications",
-    [
-     "Dimensions 176 &#215; 250 mm. 92 pages. ISSN 3052-1556. Graphic design by Giorgio Craparo, printed by SkillPress in Venice, Italy. Funded by the Trust Community."
-    ]
-   ]
+   ["Contents", [
+    "This 92-page publication features a research report based on interviews with 20+ practitioners from the Trust community in Berlin, alongside thoughts on fractal software structures, practical guides for creating self-hosted digital gardens, philosophical dialogue on desire, and spatial analyses of garden environments."
+   ]],
+   ["Specifications", [
+    "Dimensions 176 &#215; 250 mm. 92 pages. ISSN 3052-1556. Graphic design by Giorgio Craparo, printed by SkillPress in Venice, Italy. Funded by the Trust Community."
+   ]]
   ],
   "availability": "Released May 17, 2025 in a limited run of 50. Not available.",
   "buy": "https://reincantamento-publishing.metalabel.com/nchant01"
@@ -92,53 +48,17 @@
    "Mapping the edges of hermetic practices, Arcane Affinities gathers artworks, essays, and experimental methods exploring how esoteric thinking can restore agency. The catalogue is co-published with servus.at, the legendary Linz-based platform for net culture and critical digital practice."
   ],
   "credits": [
-   [
-    "Graphic design",
-    [
-     "Giorgio Craparo"
-    ]
-   ],
-   [
-    "Co-publisher",
-    [
-     "servus.at",
-     "Linz-based platform for net culture and critical digital practice"
-    ]
-   ],
-   [
-    "Printer",
-    [
-     "SkillPress, Venice"
-    ]
-   ],
-   [
-    "Typefaces",
-    [
-     "Ortica Linear &#8212; Benedetta Bovani / collletttivo",
-     "Jacquard 12 &#8212; Sarah Cadigan-Fried / softtypes"
-    ]
-   ],
-   [
-    "Papers",
-    [
-     "Fedrigoni Materica Terra Gialla 250g",
-     "Fedrigoni Arena Natural Rough 100g"
-    ]
-   ],
-   [
-    "ISBN",
-    [
-     "978-3-9504200-4-3"
-    ]
-   ]
+   ["Graphic design", ["Giorgio Craparo"]],
+   ["Co-publisher", ["servus.at", "Linz-based platform for net culture and critical digital practice"]],
+   ["Printer", ["SkillPress, Venice"]],
+   ["Typefaces", ["Ortica Linear &#8212; Benedetta Bovani / collletttivo", "Jacquard 12 &#8212; Sarah Cadigan-Fried / softtypes"]],
+   ["Papers", ["Fedrigoni Materica Terra Gialla 250g", "Fedrigoni Arena Natural Rough 100g"]],
+   ["ISBN", ["978-3-9504200-4-3"]]
   ],
   "sections": [
-   [
-    "Specifications",
-    [
-     "Dimensions 170 &#215; 240 mm. 68 pages, staple binding. ISBN 978-3-9504200-4-3. Graphic design by Giorgio Craparo, digitally printed by SkillPress, Venice, Italy. Typeset with Ortica Linear and Jacquard 12, on Fedrigoni Materica Terra Gialla 250g and Arena Natural Rough 100g. Co-published with servus.at."
-    ]
-   ]
+   ["Specifications", [
+    "Dimensions 170 &#215; 240 mm. 68 pages, staple binding. ISBN 978-3-9504200-4-3. Graphic design by Giorgio Craparo, digitally printed by SkillPress, Venice, Italy. Typeset with Ortica Linear and Jacquard 12, on Fedrigoni Materica Terra Gialla 250g and Arena Natural Rough 100g. Co-published with servus.at."
+   ]]
   ],
   "availability": "Released November 18, 2025 in a limited run of 20, at $15 plus $5 shipping. Sold out.",
   "buy": "https://reincantamento-publishing.metalabel.com/record_2xk7ve9cr6v7stxk7"
