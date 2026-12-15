@@ -463,7 +463,7 @@
         return;
     }
     document.querySelectorAll('.card__media--slides, .slides').forEach((frame) => {
-        const imgs = frame.querySelectorAll('img');
+        const imgs = frame.querySelectorAll('img, video');
         if (imgs.length < 2) return;
         let i = 0;
         setInterval(() => {

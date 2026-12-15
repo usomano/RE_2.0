@@ -20,7 +20,9 @@
   "href": "",
   "description": "",
   "slides": [
-   "assets/images/talks/matematica-automatizzata.mp4"
+   "assets/images/talks/matematica-automatizzata.mp4",
+   "assets/images/talks/matematica-automatizzata-1.webp",
+   "assets/images/talks/matematica-automatizzata-2.webp"
   ]
  },
  {
@@ -42,7 +44,33 @@
   ],
   "href": "../writing/drop-52-the-persona-space.html",
   "description": "Who&#8217;s really speaking in a Large Language Model? From the Shoggoth meme to the persona of interpretability research, a proposal for vectorial semiotics.",
-  "slides": []
+  "slides": [
+   "assets/images/talks/persone-sintetiche-1.webp",
+   "assets/images/talks/persone-sintetiche-2.webp"
+  ]
+ },
+ {
+  "kind": "Talk",
+  "title": "The Ripple Skinning of Culture",
+  "subtitle": "On the Symbolic Economy of Generative AI",
+  "year": 2026,
+  "instances": [
+   {
+    "date": "October 2026",
+    "host": "Queen Kotti",
+    "city": "Berlin",
+    "note": ""
+   }
+  ],
+  "with": [
+   "Morgane Billuart",
+   "Christopher Dake-Outhet"
+  ],
+  "href": "",
+  "description": "Tokenised language makes every cultural unit equivalent and swappable: production becomes the craft of applying new skins onto existing forms, and as these skins circulate they ripple into a new algorithmic folklore. Morgane Billuart in conversation with Alessandro Y. Longo and Christopher Dake-Outhet on brainrot memes, AI personas, video game incursions and slopensource software, and an introduction to Minor Index, the AI lab training small models as tools for research and play.",
+  "slides": [
+   "assets/images/talks/ripple-skinning.mp4"
+  ]
  },
  {
   "kind": "Lecture",
@@ -215,7 +243,8 @@
    "Edin Barbi Cinti",
    "Giorgio Craparo",
    "Marco Mattei",
-   "Elisa Carini"
+   "Elisa Carini",
+   "Christopher Dake-Outhet"
   ],
   "href": "../publishing/nchant-01.html",
   "description": "The launch of nCHANT&#8217;s inaugural issue, On Digital Gardens: symbolic spaces that embody the desire for a post-capitalist Internet.",
