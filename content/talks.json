@@ -2,7 +2,7 @@
  {
   "kind": "Talk",
   "title": "Matematica Automatizzata?",
-  "subtitle": "Una discussione aperta sulla crisi della matematica nell&#8217;era post-IA",
+  "subtitle": "Automated Mathematics? An Open Discussion on the Crisis of Mathematics in the Post-AI Era",
   "year": 2026,
   "instances": [
    {
@@ -13,6 +13,7 @@
    }
   ],
   "with": [
+   "Alessandro Y. Longo",
    "Daniele Pellegrino",
    "Viola Bergese",
    "Alberto Properzi"
@@ -28,7 +29,7 @@
  {
   "kind": "Talk",
   "title": "Persone Sintetiche",
-  "subtitle": "Verso un&#8217;interpretabilit&#224; semiotica",
+  "subtitle": "Synthetic Persons: Towards a Semiotic Interpretability",
   "year": 2026,
   "instances": [
    {
@@ -39,6 +40,7 @@
    }
   ],
   "with": [
+   "Alessandro Y. Longo",
    "Marco Mattei",
    "Giorgio Craparo"
   ],
@@ -63,6 +65,7 @@
    }
   ],
   "with": [
+   "Alessandro Y. Longo",
    "Morgane Billuart",
    "Christopher Dake-Outhet"
   ],
@@ -75,7 +78,7 @@
  {
   "kind": "Lecture",
   "title": "Alchimia",
-  "subtitle": "Storia di un&#8217;utopia perduta",
+  "subtitle": "Alchemy: Tale of a Forgotten Utopia",
   "year": 2026,
   "instances": [
    {
@@ -85,7 +88,9 @@
     "note": ""
    }
   ],
-  "with": [],
+  "with": [
+   "Alessandro Y. Longo"
+  ],
   "href": "",
   "description": "",
   "slides": [
@@ -105,7 +110,9 @@
     "note": ""
    }
   ],
-  "with": [],
+  "with": [
+   "Alessandro Y. Longo"
+  ],
   "href": "",
   "description": "",
   "slides": []
@@ -123,7 +130,9 @@
     "note": ""
    }
   ],
-  "with": [],
+  "with": [
+   "Alessandro Y. Longo"
+  ],
   "href": "",
   "description": "",
   "slides": []
@@ -142,6 +151,7 @@
    }
   ],
   "with": [
+   "Alessandro Y. Longo",
    "Anna Fasolato",
    "Simone Robutti",
    "Giorgio Craparo"
@@ -165,7 +175,9 @@
     "note": ""
    }
   ],
-  "with": [],
+  "with": [
+   "Alessandro Y. Longo"
+  ],
   "href": "",
   "description": "",
   "slides": [
@@ -186,6 +198,7 @@
    }
   ],
   "with": [
+   "Alessandro Y. Longo",
    "Anna Fasolato",
    "&#352;UM Magazine"
   ],
@@ -199,7 +212,7 @@
  {
   "kind": "Talk",
   "title": "La follia del vedere",
-  "subtitle": "",
+  "subtitle": "The Madness of Seeing",
   "year": 2025,
   "instances": [
    {
@@ -209,7 +222,9 @@
     "note": ""
    }
   ],
-  "with": [],
+  "with": [
+   "Alessandro Y. Longo"
+  ],
   "href": "../writing/drop-33-the-madness-of-vision.html",
   "description": "Built on the essay first published on Not (Nero Editions) in 2021: the optical metaphors and the baroque character of digitality, read against today&#8217;s AI aesthetics, from drone warfare to AI slop.",
   "slides": []
@@ -240,6 +255,7 @@
    }
   ],
   "with": [
+   "Alessandro Y. Longo",
    "Edin Barbi Cinti",
    "Giorgio Craparo",
    "Marco Mattei",
@@ -269,6 +285,7 @@
    }
   ],
   "with": [
+   "Alessandro Y. Longo",
    "Anna Fasolato"
   ],
   "href": "",
@@ -288,7 +305,9 @@
     "note": ""
    }
   ],
-  "with": [],
+  "with": [
+   "Alessandro Y. Longo"
+  ],
   "href": "../writing/drop-18-looking-for-fireflies-in.html",
   "description": "A brief journey through the ruins of modernity and a utopian effort to restore glimpses of hope and light. Speaking in what appear to be catastrophic times, Alessandro contextualised REINCANTAMENTO&#8217;s work, suggesting softly embracing the chaos and starting to imagine and manifest different realities.",
   "slides": []
@@ -306,7 +325,9 @@
     "note": ""
    }
   ],
-  "with": [],
+  "with": [
+   "Alessandro Y. Longo"
+  ],
   "href": "",
   "description": "",
   "slides": []

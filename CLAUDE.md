@@ -122,7 +122,9 @@ Decided by Ale; `build.py` enforces the first two on the drops (`house_names`,
 (`listing_page`): cards by year, newest first. Every card carries the same
 metadata, in this order: kind (Talk / Lecture / Launch / Workshop), title,
 subtitle, one line per occasion `date · host, city · note`, then `With A, B and
-C`, then the description. An occasion with no host or city just drops it; one
+C`, then the description. On Talks the `With` line always opens with Alessandro
+Y. Longo. An Italian title stays in Italian and its subtitle is the English
+translation, in Title Case (title and Italian subtitle translated together). An occasion with no host or city just drops it; one
 event in two places is one card with two `instances` (nCHANT #01). A card can
 carry `slides`: images stacked in the media frame and crossfaded by `site.js`
 every 3s (none under reduced motion). The slides frame is one square of the
