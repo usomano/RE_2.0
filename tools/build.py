@@ -528,6 +528,22 @@ made.append(page('writing/archive.html', 'REINCANTAMENTO &#8212; Archive',
 talks = json.load(io.open(os.path.join(CONTENT, 'talks.json'), encoding='utf-8'))
 
 
+# The slides frame takes the shape that crops the run least: 16:9 for stills
+# from a stage (the default), a square, or 4:5 for the portrait photos and
+# posters most events are shot in. Each candidate is scored by how much of
+# every image it shows under object-fit: cover, and the best mean wins.
+SLIDE_SHAPES = (('', 16 / 9), (' card__media--sq', 1.0), (' card__media--4x5', 0.8))
+
+
+def slides_shape(imgs):
+    ratios = [w / h for w, h in (webp_size(os.path.join(ROOT, x)) for x in imgs) if h]
+    if not ratios:
+        return ''
+    def shown(box):
+        return sum(min(r, box) / max(r, box) for r in ratios) / len(ratios)
+    return max(SLIDE_SHAPES, key=lambda s: shown(s[1]))[0]
+
+
 def talk_card(t):
     """Every talk card carries the same fields in the same order: the kind
     (Talk, Lecture, Launch), title, subtitle, one line per occasion
@@ -546,7 +562,7 @@ def talk_card(t):
     # A talk can carry a run of slides instead of a still: they sit stacked in
     # the media frame and site.js crossfades them. Without JS the first shows.
     imgs = [x for x in t.get('slides') or [] if os.path.exists(os.path.join(ROOT, x))]
-    slides = ('<div class="card__media card__media--slides">' + ''.join(
+    slides = (f'<div class="card__media card__media--slides{slides_shape(imgs)}">' + ''.join(
         f'<img src="../{x}" alt="" loading="lazy"{" class=\"is-on\"" if n == 0 else ""}>'
         for n, x in enumerate(imgs)) + '</div>') if imgs else ''
     body = f"""
