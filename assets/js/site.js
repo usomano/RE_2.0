@@ -421,3 +421,19 @@
         });
     }
 })();
+
+/* Talk slides: every few seconds the next image in the frame fades in. Paused
+   for readers who ask for reduced motion — they keep the first slide. */
+(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    document.querySelectorAll('.card__media--slides').forEach((frame) => {
+        const imgs = frame.querySelectorAll('img');
+        if (imgs.length < 2) return;
+        let i = 0;
+        setInterval(() => {
+            imgs[i].classList.remove('is-on');
+            i = (i + 1) % imgs.length;
+            imgs[i].classList.add('is-on');
+        }, 3000);
+    });
+})();

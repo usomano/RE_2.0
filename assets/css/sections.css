@@ -211,6 +211,33 @@
     object-fit: contain;
 }
 
+/* A talk's slides: stacked in the frame, one shown at a time, crossfaded by
+   site.js. The frame keeps the slides' 16:9, rounded to whole rows. */
+.card__media--slides {
+    position: relative;
+    height: calc(var(--cell) * 6 - 1px);
+}
+
+@media (min-width: 769px) {
+    .card__media--slides {
+        --card-cols: calc((var(--cols, 16) - 4) / 3);
+        height: calc(var(--cell) * 2 - 1px);    /* fallback: no round() */
+        height: calc(var(--cell) * round(nearest, var(--card-cols) * 0.5625, 1) - 1px);
+    }
+}
+
+.card__media--slides img {
+    position: absolute;
+    inset: 0;
+    object-fit: cover;
+    opacity: 0;
+    transition: opacity 0.9s ease;
+}
+
+.card__media--slides img.is-on {
+    opacity: 1;
+}
+
 .card__media video {
     width: 100%;
     height: 100%;

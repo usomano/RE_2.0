@@ -14,7 +14,8 @@
   ],
   "with": [],
   "href": "",
-  "description": ""
+  "description": "",
+  "slides": []
  },
  {
   "kind": "Talk",
@@ -34,7 +35,8 @@
    "Giorgio Craparo"
   ],
   "href": "../writing/drop-52-the-persona-space.html",
-  "description": "Who&#8217;s really speaking in a Large Language Model? From the Shoggoth meme to the persona of interpretability research, a proposal for vectorial semiotics."
+  "description": "Who&#8217;s really speaking in a Large Language Model? From the Shoggoth meme to the persona of interpretability research, a proposal for vectorial semiotics.",
+  "slides": []
  },
  {
   "kind": "Lecture",
@@ -51,7 +53,8 @@
   ],
   "with": [],
   "href": "",
-  "description": ""
+  "description": "",
+  "slides": []
  },
  {
   "kind": "Lecture",
@@ -68,7 +71,8 @@
   ],
   "with": [],
   "href": "",
-  "description": ""
+  "description": "",
+  "slides": []
  },
  {
   "kind": "Lecture",
@@ -85,7 +89,8 @@
   ],
   "with": [],
   "href": "",
-  "description": ""
+  "description": "",
+  "slides": []
  },
  {
   "kind": "Launch",
@@ -106,7 +111,8 @@
    "Giorgio Craparo"
   ],
   "href": "../publishing/arcane-affinities.html",
-  "description": "The launch of Arcane Affinities, a catalogue bridging Esoteric Algorithms and Re-Enchanted Technologies at Panke Gallery and Esoteric Ecotechnics at MFRU, co-published with servus.at."
+  "description": "The launch of Arcane Affinities, a catalogue bridging Esoteric Algorithms and Re-Enchanted Technologies at Panke Gallery and Esoteric Ecotechnics at MFRU, co-published with servus.at.",
+  "slides": []
  },
  {
   "kind": "Talk",
@@ -123,7 +129,8 @@
   ],
   "with": [],
   "href": "",
-  "description": ""
+  "description": "",
+  "slides": []
  },
  {
   "kind": "Talk",
@@ -142,7 +149,8 @@
    "&#352;UM Journal"
   ],
   "href": "../artworks/programma-101.html",
-  "description": "REINCANTAMENTO discusses the research behind PROGRAMMA 101, asking how a whole vision of the future can disappear almost overnight, in conversation with &#352;UM, who worked on the legacy of the Slovenian computer manufacturer Iskra Delta (1974&#8211;1988)."
+  "description": "REINCANTAMENTO discusses the research behind PROGRAMMA 101, asking how a whole vision of the future can disappear almost overnight, in conversation with &#352;UM, who worked on the legacy of the Slovenian computer manufacturer Iskra Delta (1974&#8211;1988).",
+  "slides": []
  },
  {
   "kind": "Talk",
@@ -159,7 +167,8 @@
   ],
   "with": [],
   "href": "../writing/drop-33-the-madness-of-vision.html",
-  "description": "Built on the essay first published on Not (Nero Editions) in 2021: the optical metaphors and the baroque character of digitality, read against today&#8217;s AI aesthetics, from drone warfare to AI slop."
+  "description": "Built on the essay first published on Not (Nero Editions) in 2021: the optical metaphors and the baroque character of digitality, read against today&#8217;s AI aesthetics, from drone warfare to AI slop.",
+  "slides": []
  },
  {
   "kind": "Launch",
@@ -187,7 +196,13 @@
    "Elisa Carini"
   ],
   "href": "../publishing/nchant-01.html",
-  "description": "The launch of nCHANT&#8217;s inaugural issue, On Digital Gardens: symbolic spaces that embody the desire for a post-capitalist Internet."
+  "description": "The launch of nCHANT&#8217;s inaugural issue, On Digital Gardens: symbolic spaces that embody the desire for a post-capitalist Internet.",
+  "slides": [
+   "assets/images/talks/nchant-01-launch-1.webp",
+   "assets/images/talks/nchant-01-launch-2.webp",
+   "assets/images/talks/nchant-01-launch-3.webp",
+   "assets/images/talks/nchant-01-launch-4.webp"
+  ]
  },
  {
   "kind": "Talk",
@@ -206,7 +221,8 @@
    "Anna Fasolato"
   ],
   "href": "",
-  "description": ""
+  "description": "",
+  "slides": []
  },
  {
   "kind": "Talk",
@@ -223,7 +239,8 @@
   ],
   "with": [],
   "href": "../writing/drop-18-looking-for-fireflies-in.html",
-  "description": "A brief journey through the ruins of modernity and a utopian effort to restore glimpses of hope and light. Speaking in what appear to be catastrophic times, Alessandro contextualised REINCANTAMENTO&#8217;s work, suggesting softly embracing the chaos and starting to imagine and manifest different realities."
+  "description": "A brief journey through the ruins of modernity and a utopian effort to restore glimpses of hope and light. Speaking in what appear to be catastrophic times, Alessandro contextualised REINCANTAMENTO&#8217;s work, suggesting softly embracing the chaos and starting to imagine and manifest different realities.",
+  "slides": []
  },
  {
   "kind": "Talk",
@@ -240,6 +257,7 @@
   ],
   "with": [],
   "href": "",
-  "description": ""
+  "description": "",
+  "slides": []
  }
 ]

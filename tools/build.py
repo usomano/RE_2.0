@@ -543,7 +543,14 @@ def talk_card(t):
     names = (", ".join(w[:-1]) + " and " + w[-1]) if len(w) > 1 else (w[0] if w else '')
     withp = f'<p class="card__meta">With {names}</p>' if names else ''
     desc = f'<p class="card__desc">{t["description"]}</p>' if t.get('description') else ''
+    # A talk can carry a run of slides instead of a still: they sit stacked in
+    # the media frame and site.js crossfades them. Without JS the first shows.
+    imgs = [x for x in t.get('slides') or [] if os.path.exists(os.path.join(ROOT, x))]
+    slides = ('<div class="card__media card__media--slides">' + ''.join(
+        f'<img src="../{x}" alt="" loading="lazy"{" class=\"is-on\"" if n == 0 else ""}>'
+        for n, x in enumerate(imgs)) + '</div>') if imgs else ''
     body = f"""
+                        {slides}
                         <div class="card__body">
                             <p class="card__kicker"><span class="card__no">{t['kind']}</span></p>
                             <h2 class="card__title">{t['title']}</h2>
