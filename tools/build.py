@@ -601,8 +601,7 @@ def listing_page(name, items, desc):
 made.append(listing_page('Talks', talks, 'Talks and lectures by REINCANTAMENTO.'))
 workshops = json.load(io.open(os.path.join(CONTENT, 'workshops.json'), encoding='utf-8'))
 made.append(listing_page('Workshops', workshops, 'Workshops by REINCANTAMENTO.'))
-learning = json.load(io.open(os.path.join(CONTENT, 'learning.json'), encoding='utf-8'))
-made.append(listing_page('Learning', learning, 'Learning programmes by REINCANTAMENTO.'))
+
 
 
 # ---- drop pages: convert the exported Substack body into the block system ----
@@ -1209,6 +1208,83 @@ for i, a in enumerate(arts):
             + next_band('Next artwork', nxt['title'], nslug + '.html'))
     made.append(page('artworks/%s.html' % slug, 'REINCANTAMENTO &#8212; %s' % a['title'],
                      a['intro'][0][:150], 'Artworks', '../', main, switch=False))
+
+# ---- learning: the courses, content/learning.json -> learning/ ----
+# Learning holds the courses only. The index is the Artworks list (a still and
+# a few lines per course); each course has a page of its own shaped like an
+# artwork: cover, introduction, Format / Host / Credits, its sessions or
+# modules, and its images.
+courses = load('learning.json')
+
+
+def course_img(rel, alt, lazy=True):
+    if not os.path.exists(os.path.join(ROOT, rel)):
+        return ''
+    return '<img src="../%s" alt="%s"%s>' % (rel, alt, ' loading="lazy"' if lazy else '')
+
+
+def course_figures(c):
+    out = []
+    spans = [('c-l4', 4), ('c-r7', 7)] if len(c['figures']) > 1 else [('c-l4', 4)]
+    for (cls, cols), (f, alt) in zip(spans, c['figures']):
+        rel = 'assets/images/learning/' + f
+        size = webp_size(os.path.join(ROOT, rel))
+        if not size:
+            continue
+        rows, rows_m = max(1, round(cols * size[1] / size[0])), max(1, round(11 * size[1] / size[0]))
+        out.append(f'            <div class="blk-figure blk-figure--auto {cls} is-spaced" '
+                   f'style="--fig-rows: {rows}; --fig-rows-m: {rows_m};">{course_img(rel, alt)}</div>')
+    return "\n".join(out)
+
+
+rows = []
+for c in courses:
+    lede = re.sub(r'</?a\b[^>]*>', '', c['intro'][0])
+    rows.append(f"""                <li class="media-row">
+                    <a href="{c['slug']}.html">
+                        <div class="media-row__still">{course_img('assets/images/learning/%s-cover.webp' % c['slug'], c['title'])}</div>
+                        <div class="media-row__body">
+                            <h2 class="media-row__title">{c['title']}<br>{c['subtitle']}</h2>
+                            <p>{lede}</p>
+                            <p class="media-row__meta">{c['kind']} &#183; {c['when']} &#183; {c['where']}</p>
+                        </div>
+                    </a>
+                </li>""")
+
+made.append(page('learning/index.html', 'REINCANTAMENTO &#8212; Learning',
+                 'Courses and learning programmes by REINCANTAMENTO.', 'Learning', '../', """
+    <main id="main" tabindex="-1">
+
+        <div class="grid-row">
+            <h1 class="section-title">Learning</h1>
+        </div>
+
+        <div class="grid-row">
+            <ul class="media-list">
+
+""" + "\n\n".join(rows) + """
+
+            </ul>
+        </div>
+    </main>
+"""))
+
+for i, c in enumerate(courses):
+    nxt = courses[(i + 1) % len(courses)]
+    intro = "\n".join(f'                <p class="blk-text">{t}</p>' for t in c['intro'])
+    main = (title_row(c['title'], 'index.html', 'Back to Learning') + f"""
+            <div class="title-card title-card--cover c-wide is-spaced">{course_img('assets/images/learning/%s-cover.webp' % c['slug'], c['title'], lazy=False)}</div>
+
+            <div class="blk c-wide is-spaced">
+{intro}
+            </div>
+
+""" + credit_blocks(c['credits']) + "\n\n" + text_sections(c['sections']) + "\n\n"
+            + course_figures(c)
+            + (next_band('Next', nxt['title'], nxt['slug'] + '.html', aria='Next course') if len(courses) > 1 else '\n        </div>\n    </main>\n'))
+    made.append(page('learning/%s.html' % c['slug'], 'REINCANTAMENTO &#8212; %s' % c['title'],
+                     re.sub(r'<[^>]+>', '', c['intro'][0])[:150], 'Learning', '../', main, switch=False))
+
 
 print('built %d pages' % len(made))
 for grp in ('writing/', 'publishing/', 'artworks/'):
