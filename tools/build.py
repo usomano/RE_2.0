@@ -1238,16 +1238,23 @@ def course_syllabus(c):
     # Figures: rows tall at 4 cells, spanning ceil(rows / 2) sessions (each
     # session is at least two rows), cropped if the list runs out.
     figs = []
-    for f, alt in c['figures']:
-        rel = 'assets/images/learning/' + f
+    # An entry is [file, alt] or [file, alt, rows]: a stated row count crops
+    # the image to it and is left alone below. A file with a folder in its
+    # name is taken from the site root (an image shared with Workshops).
+    fixed = set()
+    for entry in c['figures']:
+        f, alt = entry[0], entry[1]
+        rel = f if '/' in f else 'assets/images/learning/' + f
         size = webp_size(os.path.join(ROOT, rel))
         if size:
             r = size[1] / size[0]
-            rows = max(1, round(4 * r))
+            rows = entry[2] if len(entry) > 2 else max(1, round(4 * r))
+            if len(entry) > 2:
+                fixed.add(len(figs))
             figs.append([rel, alt, r, rows, -(-rows // 2)])
     # Too many to fit beside the list: trim a row off the tallest odd ones
     # (never the first, usually the poster) before cropping at the bottom.
-    for fg in sorted(figs[1:], key=lambda fg: -fg[3]):
+    for fg in sorted((fg for k, fg in enumerate(figs) if k and k not in fixed), key=lambda fg: -fg[3]):
         if sum(x[4] for x in figs) <= len(sessions):
             break
         if fg[3] % 2 and fg[3] > 2:

@@ -159,8 +159,22 @@
     ],
     "figures": [
       [
-        "il-cielo-ha-un-limite-1.webp",
-        "Il Cielo Ha Un Limite: comunit&#224; di apprendimento per una societ&#224; tecno-cosciente. Baltan Laboratories, ARCI, REINCANTAMENTO"
+        "il-cielo-ha-un-limite-season-1.webp",
+        "Il Cielo Ha Un Limite, first season: the programme of sessions 1 to 5"
+      ],
+      [
+        "assets/images/workshops/algo-ritmica-1.webp",
+        "Algo-Ritmica at Jazz Is Dead! 2026, Cascina Falchera, Turin: the fishbowl under the trees",
+        4
+      ],
+      [
+        "il-cielo-ha-un-limite-season-2.webp",
+        "Il Cielo Ha Un Limite, second season: the programme of sessions 6 to 10"
+      ],
+      [
+        "assets/images/workshops/algo-ritmica-2.webp",
+        "Algo-Ritmica at Jazz Is Dead! 2026, Cascina Falchera, Turin",
+        4
       ]
     ],
     "sessions": [
@@ -248,7 +262,7 @@
       },
       {
         "no": "10",
-        "title": "Intimit&#224; e Tecnologia",
+        "title": "Tecnologie Vernacolari",
         "date": "February 2027",
         "place": "Circolo ARCI Anatra Zoppa, Turin",
         "guests": [],
