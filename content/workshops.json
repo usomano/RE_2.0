@@ -140,7 +140,12 @@
   "with": [],
   "href": "../learning/il-cielo-ha-un-limite.html#session-3",
   "description": "Exhaustion, distraction and the capture of attention by feeds. Individual detox is not enough: the session proposes collective practices of care for attention. Part of the programme Il Cielo Ha Un Limite.",
-  "slides": []
+  "slides": [
+   "assets/images/workshops/sovraccarico-1.webp",
+   "assets/images/workshops/sovraccarico-2.webp",
+   "assets/images/workshops/sovraccarico-3.webp",
+   "assets/images/workshops/sovraccarico-4.webp"
+  ]
  },
  {
   "kind": "Workshop",
