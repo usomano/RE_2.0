@@ -1376,7 +1376,6 @@ made.append(page('learning/index.html', 'REINCANTAMENTO &#8212; Learning',
 """))
 
 for i, c in enumerate(courses):
-    nxt = courses[(i + 1) % len(courses)]
     intro = "\n".join(f'                <p class="blk-text">{t}</p>' for t in c['intro'])
     main = (title_row(c['title'], 'index.html', 'Back to Learning') + f"""
             {course_cover(c)}
@@ -1393,7 +1392,7 @@ for i, c in enumerate(courses):
             </div>
 
 """ + course_syllabus(c) + "\n"
-            + (next_band('Next', nxt['title'], nxt['slug'] + '.html', aria='Next course') if len(courses) > 1 else '\n        </div>\n    </main>\n'))
+            + '\n        </div>\n    </main>\n')   # no next-course band: Ale, 15 Dec 2026
     made.append(page('learning/%s.html' % c['slug'], 'REINCANTAMENTO &#8212; %s' % c['title'],
                      re.sub(r'<[^>]+>', '', c['intro'][0])[:150], 'Learning', '../', main, switch=False))
 
