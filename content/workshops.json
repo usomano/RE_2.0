@@ -59,7 +59,9 @@
     "note": "Futuri Possibili"
    }
   ],
-  "with": [],
+  "with": [
+   "Marco Mattei"
+  ],
   "href": "",
   "description": "Alchemy was not a failed chemistry but a subversive worldview, founded on collaboration with nature and collective transformation. A lecture on alchemy, utopia and radical imagination, then a workshop on contemporary practices of attention and popular spirituality.",
   "slides": [
@@ -86,6 +88,7 @@
   "description": "Unmonitoring the Situation is REINCANTAMENTO and Silvia Russo&#8217;s series of public conversations to process the emotional burden of the polycrisis. For BaseCamp it takes the form of a d&#233;rive across the Castello and its Garden, into the eerie world of affective machines and synthetic intimacy.",
   "slides": [
    "assets/images/workshops/basecamp-1.webp",
+   "assets/images/workshops/basecamp-6.webp",
    "assets/images/workshops/basecamp-2.webp",
    "assets/images/workshops/basecamp-3.webp",
    "assets/images/workshops/basecamp-4.webp",
@@ -147,13 +150,22 @@
     "date": "April 2026",
     "host": "Salon am Moritzplatz",
     "city": "Berlin",
-    "note": ""
+    "note": "Episode I"
    }
   ],
-  "with": [],
+  "with": [
+   "Silvia Russo",
+   "Anika Krbetschek"
+  ],
   "href": "",
-  "description": "",
-  "slides": []
+  "description": "Unmonitoring the Situation is a series of public gatherings centred around conversation, encounter and exchange. On the eve of Workers&#8217; Day, the first edition focused on practices of solidarity, mutual aid and resource sharing, around a collective food ritual by Anika Krbetschek.",
+  "slides": [
+   "assets/images/workshops/unmonitoring-1.webp",
+   "assets/images/workshops/unmonitoring-2.webp",
+   "assets/images/workshops/unmonitoring-3.webp",
+   "assets/images/workshops/unmonitoring-4.webp",
+   "assets/images/workshops/unmonitoring-5.webp"
+  ]
  },
  {
   "kind": "Workshop",

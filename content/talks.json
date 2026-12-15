@@ -54,7 +54,9 @@
   "with": [],
   "href": "",
   "description": "",
-  "slides": []
+  "slides": [
+   "assets/images/talks/alchimia-1.webp"
+  ]
  },
  {
   "kind": "Lecture",
