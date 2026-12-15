@@ -114,7 +114,9 @@
   ],
   "href": "../publishing/arcane-affinities.html",
   "description": "The launch of Arcane Affinities, a catalogue bridging Esoteric Algorithms and Re-Enchanted Technologies at Panke Gallery and Esoteric Ecotechnics at MFRU, co-published with servus.at.",
-  "slides": []
+  "slides": [
+   "assets/images/talks/arcane-affinities-launch-1.webp"
+  ]
  },
  {
   "kind": "Talk",
@@ -138,8 +140,8 @@
  },
  {
   "kind": "Talk",
-  "title": "The Story of Programma 101",
-  "subtitle": "",
+  "title": "Uncovering Lost Futures",
+  "subtitle": "The Story of Programma 101",
   "year": 2025,
   "instances": [
    {
@@ -150,11 +152,15 @@
    }
   ],
   "with": [
-   "&#352;UM Journal"
+   "Anna Fasolato",
+   "&#352;UM Magazine"
   ],
   "href": "../artworks/programma-101.html",
   "description": "REINCANTAMENTO discusses the research behind PROGRAMMA 101, asking how a whole vision of the future can disappear almost overnight, in conversation with &#352;UM, who worked on the legacy of the Slovenian computer manufacturer Iskra Delta (1974&#8211;1988).",
-  "slides": []
+  "slides": [
+   "assets/images/talks/programma-101-1.webp",
+   "assets/images/talks/programma-101-2.webp"
+  ]
  },
  {
   "kind": "Talk",
@@ -185,6 +191,12 @@
     "host": "",
     "city": "Milan",
     "note": "Production by Merge"
+   },
+   {
+    "date": "July 2025",
+    "host": "Almanac",
+    "city": "Turin",
+    "note": "In conversation with Serena Doe Mazzini"
    },
    {
     "date": "May 2025",
