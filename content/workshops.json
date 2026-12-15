@@ -43,6 +43,9 @@
    "assets/images/learning/cielo-7/3.webp",
    "assets/images/learning/cielo-7/4.webp",
    "assets/images/learning/cielo-7/5.webp",
+   "assets/images/learning/cielo-7/7.webp",
+   "assets/images/learning/cielo-7/8.webp",
+   "assets/images/learning/cielo-7/9.webp",
    "assets/images/learning/cielo-7/1.webp"
   ]
  },
@@ -212,14 +215,15 @@
     "date": "March 2025",
     "host": "Baltan Laboratories",
     "city": "Eindhoven",
-    "note": ""
+    "note": "Technologies Otherwise"
    }
   ],
   "with": [],
   "href": "",
-  "description": "",
+  "description": "A lecture and workshop on enchantment, and its opposite, in digital spaces. Starting from Max Weber&#8217;s disenchantment, it asked whether algorithmic predictability, data extraction and endless scrolling enchant us or keep us in an optimised loop. It closed with a ritual of digital re-enchantment: each of us wrote down a habit to let go of, transform or reclaim, then burned the words outside.",
   "slides": [
    "assets/images/workshops/baltan-1.webp",
+   "assets/images/workshops/baltan-5.webp",
    "assets/images/workshops/baltan-2.webp",
    "assets/images/workshops/baltan-3.webp",
    "assets/images/workshops/baltan-4.webp"
