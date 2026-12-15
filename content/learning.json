@@ -1,5 +1,26 @@
 [
  {
+  "kind": "Course",
+  "title": "Architectures of Change",
+  "subtitle": "Introduction to Practical Political Organizing",
+  "year": 2026,
+  "instances": [
+   {
+    "date": "November&#8211;December 2026",
+    "host": "The Left Berlin",
+    "city": "Online",
+    "note": "Six classes"
+   }
+  ],
+  "with": [
+   "Simone Robutti",
+   "Miho Soon"
+  ],
+  "href": "https://architecturesofchange.xyz/",
+  "description": "The practical and conceptual tools necessary to build effective political organisations: power, organisations as systems, organisational design, leadership, facilitation, conflict, money, process design and governance. Hosted by The Left Berlin and REINCANTAMENTO.",
+  "slides": []
+ },
+ {
   "kind": "Programme",
   "title": "Il Cielo Ha Un Limite",
   "subtitle": "Comunit&#224; di apprendimento per una societ&#224; tecno-cosciente",
