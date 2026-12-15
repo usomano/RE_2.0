@@ -84,7 +84,7 @@ def header(current, up):
         <a href="{up}writing/index.html"{cur('Writings')}>Drops</a>
         <a href="{up}publishing/index.html"{cur('Publishing')}>Publishing</a>
         <a href="{up}artworks/index.html"{cur('Artworks')}>Artworks</a>
-        <span>Workshops</span><a href="{up}talks/index.html"{cur('Talks')}>Talks</a><span>Learning</span>
+        <a href="{up}workshops/index.html"{cur('Workshops')}>Workshops</a><a href="{up}talks/index.html"{cur('Talks')}>Talks</a><span>Learning</span>
       </nav>
       <a class="plugin-about" href="{up}about.html">About</a>
       <button class="plugin-menu" id="plugin-menu" type="button" aria-expanded="false" aria-controls="plugin-mobile-panel">Menu</button>
@@ -93,7 +93,7 @@ def header(current, up):
       <a href="{up}writing/index.html"{cur('Writings')}>Drops</a>
       <a href="{up}publishing/index.html"{cur('Publishing')}>Publishing</a>
       <a href="{up}artworks/index.html"{cur('Artworks')}>Artworks</a>
-      <span>Workshops</span><a href="{up}talks/index.html"{cur('Talks')}>Talks</a><span class="desktop-learning-only">Learning</span><a href="{up}about.html">About</a>
+      <a href="{up}workshops/index.html"{cur('Workshops')}>Workshops</a><a href="{up}talks/index.html"{cur('Talks')}>Talks</a><span class="desktop-learning-only">Learning</span><a href="{up}about.html">About</a>
     </nav>
 """
 
@@ -566,7 +566,7 @@ def talk_card(t):
                 </li>"""
 
 
-def talks_year(year):
+def listing_year(items, year):
     return f"""
         <div class="divider grid-row" id="{year}">
             <h2 class="divider__band">{year}</h2>
@@ -575,24 +575,31 @@ def talks_year(year):
         <div class="cards grid-row is-archive">
             <ul class="card-grid">
 
-""" + "\n\n".join(talk_card(t) for t in talks if t['year'] == year) + """
+""" + "\n\n".join(talk_card(t) for t in items if t['year'] == year) + """
 
             </ul>
         </div>
 """
 
 
-talks_main = """
+def listing_page(name, items, desc):
+    """Talks and Workshops are the same page: one scroll of cards, newest year
+    first, each card in the same fields (see talk_card)."""
+    main = f"""
     <main id="main" tabindex="-1">
 
         <div class="grid-row">
-            <h1 class="section-title">Talks</h1>
+            <h1 class="section-title">{name}</h1>
         </div>
-""" + "".join(talks_year(y) for y in sorted({t['year'] for t in talks}, reverse=True)) + """
+""" + "".join(listing_year(items, y) for y in sorted({t['year'] for t in items}, reverse=True)) + """
     </main>
 """
-made.append(page('talks/index.html', 'REINCANTAMENTO &#8212; Talks',
-                 'Talks and lectures by REINCANTAMENTO.', 'Talks', '../', talks_main))
+    return page(f'{name.lower()}/index.html', f'REINCANTAMENTO &#8212; {name}', desc, name, '../', main)
+
+
+made.append(listing_page('Talks', talks, 'Talks and lectures by REINCANTAMENTO.'))
+workshops = json.load(io.open(os.path.join(CONTENT, 'workshops.json'), encoding='utf-8'))
+made.append(listing_page('Workshops', workshops, 'Workshops by REINCANTAMENTO.'))
 
 
 # ---- drop pages: convert the exported Substack body into the block system ----
