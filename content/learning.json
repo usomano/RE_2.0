@@ -121,13 +121,14 @@
         "text": "How organisations make decisions, and a simple governance model to adopt right away and to read organisational tensions with."
       }
     ],
-    "sessions_label": "Modules"
+    "sessions_label": "Modules",
+    "lede": "A six-week online course offering the practical and conceptual tools necessary to build effective political organisations, for beginners, frustrated veterans and aspiring organisers alike."
   },
   {
     "slug": "il-cielo-ha-un-limite",
-    "kind": "Programme",
+    "kind": "Learning Community",
     "title": "Il Cielo Ha Un Limite",
-    "subtitle": "Comunit&#224; di apprendimento per una societ&#224; tecno-cosciente",
+    "subtitle": "A Learning Community for a Techno-Conscious Society",
     "when": "February 2026&#8211;February 2027",
     "where": "ARCI Torino, Turin",
     "intro": [
@@ -184,7 +185,8 @@
         "date": "February 2026",
         "place": "Stamp&#233;, Turin",
         "guests": [],
-        "text": "Innovation as linear, always-forward progress is a Western model: one that ranks other practices as primitive and favours metals, machines and code over textiles, care and collective practices."
+        "text": "Innovation as linear, always-forward progress is a Western model: one that ranks other practices as primitive and favours metals, machines and code over textiles, care and collective practices.",
+        "title_en": "What Is Innovation?"
       },
       {
         "no": "2",
@@ -192,7 +194,8 @@
         "date": "March 2026",
         "place": "Circolo ARCI Anatra Zoppa, Turin",
         "guests": [],
-        "text": "The cloud has touched ground in data centres that burn electricity and water. Against the myth of digital abundance, an imaginary of scarcity that puts computation back into matter."
+        "text": "The cloud has touched ground in data centres that burn electricity and water. Against the myth of digital abundance, an imaginary of scarcity that puts computation back into matter.",
+        "title_en": "Digital Scarcity"
       },
       {
         "no": "3",
@@ -200,7 +203,8 @@
         "date": "April 2026",
         "place": "Circolo ARCI Anatra Zoppa, Turin",
         "guests": [],
-        "text": "Exhaustion, distraction and the capture of attention by feeds. Individual detox is not enough: the session proposes collective practices of care for attention."
+        "text": "Exhaustion, distraction and the capture of attention by feeds. Individual detox is not enough: the session proposes collective practices of care for attention.",
+        "title_en": "Surviving Cognitive Overload"
       },
       {
         "no": "4",
@@ -213,7 +217,8 @@
           "Arianna Longo",
           "Carlo Gioia"
         ],
-        "text": "A fishbowl conversation on music and digital platforms: streaming, the mechanisation of listening, and the radios, cooperatives and communities resisting it."
+        "text": "A fishbowl conversation on music and digital platforms: streaming, the mechanisation of listening, and the radios, cooperatives and communities resisting it.",
+        "title_en": "Music and Platforms"
       },
       {
         "no": "5",
@@ -221,7 +226,8 @@
         "date": "June 2026",
         "place": "Circolo ARCI Anatra Zoppa, Turin",
         "guests": [],
-        "text": "Artistic strategies for using technology in ways its makers never intended, from hacking and glitch art to d&#233;tournement, against the idea of a linear, predetermined progress."
+        "text": "Artistic strategies for using technology in ways its makers never intended, from hacking and glitch art to d&#233;tournement, against the idea of a linear, predetermined progress.",
+        "title_en": "Undisciplined Technologies and New Beginnings"
       },
       {
         "no": "6",
@@ -229,7 +235,8 @@
         "date": "October 2026",
         "place": "Circolo ARCI Anatra Zoppa, Turin",
         "guests": [],
-        "text": "Aesthetics as the polished surface that keeps us out of our devices. Reclaiming it, even to the point of excess, as a first step towards a critical and technical relationship with technology."
+        "text": "Aesthetics as the polished surface that keeps us out of our devices. Reclaiming it, even to the point of excess, as a first step towards a critical and technical relationship with technology.",
+        "title_en": "Tech Aesth/ethics"
       },
       {
         "no": "7",
@@ -240,7 +247,8 @@
           "Marco Mattei",
           "Elisa Carini"
         ],
-        "text": "Our attachment to machines, from the Tamagotchi to chatbots, and what it reveals about what is missing in human relationships."
+        "text": "Our attachment to machines, from the Tamagotchi to chatbots, and what it reveals about what is missing in human relationships.",
+        "title_en": "Synthetic Intimacies"
       },
       {
         "no": "8",
@@ -250,7 +258,8 @@
         "guests": [
           "Simone Robutti"
         ],
-        "text": "Democratic control of technology requires participation, and participation starts close to home: in the family, at work, in the neighbourhood."
+        "text": "Democratic control of technology requires participation, and participation starts close to home: in the family, at work, in the neighbourhood.",
+        "title_en": "Building Technology from the Neighbourhood"
       },
       {
         "no": "9",
@@ -258,7 +267,8 @@
         "date": "January 2027",
         "place": "Circolo ARCI Anatra Zoppa, Turin",
         "guests": [],
-        "text": ""
+        "text": "",
+        "title_en": ""
       },
       {
         "no": "10",
@@ -266,9 +276,11 @@
         "date": "February 2027",
         "place": "Circolo ARCI Anatra Zoppa, Turin",
         "guests": [],
-        "text": ""
+        "text": "",
+        "title_en": "Vernacular Technologies"
       }
     ],
-    "sessions_label": "Sessions"
+    "sessions_label": "Sessions",
+    "lede": "A cycle of meetings to reclaim technology and our capacity to act within it, moving from passive users to active participants."
   }
 ]

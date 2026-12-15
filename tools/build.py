@@ -1298,9 +1298,11 @@ def course_syllabus(c):
             meta = (meta + ' &#183; ' if meta else '') + 'With ' + names
         meta_html = f'\n                    <p class="syllabus__meta">{meta}</p>' if meta else ''
         text_html = f'\n                    <p class="syllabus__text">{s["text"]}</p>' if s['text'] else ''
+        # An Italian title carries its English under it, as a second line.
+        en_html = f'\n                    <p class="syllabus__en" lang="en">{s["title_en"]}</p>' if s.get('title_en') else ''
         out.append(f"""                <div class="syllabus__no" id="session-{s['no']}" style="--r: {i + 1};">{s['no']}</div>
                 <div class="blk syllabus__body" style="--r: {i + 1};">
-                    <h3 class="syllabus__title">{s['title']}</h3>{meta_html}{text_html}
+                    <h3 class="syllabus__title"{' lang="it"' if s.get('title_en') else ''}>{s['title']}</h3>{en_html}{meta_html}{text_html}
                 </div>""")
         if i in at:
             rel, alt, r, rows, span = figs[at[i]]
@@ -1314,7 +1316,7 @@ def course_syllabus(c):
 
 rows = []
 for c in courses:
-    lede = re.sub(r'</?a\b[^>]*>', '', c['intro'][0])
+    lede = re.sub(r'</?a\b[^>]*>', '', c.get('lede') or c['intro'][0])
     rows.append(f"""                <li class="media-row">
                     <a href="{c['slug']}.html">
                         <div class="media-row__still">{course_img('assets/images/learning/%s-cover.webp' % c['slug'], c['title'])}</div>

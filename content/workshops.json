@@ -2,14 +2,14 @@
  {
   "kind": "Workshop",
   "title": "Costruendo Tecnologie dal Quartiere",
-  "subtitle": "Il Cielo Ha Un Limite #8",
+  "subtitle": "Building Technology from the Neighbourhood",
   "year": 2026,
   "instances": [
    {
     "date": "December 2026",
     "host": "Circolo ARCI Anatra Zoppa",
     "city": "Turin",
-    "note": ""
+    "note": "Il Cielo Ha Un Limite #8"
    }
   ],
   "with": [
@@ -22,14 +22,14 @@
  {
   "kind": "Workshop",
   "title": "Intimit&#224; Sintetiche",
-  "subtitle": "Il Cielo Ha Un Limite #7",
+  "subtitle": "Synthetic Intimacies",
   "year": 2026,
   "instances": [
    {
     "date": "November 2026",
     "host": "Circolo ARCI Anatra Zoppa",
     "city": "Turin",
-    "note": ""
+    "note": "Il Cielo Ha Un Limite #7"
    }
   ],
   "with": [
@@ -43,14 +43,14 @@
  {
   "kind": "Workshop",
   "title": "Algo-Ritmica",
-  "subtitle": "Musica e Piattaforme",
+  "subtitle": "Music and Platforms",
   "year": 2026,
   "instances": [
    {
     "date": "May 2026",
     "host": "Cascina Falchera",
     "city": "Turin",
-    "note": "Il Cielo Ha Un Limite &#215; Jazz Is Dead!"
+    "note": "Il Cielo Ha Un Limite #4 &#215; Jazz Is Dead!"
    }
   ],
   "with": [
@@ -69,14 +69,14 @@
  {
   "kind": "Workshop",
   "title": "Sopravvivere al Sovraccarico Cognitivo",
-  "subtitle": "Il Cielo Ha Un Limite #3",
+  "subtitle": "Surviving Cognitive Overload",
   "year": 2026,
   "instances": [
    {
     "date": "April 2026",
     "host": "Circolo ARCI Anatra Zoppa",
     "city": "Turin",
-    "note": ""
+    "note": "Il Cielo Ha Un Limite #3"
    }
   ],
   "with": [],
@@ -123,14 +123,14 @@
  {
   "kind": "Workshop",
   "title": "Cos&#8217;&#232; l&#8217;Innovazione?",
-  "subtitle": "Il Cielo Ha Un Limite #1",
+  "subtitle": "What Is Innovation?",
   "year": 2026,
   "instances": [
    {
     "date": "February 2026",
     "host": "Stamp&#233;",
     "city": "Turin",
-    "note": ""
+    "note": "Il Cielo Ha Un Limite #1"
    }
   ],
   "with": [],
