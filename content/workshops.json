@@ -162,5 +162,56 @@
   "href": "",
   "description": "",
   "slides": []
+ },
+ {
+  "kind": "Workshop",
+  "title": "REINCANTAMENTO Meets MiGarden",
+  "subtitle": "",
+  "year": 2024,
+  "instances": [
+   {
+    "date": "July 2024",
+    "host": "MiGarden, Monte Stella",
+    "city": "Milan",
+    "note": ""
+   }
+  ],
+  "with": [
+   "Vincenzo Grasso",
+   "Marco Mattei",
+   "MiGarden Collective"
+  ],
+  "href": "",
+  "description": "REINCANTAMENTO meets MiGarden, a Milan-based art, music and urbanism collective, in the renewed spaces of Monte Stella, speculating on the poly-crisis and envisioning new enchanted futures. Closed by Vincenzo Grasso and ALMARE&#8217;s sound performance Dolphinology.",
+  "slides": [
+   "assets/images/workshops/migarden-1.webp",
+   "assets/images/workshops/migarden-2.webp",
+   "assets/images/workshops/migarden-3.webp",
+   "assets/images/workshops/migarden-4.webp"
+  ]
+ },
+ {
+  "kind": "Workshop",
+  "title": "Memories From the Latent Space",
+  "subtitle": "An AI Guessing Game",
+  "year": 2022,
+  "instances": [
+   {
+    "date": "December 2022",
+    "host": "C/O Berlin",
+    "city": "Berlin",
+    "note": "C/O Digital Festival"
+   }
+  ],
+  "with": [
+   "Anna Fasolato"
+  ],
+  "href": "",
+  "description": "A guessing game that explores the latent space of text-to-image models. Each player picks a quote and turns it into a prompt; the others guess which quote the image came from. Made at the close of the P2P Residency led by Taeyoon Choi.",
+  "slides": [
+   "assets/images/workshops/memories-latent-space-1.webp",
+   "assets/images/workshops/memories-latent-space-2.webp",
+   "assets/images/workshops/memories-latent-space-3.webp"
+  ]
  }
 ]

@@ -21,7 +21,7 @@ talks/      workshops/   learning/
 | Section | Contains |
 |---|---|
 | `writing/` | The DROPS newsletter (53 issues, 2023 →), one page per drop. `writing/archive.html` holds the pre-2023 essays published elsewhere; those cards link out. |
-| `publishing/` | nCHANT #01 and Arcane Affinities. Copy, specs, availability and shots come from the Metalabel records. |
+| `publishing/` | Unmonitoring the Situation (the BaseCamp zine), nCHANT #01 and Arcane Affinities. Copy, specs, availability and shots come from the Metalabel records; the zine, which has none, from its own pages. |
 | `artworks/` | SOLIDE INCANTI, Programma 101, Formicaio, Harvesting the Net, Tech Collapse, Dolphinology, Vectorial Baptism. |
 | `talks/` | Talks, lectures and launches, one page of cards by year, from `content/talks.json`. |
 | `workshops/` | Workshops, same card and page as Talks, from `content/workshops.json`. |
