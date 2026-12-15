@@ -211,18 +211,24 @@
     object-fit: contain;
 }
 
-/* A talk's slides: stacked in the frame, one shown at a time, crossfaded by
-   site.js. The frame keeps the slides' 16:9, rounded to whole rows. */
+/* A card's slides: stacked in the frame, one shown at a time, crossfaded by
+   site.js. Every card has the same frame, a square of the card's width, and
+   every slide is prepared square for it (tools/square_slides.py). */
 .card__media--slides {
     position: relative;
-    height: calc(var(--cell) * 6 - 1px);
+    height: calc(var(--cell) * 11 - 1px);   /* mobile: the card is 11 cells wide */
 }
 
 @media (min-width: 769px) {
     .card__media--slides {
         --card-cols: calc((var(--cols, 16) - 4) / 3);
-        height: calc(var(--cell) * 2 - 1px);    /* fallback: no round() */
-        height: calc(var(--cell) * round(nearest, var(--card-cols) * 0.5625, 1) - 1px);
+        height: calc(var(--cell) * var(--card-cols) - 1px);
+    }
+}
+
+@media (max-width: 768px) {
+    .card__media.card__media--slides {
+        height: calc(var(--cell) * 11 - 1px);
     }
 }
 
@@ -1763,3 +1769,25 @@
     .syllabus__body { grid-column: 3 / -1; }
     .syllabus__fig  { grid-column: 1 / -1; }
 }
+
+/* A figure can be a run of photos instead of one: stacked in the same box and
+   crossfaded by site.js, as a talk card's slides. */
+.slides { position: relative; }
+
+.slides img {
+    position: absolute;
+    inset: 0;
+    object-fit: cover;
+    opacity: 0;
+    transition: opacity 0.9s ease;
+}
+
+.slides img.is-on { opacity: 1; }
+
+/* site.js marks a slide far off its frame's shape: shown whole, on the media
+   colour, instead of cropped to a strip. */
+.slides { background: var(--media); }
+.card__media--slides img.is-fit,
+.slides img.is-fit,
+.pub-figure img.is-fit { object-fit: contain; }
+.pub-figure:has(img.is-fit) { background: var(--media); }

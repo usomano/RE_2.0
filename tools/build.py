@@ -1092,7 +1092,11 @@ def pub_figure(p, n, cls, shape):
     flat blocks the frame calls for."""
     img = cover_img('assets/images/publications/%s-%d.webp' % (p['slug'], n),
                     '%s &#8212; %s' % (p['title'], shape))
-    return f'            <div class="blk-figure {cls} is-spaced">{img}</div>'
+    # A publication can size its four figures its own way (nCHANT's are the
+    # nchant-figure set in sections.css, which steps down at 13 columns).
+    if p.get('figure_classes'):
+        cls = p['figure_classes'][n - 1] + ' ' + cls.split(' ', 1)[1]
+    return f'            <div class="blk-figure pub-figure {cls} is-spaced">{img}</div>'
 
 
 for i, p in enumerate(pubs):
@@ -1105,7 +1109,9 @@ for i, p in enumerate(pubs):
         lines.append(f'                    <p class="blk-text"><a href="{p["buy"]}" '
                      'target="_blank" rel="noopener">On Metalabel &#8594;</a></p>')
     body = "\n".join(lines)
-    buy = f"""
+    # A run with no availability on record (a zine given out at the event)
+    # draws no Availability block rather than an empty one.
+    buy = '' if not p['availability'] else f"""
 
             <div class="blk-group c-narrow is-spaced">
                 <h2 class="blk blk--row blk-heading">Availability</h2>
@@ -1244,50 +1250,69 @@ def course_syllabus(c):
     the page reads as text and pictures side by side rather than one long
     column. Guests live here, never in the course's Credits.
 
+    A figure given as a list of files is a slideshow: the photos of one
+    session stacked in one box beside it, crossfaded by site.js.
+
     --r and --span place each item on the syllabus grid on a wide screen only;
     in one column the items simply follow the DOM, so each image lands among
     the sessions it sat beside."""
     sessions, n = c['sessions'], len(c['sessions'])
-    # Figures: rows tall at 4 cells, spanning ceil(rows / 2) sessions (each
-    # session is at least two rows), cropped if the list runs out.
-    figs = []
-    # An entry is [file, alt] or [file, alt, rows]: a stated row count crops
-    # the image to it and is left alone below. A file with a folder in its
-    # name is taken from the site root (an image shared with Workshops).
-    fixed = set()
+    # A figure entry is [file, alt], [file, alt, rows] or [file, alt, rows,
+    # session no]: a stated row count crops the image to it, a session number
+    # pins it beside that session. Rows are counted at 4 cells wide, and an
+    # image spans ceil(rows / 2) sessions (each session is at least two rows).
+    # A path starting assets/ is taken from the site root as it is.
+    figs, fixed, pinned = [], set(), {}
     for entry in c['figures']:
         f, alt = entry[0], entry[1]
-        rel = f if '/' in f else 'assets/images/learning/' + f
-        size = webp_size(os.path.join(ROOT, rel))
-        if size:
-            r = size[1] / size[0]
-            rows = entry[2] if len(entry) > 2 else max(1, round(4 * r))
-            if len(entry) > 2:
-                fixed.add(len(figs))
-            figs.append([rel, alt, r, rows, -(-rows // 2)])
-    # Too many to fit beside the list: trim a row off the tallest odd ones
-    # (never the first, usually the poster) before cropping at the bottom.
-    for fg in sorted((fg for k, fg in enumerate(figs) if k and k not in fixed), key=lambda fg: -fg[3]):
-        if sum(x[4] for x in figs) <= len(sessions):
-            break
-        if fg[3] % 2 and fg[3] > 2:
-            fg[3] -= 1
-            fg[4] = fg[3] // 2
-    # Spread what the images leave free evenly above, between and below them.
-    m = len(figs)
-    free = max(0, n - sum(fg[4] for fg in figs))
-    starts, cur = [], 0
-    for k, fg in enumerate(figs):
-        cur += free * (k + 1) // (m + 1) - free * k // (m + 1)
-        if cur >= n:
-            figs, starts = figs[:k], starts[:k]
-            break
-        if cur + fg[4] > n:
-            fg[4] = n - cur
-            fg[3] = min(fg[3], 2 * fg[4])
-        starts.append(cur)
-        cur += fg[4]
+        # A list of files is a slideshow in one box, sized on the first.
+        files = f if isinstance(f, list) else [f]
+        rel = [x if x.startswith('assets/') else 'assets/images/learning/' + x for x in files]
+        size = webp_size(os.path.join(ROOT, rel[0]))
+        if not size:
+            continue
+        r = size[1] / size[0]
+        rows = entry[2] if len(entry) > 2 and entry[2] else max(1, round(4 * r))
+        if len(entry) > 2 and entry[2]:
+            fixed.add(len(figs))
+        if len(entry) > 3:
+            pinned[len(figs)] = [s['no'] for s in sessions].index(entry[3])
+        figs.append([rel, alt, r, rows, -(-rows // 2)])
+    if pinned and len(pinned) == len(figs):
+        starts = [pinned[k] for k in range(len(figs))]
+    else:
+        # Too many to fit beside the list: trim a row off the tallest odd
+        # ones (never the first, usually the poster) before cropping at the
+        # bottom; then spread what is left free above, between and below.
+        for fg in sorted((fg for k, fg in enumerate(figs) if k and k not in fixed), key=lambda fg: -fg[3]):
+            if sum(x[4] for x in figs) <= n:
+                break
+            if fg[3] % 2 and fg[3] > 2:
+                fg[3] -= 1
+                fg[4] = fg[3] // 2
+        m = len(figs)
+        free = max(0, n - sum(fg[4] for fg in figs))
+        starts, cur = [], 0
+        for k, fg in enumerate(figs):
+            cur += free * (k + 1) // (m + 1) - free * k // (m + 1)
+            if cur >= n:
+                figs, starts = figs[:k], starts[:k]
+                break
+            starts.append(cur)
+            cur += fg[4]
+    for k, st in enumerate(starts):
+        # A pinned image never runs into the next one: it keeps its height and
+        # spans fewer sessions, so its session's row simply grows to hold it.
+        nxt = min([s2 for s2 in starts if s2 > st] or [n])
+        if st + figs[k][4] > nxt and k in pinned:
+            figs[k][4] = nxt - st
+            continue
+        if st + figs[k][4] > n:
+            figs[k][4] = n - st
+            figs[k][3] = min(figs[k][3], 2 * figs[k][4])
     at = {s: k for k, s in enumerate(starts)}
+
+    row_of = list(range(1, n + 1))
 
     out = ['            <div class="syllabus c-wide is-spaced">']
     for i, s in enumerate(sessions):
@@ -1300,16 +1325,26 @@ def course_syllabus(c):
         text_html = f'\n                    <p class="syllabus__text">{s["text"]}</p>' if s['text'] else ''
         # An Italian title carries its English under it, as a second line.
         en_html = f'\n                    <p class="syllabus__en" lang="en">{s["title_en"]}</p>' if s.get('title_en') else ''
-        out.append(f"""                <div class="syllabus__no" id="session-{s['no']}" style="--r: {i + 1};">{s['no']}</div>
-                <div class="blk syllabus__body" style="--r: {i + 1};">
+        # A session whose image is taller than it grows to the image's height,
+        # so the text block and the picture close on the same line.
+        grow = f' --min-rows: {figs[at[i]][3]};' if i in at and figs[at[i]][4] == 1 and figs[at[i]][3] > 2 else ''
+        out.append(f"""                <div class="syllabus__no" id="session-{s['no']}" style="--r: {row_of[i]};">{s['no']}</div>
+                <div class="blk syllabus__body" style="--r: {row_of[i]};{grow}">
                     <h3 class="syllabus__title"{' lang="it"' if s.get('title_en') else ''}>{s['title']}</h3>{en_html}{meta_html}{text_html}
                 </div>""")
         if i in at:
-            rel, alt, r, rows, span = figs[at[i]]
-            out.append(f'                <div class="blk-figure blk-figure--auto syllabus__fig" '
-                       f'style="--r: {i + 1}; --span: {span}; --fig-rows: {rows}; '
-                       f'--fig-rows-t: {rows}; --fig-rows-m: {max(1, round(11 * r))};">'
-                       f'{course_img(rel, alt)}</div>')
+            rel, alt, ratio, rows, span = figs[at[i]]
+            span_rows = row_of[i + span - 1] - row_of[i] + 1
+            if len(rel) > 1:
+                imgs = ''.join(course_img(x, alt).replace('<img ', '<img class="is-on" ', 1) if n == 0 else course_img(x, alt)
+                               for n, x in enumerate(rel))
+                cls, m_rows = ' slides', max(1, round(11 * rows / 4))
+            else:
+                imgs, cls, m_rows = course_img(rel[0], alt), '', max(1, round(11 * ratio))
+            out.append(f'                <div class="blk-figure blk-figure--auto syllabus__fig{cls}" '
+                       f'style="--r: {row_of[i]}; --span: {span_rows}; --fig-rows: {rows}; '
+                       f'--fig-rows-t: {rows}; --fig-rows-m: {m_rows};">'
+                       f'{imgs}</div>')
     out.append('            </div>')
     return "\n".join(out)
 
@@ -1347,7 +1382,6 @@ made.append(page('learning/index.html', 'REINCANTAMENTO &#8212; Learning',
 """))
 
 for i, c in enumerate(courses):
-    nxt = courses[(i + 1) % len(courses)]
     intro = "\n".join(f'                <p class="blk-text">{t}</p>' for t in c['intro'])
     main = (title_row(c['title'], 'index.html', 'Back to Learning') + f"""
             {course_cover(c)}
@@ -1364,7 +1398,7 @@ for i, c in enumerate(courses):
             </div>
 
 """ + course_syllabus(c) + "\n"
-            + (next_band('Next', nxt['title'], nxt['slug'] + '.html', aria='Next course') if len(courses) > 1 else '\n        </div>\n    </main>\n'))
+            + '\n        </div>\n    </main>\n')   # no next-course band: Ale, 15 Dec 2026
     made.append(page('learning/%s.html' % c['slug'], 'REINCANTAMENTO &#8212; %s' % c['title'],
                      re.sub(r'<[^>]+>', '', c['intro'][0])[:150], 'Learning', '../', main, switch=False))
 

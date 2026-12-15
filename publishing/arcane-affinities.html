@@ -10,54 +10,42 @@
     <meta property="og:description" content="Arcane Affinities brings together two international exhibitions, gathering artworks and essays that explore how esoteric practices can reactivate agen">
     <meta property="og:type" content="website">
 
-    <link rel="icon" href="../assets/images/REINC-LOGO.svg" type="image/svg+xml">
-    <link rel="icon" href="../assets/images/reinc-eye-nero.png" type="image/png"><!-- fallback -->
+    <link rel="icon" href="../assets/images/REINC-LOGO-2026.svg?v=20261105" type="image/svg+xml">
 
     <link rel="preload" href="../assets/fonts/ApfelGrotezk-Mittel.woff2" as="font" type="font/woff2" crossorigin>
 
-    <link rel="stylesheet" href="../assets/css/styles.css">
-    <link rel="stylesheet" href="../assets/css/sections.css">
+    <link rel="stylesheet" href="../assets/css/styles.css?v=type-scale-20261028">
+    <link rel="stylesheet" href="../assets/css/sections.css?v=drops-audit-20261110">
+    <link rel="stylesheet" href="../assets/css/header.css?v=drops-audit-20261110">
 
     <!-- Not deferred: applies the stored palette before first paint. -->
     <script src="../assets/js/theme.js"></script>
-    <link rel="stylesheet" href="../assets/css/header.css?v=drops-audit-20261110">
 </head>
-<body class="page has-legacy-header">
+<body class="page">
 
     <a class="skip-link" href="#main">Skip to content</a>
 
-    <header class="plugin-header plugin-header--desktop-only">
-<a class="plugin-logo" href="../index.html" aria-label="REINCANTAMENTO home"><img class="plugin-logo__fallback" src="../assets/images/REINC-LOGO-2026.svg" alt="" aria-hidden="true"><canvas class="plugin-logo__canvas" id="blink-logo" aria-hidden="true"></canvas><video class="plugin-logo__source" id="blink-source" muted playsinline preload="auto" aria-hidden="true"><source src="../assets/videos/blink.mp4" type="video/mp4"></video></a>
-<nav class="plugin-nav" aria-label="Primary navigation"><a href="../writing/index.html">Drops</a><a href="../publishing/index.html">Publishing</a><a href="../artworks/index.html">Artworks</a><a href="../workshops/index.html">Workshops</a><a href="../talks/index.html">Talks</a><a href="../learning/index.html">Learning</a></nav>
-<a class="plugin-about" href="../about.html">About</a><button class="plugin-menu" id="plugin-menu" type="button" aria-expanded="false" aria-controls="plugin-mobile-panel">Menu</button>
-</header>
-<nav class="plugin-mobile-panel plugin-mobile-panel--desktop-only" id="plugin-mobile-panel" data-open="false" aria-label="Compact desktop navigation"><a href="../writing/index.html">Drops</a><a href="../publishing/index.html">Publishing</a><a href="../artworks/index.html">Artworks</a><a href="../workshops/index.html">Workshops</a><a href="../talks/index.html">Talks</a><a href="../learning/index.html">Learning</a><a href="../about.html">About</a></nav>
-<header class="site-header">
-        <a class="brand" href="../index.html" aria-label="REINCANTAMENTO home">
-            <img src="../assets/images/REINC-LOGO.svg" alt="REINCANTAMENTO" width="53" height="25">
-        </a>
-
-        <button class="nav-toggle" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="primary-nav">
-            <span></span><span></span><span></span>
-        </button>
-
-        <nav class="main-nav" id="primary-nav" aria-label="Primary">
-            <div class="nav-item">
-                <a href="../writing/index.html">Writings</a>
-                <div class="nav-menu">
-                    <a href="../writing/index.html">Drops</a>
-                    <a href="../writing/archive.html">Archive</a>
-                </div>
-            </div>
-            <a href="../publishing/index.html" class="is-active" aria-current="page">Publishing</a>
-            <a href="../artworks/index.html">Artworks</a>
-            <!-- No design yet — shown, not linked. -->
-            <a href="../workshops/index.html">Workshops</a>
-            <a href="../talks/index.html">Talks</a>
-        </nav>
-
-        <a class="about-btn" href="../about.html">About</a>
+    <header class="plugin-header">
+      <a class="plugin-logo" href="../index.html" aria-label="REINCANTAMENTO home">
+        <img class="plugin-logo__fallback" src="../assets/images/REINC-LOGO-2026.svg" alt="" aria-hidden="true">
+        <canvas class="plugin-logo__canvas" id="blink-logo" aria-hidden="true"></canvas>
+        <video class="plugin-logo__source" id="blink-source" muted playsinline preload="auto" aria-hidden="true"><source src="../assets/videos/blink.mp4" type="video/mp4"></video>
+      </a>
+      <nav class="plugin-nav" aria-label="Primary navigation">
+        <a href="../writing/index.html">Drops</a>
+        <a href="../publishing/index.html" aria-current="page">Publishing</a>
+        <a href="../artworks/index.html">Artworks</a>
+        <a href="../workshops/index.html">Workshops</a><a href="../talks/index.html">Talks</a><a href="../learning/index.html">Learning</a>
+      </nav>
+      <a class="plugin-about" href="../about.html">About</a>
+      <button class="plugin-menu" id="plugin-menu" type="button" aria-expanded="false" aria-controls="plugin-mobile-panel">Menu</button>
     </header>
+    <nav class="plugin-mobile-panel" id="plugin-mobile-panel" data-open="false" aria-label="Mobile navigation">
+      <a href="../writing/index.html">Drops</a>
+      <a href="../publishing/index.html" aria-current="page">Publishing</a>
+      <a href="../artworks/index.html">Artworks</a>
+      <a href="../workshops/index.html">Workshops</a><a href="../talks/index.html">Talks</a><a class="desktop-learning-only" href="../learning/index.html">Learning</a><a href="../about.html">About</a>
+    </nav>
 
     <div class="reading-progress" role="progressbar" aria-label="Reading progress"
          aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div>
@@ -74,7 +62,7 @@
             <!-- The colourway switch, in the square under the byline cell. -->
             <button class="theme-switch theme-switch--inline" type="button" aria-pressed="false" aria-label="Acid mode" title="Acid mode">&#9791;</button>
 
-            <div class="blk-figure r-12x6 c-wide is-spaced"><img src="../assets/images/publications/arcane-affinities-1.webp" alt="Arcane Affinities &#8212; spread" loading="lazy"></div>
+            <div class="blk-figure pub-figure r-12x6 c-wide is-spaced"><img src="../assets/images/publications/arcane-affinities-1.webp" alt="Arcane Affinities &#8212; spread" loading="lazy"></div>
 
             <div class="blk c-right">
                 <p class="blk-text">Arcane Affinities is a catalogue bridging two exhibitions &#8212; Esoteric Algorithms and Re-Enchanted Technologies at Panke Gallery (Berlin) and Esoteric Ecotechnics at MFRU 25 (Maribor).</p>
@@ -126,8 +114,8 @@
                 </dl>
             </div>
 
-            <div class="blk-figure r-4x6 c-l4 is-spaced"><img src="../assets/images/publications/arcane-affinities-2.webp" alt="Arcane Affinities &#8212; page" loading="lazy"></div>
-            <div class="blk-figure r-7x6 c-r7 is-spaced"><img src="../assets/images/publications/arcane-affinities-3.webp" alt="Arcane Affinities &#8212; spread" loading="lazy"></div>
+            <div class="blk-figure pub-figure r-4x6 c-l4 is-spaced"><img src="../assets/images/publications/arcane-affinities-2.webp" alt="Arcane Affinities &#8212; page" loading="lazy"></div>
+            <div class="blk-figure pub-figure r-7x6 c-r7 is-spaced"><img src="../assets/images/publications/arcane-affinities-3.webp" alt="Arcane Affinities &#8212; spread" loading="lazy"></div>
 
             <div class="blk-group c-narrow is-spaced">
                 <h2 class="blk blk--row blk-heading">Specifications</h2>
@@ -144,49 +132,30 @@
                 </div>
             </div>
 
-            <div class="blk-figure r-12x6 c-wide is-spaced"><img src="../assets/images/publications/arcane-affinities-4.webp" alt="Arcane Affinities &#8212; spread" loading="lazy"></div>
+            <div class="blk-figure pub-figure r-12x6 c-wide is-spaced"><img src="../assets/images/publications/arcane-affinities-4.webp" alt="Arcane Affinities &#8212; spread" loading="lazy"></div>
 
-            <a class="next-band is-spaced" href="nchant-01.html">
+            <a class="next-band is-spaced" href="unmonitoring-basecamp.html">
                 <span class="next-band__label">Next publication</span>
-                <span class="next-band__title">nCHANT #01</span>
+                <span class="next-band__title">Unmonitoring the Situation</span>
             </a>
-            <a class="next-cell is-spaced" href="nchant-01.html" aria-hidden="true" tabindex="-1"><svg viewBox="0 0 14 22" aria-hidden="true"><polyline points="2,2 11,11 2,20"/></svg></a>
+            <a class="next-cell is-spaced" href="unmonitoring-basecamp.html" aria-hidden="true" tabindex="-1"><svg viewBox="0 0 14 22" aria-hidden="true"><polyline points="2,2 11,11 2,20"/></svg></a>
 
         </div>
     </main>
 
-    <footer class="site-footer">
-        <p class="site-footer__mark">REINCANTAMENTO</p>
-
-        <div class="footer-cols">
-            <form class="newsletter" action="https://reincantamentox.substack.com/subscribe" method="get" target="_blank">
-                <label class="newsletter__label" for="nl-email">Subscribe to drops</label>
-                <div class="newsletter__field">
-                    <input id="nl-email" type="email" name="email" placeholder="your@email.com" autocomplete="email">
-                    <button type="submit" aria-label="Subscribe">&#8594;</button>
-                </div>
-            </form>
-
-            <nav class="footer-social" aria-label="Nodes">
-                <a href="mailto:reincantamento@proton.me">Email</a>
-                <a href="https://www.instagram.com/re.incantamento/" target="_blank" rel="noopener">Instagram</a>
-                <a href="https://t.me/+C1fjM6yVcdJmYzI0" target="_blank" rel="noopener">Telegram</a>
-                <a href="https://reincantamentox.substack.com/" target="_blank" rel="noopener">Newsletter</a>
-                <a href="https://www.are.na/reincantamento/channels/" target="_blank" rel="noopener">Are.na</a>
-            </nav>
-        </div>
-
-        <div class="footer-bottom">
-            <p>2026 REINCANTAMENTO &nbsp;&#183;&nbsp; Berlin / Turin / Venice</p>
-            <div class="footer-legal">
-                <a href="../index.html">Home</a>
-                <a href="../about.html">About</a>
-            </div>
-        </div>
+    <footer class="site-footer site-footer--redesign" aria-label="REINCANTAMENTO footer">
+      <nav class="footer-redesign__social" aria-label="Social media">
+        <a href="https://www.instagram.com/re.incantamento/" target="_blank" rel="noopener noreferrer">INSTAGRAM</a>
+        <span aria-hidden="true">-</span>
+        <a href="https://t.me/+C1fjM6yVcdJmYzI0" target="_blank" rel="noopener noreferrer">TELEGRAM</a>
+        <span aria-hidden="true">-</span>
+        <a href="https://www.are.na/reincantamento/channels/" target="_blank" rel="noopener noreferrer">ARE.NA</a>
+      </nav>
+      <img class="footer-redesign__eye" src="../assets/images/REINC-LOGO-2026.svg" alt="" aria-hidden="true">
+      <a class="footer-redesign__subscribe" href="https://reincantamentox.substack.com/subscribe" target="_blank" rel="noopener noreferrer">SUBSCRIBE TO DROPS</a>
     </footer>
 
-
-    <script src="../assets/js/site.js" defer></script>
+    <script src="../assets/js/site.js?v=drops-audit-20261110" defer></script>
     <script src="../assets/js/header.js?v=drops-audit-20261110" defer></script>
 </body>
 </html>

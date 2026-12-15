@@ -21,7 +21,7 @@ talks/      workshops/   learning/
 | Section | Contains |
 |---|---|
 | `writing/` | The DROPS newsletter (53 issues, 2023 →), one page per drop. `writing/archive.html` holds the pre-2023 essays published elsewhere; those cards link out. |
-| `publishing/` | nCHANT #01 and Arcane Affinities. Copy, specs, availability and shots come from the Metalabel records. |
+| `publishing/` | Unmonitoring the Situation (the BaseCamp zine), nCHANT #01 and Arcane Affinities. Copy, specs, availability and shots come from the Metalabel records; the zine, which has none, from its own pages. |
 | `artworks/` | SOLIDE INCANTI, Programma 101, Formicaio, Harvesting the Net, Tech Collapse, Dolphinology, Vectorial Baptism. |
 | `talks/` | Talks, lectures and launches, one page of cards by year, from `content/talks.json`. |
 | `workshops/` | Workshops, same card and page as Talks, from `content/workshops.json`. |
@@ -125,7 +125,14 @@ subtitle, one line per occasion `date · host, city · note`, then `With A, B an
 C`, then the description. An occasion with no host or city just drops it; one
 event in two places is one card with two `instances` (nCHANT #01). A card can
 carry `slides`: images stacked in the media frame and crossfaded by `site.js`
-every 3s (none under reduced motion). A card with no `href` is a
+every 3s (none under reduced motion). The slides frame is one square of the
+card's width on every card (11 cells on mobile): mixed frame sizes were
+rejected, so the images are made square before they are committed, never the
+frame per card. `python3 tools/square_slides.py <files>` pads a poster on a
+flat ground with its edge colour and crops a photo to its centre; a poster on
+a busy ground is cut by hand from the original in REINC so no text is
+clipped. `site.js` still shows whole (`is-fit`) any image that would lose more
+than 30%. A card with no `href` is a
 `div.card__static`; an external `href` opens in a new tab.
 
 **Learning** holds courses only. Each course page (`course_cover`,
@@ -143,7 +150,10 @@ every 3s (none under reduced motion). A card with no `href` is a
    Credits.
 3. The course's `figures` run down the four cells beside the syllabus, each
    spanning the sessions it is as tall as (`--r` / `--span`); a third value in
-   a figure entry fixes its height in rows (a crop). On 13 columns the text
+   a figure entry fixes its height in rows (a crop), a fourth pins it beside
+   a session by number. A list of files in place of one is a slideshow: one
+   box, the photos crossfaded by `site.js` (`.slides`), as on a talk card.
+   On 13 columns the text
    and images narrow to four cells each; on mobile the images fall into the
    list where they stood.
 
@@ -377,12 +387,13 @@ towards the old shape.
    DROPS, REINCANTAMENTO's newsletter.") runs on into the paragraph after it
    (`join_opener`) so the cap has a real paragraph to sit in.
 
-`writing/` is reconciled with `build.py`: the committed pages are the
-generator's output, shell included (static footer, `aria-current` on the
-current section). `publishing/` and `artworks/` still carry a legacy shell the
-generator does not emit, so do not run `build.py` in place — build in a copy and
-bring across `writing/*.html` only, then check that nothing but the intended
-change moved.
+`writing/` and `publishing/` are reconciled with `build.py`: the committed
+pages are the generator's output, shell included (static footer, `aria-current`
+on the current section). nCHANT keeps its own figure sizes through
+`figure_classes` in `publications.json`. `artworks/` still carries a legacy
+shell the generator does not emit, so do not run `build.py` in place — build in
+a copy and bring across only the sections you meant to change, then check that
+nothing but the intended change moved.
 
 The desktop module is 16 columns except between 1350 and 1599px, where the six
 nav cells need more room and both `header.css` and `site.js` switch to 13. The

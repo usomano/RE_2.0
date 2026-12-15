@@ -161,21 +161,34 @@
     "figures": [
       [
         "il-cielo-ha-un-limite-season-1.webp",
-        "Il Cielo Ha Un Limite, first season: the programme of sessions 1 to 5"
+        "Il Cielo Ha Un Limite, first season: the programme of sessions 1 to 5",
+        null,
+        "1"
       ],
       [
         "assets/images/workshops/algo-ritmica-1.webp",
         "Algo-Ritmica at Jazz Is Dead! 2026, Cascina Falchera, Turin: the fishbowl under the trees",
-        4
+        4,
+        "4"
+      ],
+      [
+        [
+          "cielo-7/2.webp",
+          "cielo-7/3.webp",
+          "cielo-7/4.webp",
+          "cielo-7/5.webp",
+          "cielo-7/6.webp",
+          "cielo-7/1.webp"
+        ],
+        "Intimit&#224; Sintetiche, Il Cielo Ha Un Limite #7, Circolo ARCI Anatra Zoppa, Turin",
+        4,
+        "7"
       ],
       [
         "il-cielo-ha-un-limite-season-2.webp",
-        "Il Cielo Ha Un Limite, second season: the programme of sessions 6 to 10"
-      ],
-      [
-        "assets/images/workshops/algo-ritmica-2.webp",
-        "Algo-Ritmica at Jazz Is Dead! 2026, Cascina Falchera, Turin",
-        4
+        "Il Cielo Ha Un Limite, second season: the programme of sessions 6 to 10",
+        null,
+        "8"
       ]
     ],
     "sessions": [
