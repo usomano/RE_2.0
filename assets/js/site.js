@@ -426,11 +426,12 @@
     }
 })();
 
-/* Talk slides: every few seconds the next image in the frame fades in. Paused
+/* Slides (a talk card, a course's figure): every few seconds the next image
+   in the frame fades in. Paused
    for readers who ask for reduced motion — they keep the first slide. */
 (() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    document.querySelectorAll('.card__media--slides').forEach((frame) => {
+    document.querySelectorAll('.card__media--slides, .slides').forEach((frame) => {
         const imgs = frame.querySelectorAll('img');
         if (imgs.length < 2) return;
         let i = 0;

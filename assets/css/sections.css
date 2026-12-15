@@ -1764,30 +1764,16 @@
     .syllabus__fig  { grid-column: 1 / -1; }
 }
 
-/* A session's own photos: a row of the syllabus to themselves, side by side
-   across the whole width, every one the same box (3 cells by 4 rows, the 3:4
-   of a phone photo). 13 columns: 2 by 3. One column: two a row, 5 by 7. */
-.syllabus__photos {
-    grid-column: 1 / -1;
-    grid-row: var(--r);
-    display: grid;
-    grid-template-columns: subgrid;
-    row-gap: 1px;
-    margin-left: 0;
+/* A figure can be a run of photos instead of one: stacked in the same box and
+   crossfaded by site.js, as a talk card's slides. */
+.slides { position: relative; }
+
+.slides img {
+    position: absolute;
+    inset: 0;
+    object-fit: cover;
+    opacity: 0;
+    transition: opacity 0.9s ease;
 }
 
-.syllabus__photo {
-    grid-column: span 3;
-    height: calc(var(--cell) * 4 - 1px);
-    margin-left: 1px;
-}
-
-@media (min-width: 1350px) and (max-width: 1599px) {
-    .syllabus__photo { grid-column: span 2; height: calc(var(--cell) * 3 - 1px); }
-}
-
-@media (max-width: 768px) {
-    .syllabus__photos { grid-row: auto; }
-    .syllabus__photo { grid-column: 1 / span 5; height: calc(var(--cell) * 7 - 1px); }
-    .syllabus__photo:nth-child(even) { grid-column: 7 / span 5; }
-}
+.slides img.is-on { opacity: 1; }

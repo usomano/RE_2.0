@@ -172,10 +172,17 @@
         "4"
       ],
       [
-        "cielo-7/1.webp",
+        [
+          "cielo-7/1.webp",
+          "cielo-7/2.webp",
+          "cielo-7/3.webp",
+          "cielo-7/4.webp",
+          "cielo-7/5.webp",
+          "cielo-7/6.webp"
+        ],
         "Intimit&#224; Sintetiche, Il Cielo Ha Un Limite #7, Circolo ARCI Anatra Zoppa, Turin",
-        null,
-        "6"
+        4,
+        "7"
       ],
       [
         "il-cielo-ha-un-limite-season-2.webp",
@@ -254,25 +261,7 @@
           "Elisa Carini"
         ],
         "text": "Our attachment to machines, from the Tamagotchi to chatbots, and what it reveals about what is missing in human relationships.",
-        "title_en": "Synthetic Intimacies",
-        "photos": [
-          [
-            "cielo-7/2.webp",
-            "Intimit&#224; Sintetiche, Il Cielo Ha Un Limite #7, Circolo ARCI Anatra Zoppa, Turin"
-          ],
-          [
-            "cielo-7/3.webp",
-            "Intimit&#224; Sintetiche, Il Cielo Ha Un Limite #7, Circolo ARCI Anatra Zoppa, Turin"
-          ],
-          [
-            "cielo-7/4.webp",
-            "Intimit&#224; Sintetiche, Il Cielo Ha Un Limite #7, Circolo ARCI Anatra Zoppa, Turin"
-          ],
-          [
-            "cielo-7/5.webp",
-            "Intimit&#224; Sintetiche, Il Cielo Ha Un Limite #7, Circolo ARCI Anatra Zoppa, Turin"
-          ]
-        ]
+        "title_en": "Synthetic Intimacies"
       },
       {
         "no": "8",
