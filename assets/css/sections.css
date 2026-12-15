@@ -161,7 +161,8 @@
     flex-direction: column;
 }
 
-.card > a {
+.card > a,
+.card > .card__static {
     display: flex;
     flex-direction: column;
     flex: 1;

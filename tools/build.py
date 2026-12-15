@@ -84,7 +84,7 @@ def header(current, up):
         <a href="{up}writing/index.html"{cur('Writings')}>Drops</a>
         <a href="{up}publishing/index.html"{cur('Publishing')}>Publishing</a>
         <a href="{up}artworks/index.html"{cur('Artworks')}>Artworks</a>
-        <span>Workshops</span><span>Talks</span><span>Learning</span>
+        <span>Workshops</span><a href="{up}talks/index.html"{cur('Talks')}>Talks</a><span>Learning</span>
       </nav>
       <a class="plugin-about" href="{up}about.html">About</a>
       <button class="plugin-menu" id="plugin-menu" type="button" aria-expanded="false" aria-controls="plugin-mobile-panel">Menu</button>
@@ -93,7 +93,7 @@ def header(current, up):
       <a href="{up}writing/index.html"{cur('Writings')}>Drops</a>
       <a href="{up}publishing/index.html"{cur('Publishing')}>Publishing</a>
       <a href="{up}artworks/index.html"{cur('Artworks')}>Artworks</a>
-      <span>Workshops</span><span>Talks</span><span class="desktop-learning-only">Learning</span><a href="{up}about.html">About</a>
+      <span>Workshops</span><a href="{up}talks/index.html"{cur('Talks')}>Talks</a><span class="desktop-learning-only">Learning</span><a href="{up}about.html">About</a>
     </nav>
 """
 
@@ -519,6 +519,61 @@ archive_main = """
 made.append(page('writing/archive.html', 'REINCANTAMENTO &#8212; Archive',
                  'Essays published elsewhere before the DROPS newsletter began, 2020 to 2022.',
                  'Writings', '../', archive_main))
+
+
+# ---- talks: content/talks.json -> talks/index.html ----
+# The same text-only card as the archive, one scroll, newest year first. A talk
+# that has a page of its own on this site (the artwork, the drop, the
+# publication it came from) links there; the rest are cards without a link.
+talks = json.load(io.open(os.path.join(CONTENT, 'talks.json'), encoding='utf-8'))
+
+
+def talk_card(t):
+    # As on the drops, the byline is there only when someone else is on stage.
+    sp = t.get('speakers') or []
+    by = f'<span class="card__by">{" &#183; ".join(sp)}</span>' if len(sp) > 1 else ''
+    sub = f'<p class="card__abstract">{t["subtitle"]}</p>' if t.get('subtitle') else ''
+    body = f"""
+                        <div class="card__body">
+                            <p class="card__kicker"><span class="card__no">{t['event']}</span>{by}</p>
+                            <h2 class="card__title">{t['title']}</h2>
+                            {sub}
+                            <p class="card__meta">{t['date']} &#183; {t['venue']}</p>
+                        </div>
+                    """
+    inner = f'<a href="{t["href"]}">{body}</a>' if t.get('href') else f'<div class="card__static">{body}</div>'
+    return f"""                <li class="card" data-year="{t['year']}">
+                    {inner}
+                </li>"""
+
+
+def talks_year(year):
+    return f"""
+        <div class="divider grid-row" id="{year}">
+            <h2 class="divider__band">{year}</h2>
+        </div>
+
+        <div class="cards grid-row is-archive">
+            <ul class="card-grid">
+
+""" + "\n\n".join(talk_card(t) for t in talks if t['year'] == year) + """
+
+            </ul>
+        </div>
+"""
+
+
+talks_main = """
+    <main id="main" tabindex="-1">
+
+        <div class="grid-row">
+            <h1 class="section-title">Talks</h1>
+        </div>
+""" + "".join(talks_year(y) for y in sorted({t['year'] for t in talks}, reverse=True)) + """
+    </main>
+"""
+made.append(page('talks/index.html', 'REINCANTAMENTO &#8212; Talks',
+                 'Talks and lectures by REINCANTAMENTO.', 'Talks', '../', talks_main))
 
 
 # ---- drop pages: convert the exported Substack body into the block system ----
