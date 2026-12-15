@@ -37,6 +37,18 @@
       [
         "architectures-of-change-1.webp",
         "Architectures of Change: Introduction to Practical Political Organizing, curated by Simone Robutti and Miho Soon"
+      ],
+      [
+        "architectures-of-change-2.webp",
+        "Figures on a grid in a desert landscape, the Architectures of Change illustration"
+      ],
+      [
+        "architectures-of-change-3.webp",
+        "Simone Robutti, host of Architectures of Change"
+      ],
+      [
+        "architectures-of-change-4.webp",
+        "Miho Soon, co-host of Architectures of Change"
       ]
     ],
     "sessions": [
@@ -46,7 +58,7 @@
         "date": "",
         "place": "",
         "guests": [],
-        "text": "A shared vocabulary for power, strategy and change."
+        "text": "A shared vocabulary for power, strategy and change, and a new grammar for how society changes and how to take an active part in it."
       },
       {
         "no": "2",
@@ -54,7 +66,7 @@
         "date": "",
         "place": "",
         "guests": [],
-        "text": "Systems thinking applied to movements and political ecosystems, and a systemic view of leadership."
+        "text": "Systems thinking applied to political organisations, to think about movements, political ecosystems and our role in them, and leadership seen systemically."
       },
       {
         "no": "3",
@@ -62,7 +74,7 @@
         "date": "",
         "place": "",
         "guests": [],
-        "text": "Designing the elements of an organisation to meet its political goals."
+        "text": "Every element of an organisation that can and should be designed to reach its political goals."
       },
       {
         "no": "4",
@@ -70,7 +82,7 @@
         "date": "",
         "place": "",
         "guests": [],
-        "text": "Forms of leadership beyond command structures and flat hierarchies."
+        "text": "Forms of leadership beyond the authoritarian command structure and the completely flat hierarchy, and how to embody them."
       },
       {
         "no": "5",
@@ -78,7 +90,7 @@
         "date": "",
         "place": "",
         "guests": [],
-        "text": "Running meetings, and the emotional side of participation: motivation, conflict, agency."
+        "text": "Running and facilitating meetings, then the emotional side of organising: motivation, conflict and agency."
       },
       {
         "no": "6",
@@ -86,7 +98,7 @@
         "date": "",
         "place": "",
         "guests": [],
-        "text": "Theory and methods for resolving conflicts between people."
+        "text": "The psychological and interpersonal side of organisations, with theory and practical methods for resolving conflict."
       },
       {
         "no": "7",
@@ -94,7 +106,7 @@
         "date": "",
         "place": "",
         "guests": [],
-        "text": "Common money dynamics in organising, and alternative financial models."
+        "text": "The tensions money brings into organising spaces, and alternative financial models for resourcing an organisation."
       },
       {
         "no": "8",
@@ -102,7 +114,7 @@
         "date": "",
         "place": "",
         "guests": [],
-        "text": "Designing, documenting and implementing processes to scale an organisation."
+        "text": "Designing, documenting and implementing processes, the ground for scaling an organisation while keeping it participatory."
       },
       {
         "no": "9",
@@ -110,7 +122,7 @@
         "date": "",
         "place": "",
         "guests": [],
-        "text": "How organisations make decisions, and how they shape decision-making systems and culture."
+        "text": "How organisations make decisions, and a simple governance model to adopt right away and to read organisational tensions with."
       }
     ],
     "sessions_label": "Modules"
@@ -120,7 +132,7 @@
     "kind": "Programme",
     "title": "Il Cielo Ha Un Limite",
     "subtitle": "Comunit&#224; di apprendimento per una societ&#224; tecno-cosciente",
-    "when": "February&#8211;December 2026",
+    "when": "February 2026&#8211;February 2027",
     "where": "ARCI Torino, Turin",
     "intro": [
       "A learning community for a techno-conscious society: a cycle of meetings to reclaim technology and our capacity to act within it, moving from passive users to active participants, and weighing the ecological, economic, social and political implications of everyday technology.",
@@ -130,8 +142,8 @@
       [
         "Format",
         [
-          "Learning community",
-          "February&#8211;December 2026"
+          "Learning community, ten sessions",
+          "Fridays, February 2026&#8211;February 2027"
         ]
       ],
       [
@@ -149,7 +161,12 @@
         ]
       ]
     ],
-    "figures": [],
+    "figures": [
+      [
+        "il-cielo-ha-un-limite-1.webp",
+        "Il Cielo Ha Un Limite: comunit&#224; di apprendimento per una societ&#224; tecno-cosciente. Baltan Laboratories, ARCI, REINCANTAMENTO"
+      ]
+    ],
     "sessions": [
       {
         "no": "1",
@@ -160,12 +177,49 @@
         "text": "Innovation as linear, always-forward progress is a Western model: one that ranks other practices as primitive and favours metals, machines and code over textiles, care and collective practices."
       },
       {
+        "no": "2",
+        "title": "Scarsit&#224; Digitale",
+        "date": "March 2026",
+        "place": "Circolo ARCI Anatra Zoppa, Turin",
+        "guests": [],
+        "text": "The cloud has touched ground in data centres that burn electricity and water. Against the myth of digital abundance, an imaginary of scarcity that puts computation back into matter."
+      },
+      {
         "no": "3",
         "title": "Sopravvivere al Sovraccarico Cognitivo",
         "date": "April 2026",
-        "place": "ARCI, Turin",
+        "place": "Circolo ARCI Anatra Zoppa, Turin",
         "guests": [],
         "text": "Exhaustion, distraction and the capture of attention by feeds. Individual detox is not enough: the session proposes collective practices of care for attention."
+      },
+      {
+        "no": "4",
+        "title": "Algo-Ritmica",
+        "date": "May 2026",
+        "place": "Cascina Falchera, Turin &#183; Jazz Is Dead!",
+        "guests": [
+          "Soda Marem Lo",
+          "Andre Foschiatti",
+          "Arianna Longo",
+          "Carlo Gioia"
+        ],
+        "text": "A fishbowl conversation on music and digital platforms: streaming, the mechanisation of listening, and the radios, cooperatives and communities resisting it."
+      },
+      {
+        "no": "5",
+        "title": "Tecnologie Indisciplinate e Nuovi Inizi",
+        "date": "June 2026",
+        "place": "Circolo ARCI Anatra Zoppa, Turin",
+        "guests": [],
+        "text": "Artistic strategies for using technology in ways its makers never intended, from hacking and glitch art to d&#233;tournement, against the idea of a linear, predetermined progress."
+      },
+      {
+        "no": "6",
+        "title": "Est/etiche Tech",
+        "date": "October 2026",
+        "place": "Circolo ARCI Anatra Zoppa, Turin",
+        "guests": [],
+        "text": "Aesthetics as the polished surface that keeps us out of our devices. Reclaiming it, even to the point of excess, as a first step towards a critical and technical relationship with technology."
       },
       {
         "no": "7",
@@ -187,6 +241,22 @@
           "Simone Robutti"
         ],
         "text": "Democratic control of technology requires participation, and participation starts close to home: in the family, at work, in the neighbourhood."
+      },
+      {
+        "no": "9",
+        "title": "AI Bubble: Status Update",
+        "date": "January 2027",
+        "place": "Circolo ARCI Anatra Zoppa, Turin",
+        "guests": [],
+        "text": ""
+      },
+      {
+        "no": "10",
+        "title": "Intimit&#224; e Tecnologia",
+        "date": "February 2027",
+        "place": "Circolo ARCI Anatra Zoppa, Turin",
+        "guests": [],
+        "text": ""
       }
     ],
     "sessions_label": "Sessions"

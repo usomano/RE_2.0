@@ -1224,16 +1224,19 @@ def course_img(rel, alt, lazy=True):
 
 
 def course_figures(c):
+    """The course's images, closing the page: a row of thirds, as the credits,
+    each figure as tall as its own proportions in whole grid rows."""
     out = []
-    spans = [('c-l4', 4), ('c-r7', 7)] if len(c['figures']) > 1 else [('c-l4', 4)]
-    for (cls, cols), (f, alt) in zip(spans, c['figures']):
+    for n, (f, alt) in enumerate(c['figures']):
         rel = 'assets/images/learning/' + f
         size = webp_size(os.path.join(ROOT, rel))
         if not size:
             continue
-        rows, rows_m = max(1, round(cols * size[1] / size[0])), max(1, round(11 * size[1] / size[0]))
-        out.append(f'            <div class="blk-figure blk-figure--auto {cls} is-spaced" '
-                   f'style="--fig-rows: {rows}; --fig-rows-m: {rows_m};">{course_img(rel, alt)}</div>')
+        r = size[1] / size[0]
+        cls = 'c-third' + (' c-start' if n % 3 == 0 else '') + (' is-spaced' if n < 3 else '')
+        out.append(f'            <div class="blk-figure blk-figure--auto {cls}" '
+                   f'style="--fig-rows: {max(1, round(4 * r))}; --fig-rows-t: {max(1, round(3 * r))}; '
+                   f'--fig-rows-m: {max(1, round(11 * r))};">{course_img(rel, alt)}</div>')
     return "\n".join(out)
 
 
@@ -1250,7 +1253,7 @@ def course_sessions(c):
             meta = (meta + ' &#183; ' if meta else '') + 'With ' + names
         meta_html = f'\n                <p class="syllabus__meta">{meta}</p>' if meta else ''
         out.append(f"""            <div class="syllabus__no" id="session-{s['no']}">{s['no']}</div>
-            <div class="blk blk--row syllabus__body">
+            <div class="blk blk--rows syllabus__body" data-min-rows="2">
                 <h3 class="syllabus__title">{s['title']}</h3>{meta_html}
                 <p class="syllabus__text">{s['text']}</p>
             </div>""")
