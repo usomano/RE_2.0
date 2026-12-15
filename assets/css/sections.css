@@ -232,7 +232,8 @@
     }
 }
 
-.card__media--slides img {
+.card__media--slides img,
+.card__media--slides video {
     position: absolute;
     inset: 0;
     object-fit: cover;
@@ -240,7 +241,8 @@
     transition: opacity 0.9s ease;
 }
 
-.card__media--slides img.is-on {
+.card__media--slides img.is-on,
+.card__media--slides video.is-on {
     opacity: 1;
 }
 

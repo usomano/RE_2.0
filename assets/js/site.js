@@ -454,7 +454,14 @@
    in the frame fades in. Paused
    for readers who ask for reduced motion — they keep the first slide. */
 (() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        // A looping slide stops on its first frame.
+        document.querySelectorAll('.card__media--slides video').forEach((v) => {
+            v.removeAttribute('autoplay');
+            v.pause();
+        });
+        return;
+    }
     document.querySelectorAll('.card__media--slides, .slides').forEach((frame) => {
         const imgs = frame.querySelectorAll('img');
         if (imgs.length < 2) return;

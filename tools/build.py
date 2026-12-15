@@ -546,9 +546,18 @@ def talk_card(t):
     # A talk can carry a run of slides instead of a still: they sit stacked in
     # the media frame and site.js crossfades them. Without JS the first shows.
     imgs = [x for x in t.get('slides') or [] if os.path.exists(os.path.join(ROOT, x))]
+    # A slide can also be a short loop (.mp4): it plays muted in the same
+    # square, over its first frame saved beside it as .webp (the poster).
+    def slide(n, x):
+        on = ' class="is-on"' if n == 0 else ''
+        if x.endswith('.mp4'):
+            poster = x[:-4] + '.webp'
+            pa = f' poster="../{poster}"' if os.path.exists(os.path.join(ROOT, poster)) else ''
+            return (f'<video src="../{x}"{pa}{on} autoplay muted loop playsinline '
+                    f'preload="metadata" aria-hidden="true"></video>')
+        return f'<img src="../{x}" alt="" loading="lazy"{on}>'
     slides = ('<div class="card__media card__media--slides">' + ''.join(
-        f'<img src="../{x}" alt="" loading="lazy"{" class=\"is-on\"" if n == 0 else ""}>'
-        for n, x in enumerate(imgs)) + '</div>') if imgs else ''
+        slide(n, x) for n, x in enumerate(imgs)) + '</div>') if imgs else ''
     body = f"""
                         {slides}
                         <div class="card__body">

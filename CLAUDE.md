@@ -132,7 +132,9 @@ frame per card. `python3 tools/square_slides.py <files>` pads a poster on a
 flat ground with its edge colour and crops a photo to its centre; a poster on
 a busy ground is cut by hand from the original in REINC so no text is
 clipped. `site.js` still shows whole (`is-fit`) any image that would lose more
-than 30%. A card with no `href` is a
+than 30%. A slide can also be a short muted loop (`.mp4`, square, its
+first frame saved beside it as `.webp` for the poster): it plays in the same
+frame and stops on that frame under reduced motion. A card with no `href` is a
 `div.card__static`; an external `href` opens in a new tab.
 
 **Learning** holds courses only. Each course page (`course_cover`,

@@ -2,7 +2,7 @@
  {
   "kind": "Talk",
   "title": "Matematica Automatizzata?",
-  "subtitle": "",
+  "subtitle": "Una discussione aperta sulla crisi della matematica nell&#8217;era post-IA",
   "year": 2026,
   "instances": [
    {
@@ -12,10 +12,16 @@
     "note": ""
    }
   ],
-  "with": [],
+  "with": [
+   "Daniele Pellegrino",
+   "Viola Bergese",
+   "Angelo Russo"
+  ],
   "href": "",
   "description": "",
-  "slides": []
+  "slides": [
+   "assets/images/talks/matematica-automatizzata.mp4"
+  ]
  },
  {
   "kind": "Talk",

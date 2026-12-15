@@ -70,7 +70,7 @@
  },
  {
   "kind": "Workshop",
-  "title": "Unmonitoring the Situation",
+  "title": "Unmonitoring the Situation II",
   "subtitle": "A D&#233;rive on Intimate Machines",
   "year": 2026,
   "instances": [
@@ -78,7 +78,7 @@
     "date": "August 2026",
     "host": "BaseCamp",
     "city": "Locarno",
-    "note": "Episode II"
+    "note": ""
    }
   ],
   "with": [
@@ -118,8 +118,7 @@
   "description": "A fishbowl on music, streaming and autonomy, held during the festival. Part of the programme Il Cielo Ha Un Limite.",
   "slides": [
    "assets/images/workshops/algo-ritmica-1.webp",
-   "assets/images/workshops/algo-ritmica-2.webp",
-   "assets/images/workshops/algo-ritmica-3.webp"
+   "assets/images/workshops/algo-ritmica-2.webp"
   ]
  },
  {
@@ -142,7 +141,7 @@
  },
  {
   "kind": "Workshop",
-  "title": "Unmonitoring the Situation",
+  "title": "Unmonitoring the Situation I",
   "subtitle": "",
   "year": 2026,
   "instances": [
@@ -150,7 +149,7 @@
     "date": "April 2026",
     "host": "Salon am Moritzplatz",
     "city": "Berlin",
-    "note": "Episode I"
+    "note": ""
    }
   ],
   "with": [
@@ -219,7 +218,12 @@
   "with": [],
   "href": "",
   "description": "",
-  "slides": []
+  "slides": [
+   "assets/images/workshops/baltan-1.webp",
+   "assets/images/workshops/baltan-2.webp",
+   "assets/images/workshops/baltan-3.webp",
+   "assets/images/workshops/baltan-4.webp"
+  ]
  },
  {
   "kind": "Workshop",
