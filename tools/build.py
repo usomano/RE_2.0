@@ -56,7 +56,7 @@ def head(title, desc, up):
     <link rel="preload" href="{up}assets/fonts/ApfelGrotezk-Mittel.woff2" as="font" type="font/woff2" crossorigin>
 
     <link rel="stylesheet" href="{up}assets/css/styles.css?v=type-scale-20261028">
-    <link rel="stylesheet" href="{up}assets/css/sections.css?v=drops-audit-20261110">
+    <link rel="stylesheet" href="{up}assets/css/sections.css?v=talks-20261215">
     <link rel="stylesheet" href="{up}assets/css/header.css?v=drops-audit-20261110">
 
     <!-- Not deferred: applies the stored palette before first paint. -->
@@ -116,7 +116,7 @@ def footer(up, switch=True):
       <a class="footer-redesign__subscribe" href="https://reincantamentox.substack.com/subscribe" target="_blank" rel="noopener noreferrer">SUBSCRIBE TO DROPS</a>
     </footer>
 {corner}
-    <script src="{up}assets/js/site.js?v=drops-audit-20261110" defer></script>
+    <script src="{up}assets/js/site.js?v=talks-20261215" defer></script>
     <script src="{up}assets/js/header.js?v=drops-audit-20261110" defer></script>
 </body>
 </html>
