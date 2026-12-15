@@ -1719,24 +1719,24 @@
 
 .syllabus__body { --min-rows: 2; }
 
-/* A course opens on its cover with the introduction beside it: 7 + 4 cells,
-   four rows. */
-.course-cover { grid-column: 3 / 10; }
-.course-intro { grid-column: 11 / -3; --min-rows: 4; }
+/* A course opens on its own image, whole, on four cells, with the
+   introduction beside it on the seven after a gap cell, as an artwork pair. */
+.course-cover { grid-column: 3 / 7; }
+.course-intro { grid-column: 8 / -3; }
 
 /* 13-column desktop: nine cells of content, each a little wider. The cover
    takes five and the introduction four, three rows; the sessions keep four
    cells of text with the images on the four beside them. */
 @media (min-width: 1350px) and (max-width: 1599px) {
-    .course-cover { grid-column: 3 / 8; }
-    .course-intro { grid-column: 8 / -3; --min-rows: 3; }
+    .course-cover { grid-column: 3 / 7; }
+    .course-intro { grid-column: 7 / -3; }
     .syllabus__body { grid-column: 2 / 6; }
     .syllabus__fig  { grid-column: 6 / span 4; }
 }
 
 @media (max-width: 768px) {
     .course-cover, .course-intro { grid-column: 2 / -2; }
-    .article > .course-intro { margin-top: calc(var(--cell) + 1px); --min-rows: 1; }
+    .article > .course-intro { margin-top: calc(var(--cell) + 1px); }
     .syllabus__no, .syllabus__body, .syllabus__fig { grid-row: auto; }
     .syllabus__no   { grid-column: 1 / span 2; height: calc(var(--cell) * 2 - 1px); }
     .syllabus__body { grid-column: 3 / -1; }

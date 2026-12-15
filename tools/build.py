@@ -1223,6 +1223,19 @@ def course_img(rel, alt, lazy=True):
     return '<img src="../%s" alt="%s"%s>' % (rel, alt, ' loading="lazy"' if lazy else '')
 
 
+def course_cover(c):
+    """The course's own image, whole, on four cells: as many rows as its shape
+    asks. The 16:9 crop (-cover) is only the still on the Learning index."""
+    rel = 'assets/images/learning/%s-poster.webp' % c['slug']
+    size = webp_size(os.path.join(ROOT, rel))
+    if not size:
+        return ''
+    r = size[1] / size[0]
+    return (f'<div class="blk-figure blk-figure--auto course-cover is-spaced" '
+            f'style="--fig-rows: {max(1, round(4 * r))}; --fig-rows-t: {max(1, round(4 * r))}; '
+            f'--fig-rows-m: {max(1, round(11 * r))};">{course_img(rel, c["title"], lazy=False)}</div>')
+
+
 def course_syllabus(c):
     """The syllabus with the course's images set into it. Each session or
     module is a row: its number on a band-filled square, then title, date ·
@@ -1336,7 +1349,7 @@ for i, c in enumerate(courses):
     nxt = courses[(i + 1) % len(courses)]
     intro = "\n".join(f'                <p class="blk-text">{t}</p>' for t in c['intro'])
     main = (title_row(c['title'], 'index.html', 'Back to Learning') + f"""
-            <div class="blk-figure blk-figure--auto course-cover is-spaced" style="--fig-rows: 4; --fig-rows-t: 3; --fig-rows-m: 6;">{course_img('assets/images/learning/%s-cover.webp' % c['slug'], c['title'], lazy=False)}</div>
+            {course_cover(c)}
             <div class="blk course-intro is-spaced">
 {intro}
             </div>
