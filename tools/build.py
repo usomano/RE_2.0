@@ -529,18 +529,22 @@ talks = json.load(io.open(os.path.join(CONTENT, 'talks.json'), encoding='utf-8')
 
 
 def talk_card(t):
+    """Every talk card carries the same fields in the same order: the kind
+    (Talk, Lecture, Launch), title, subtitle, one line per occasion
+    (date · host, city · note), and who else was on stage."""
     sub = f'<p class="card__abstract">{t["subtitle"]}</p>' if t.get('subtitle') else ''
-    # A talk given more than once (a launch in two cities) is one card with a
-    # line per occasion; the people on stage with Alessandro close the card.
+
+    def occasion(i):
+        place = ", ".join(x for x in (i['host'], i['city']) if x)
+        return " &#183; ".join(x for x in (i['date'], place, i['note']) if x)
     when = "\n                            ".join(
-        f'<p class="card__meta">{i["date"]}' + (f' &#183; {i["venue"]}' if i['venue'] else '') + '</p>'
-        for i in t['instances'])
+        f'<p class="card__meta">{occasion(i)}</p>' for i in t['instances'])
     w = t.get('with') or []
     names = (", ".join(w[:-1]) + " and " + w[-1]) if len(w) > 1 else (w[0] if w else '')
     withp = f'<p class="card__meta">With {names}</p>' if names else ''
     body = f"""
                         <div class="card__body">
-                            <p class="card__kicker"><span class="card__no">{t['event']}</span></p>
+                            <p class="card__kicker"><span class="card__no">{t['kind']}</span></p>
                             <h2 class="card__title">{t['title']}</h2>
                             {sub}
                             {when}

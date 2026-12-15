@@ -1,202 +1,230 @@
 [
  {
+  "kind": "Talk",
   "title": "Matematica Automatizzata?",
   "subtitle": "",
-  "event": "REINCANTAMENTO",
   "year": 2026,
-  "href": "",
-  "with": [],
   "instances": [
    {
     "date": "December 2026",
-    "venue": "Palazzo Campana, Turin"
+    "host": "Palazzo Campana",
+    "city": "Turin",
+    "note": ""
    }
-  ]
+  ],
+  "with": [],
+  "href": ""
  },
  {
+  "kind": "Talk",
   "title": "Persone Sintetiche",
   "subtitle": "Verso un&#8217;interpretabilit&#224; semiotica",
-  "event": "Rust Speculative",
   "year": 2026,
-  "href": "../writing/drop-52-the-persona-space.html",
+  "instances": [
+   {
+    "date": "November 2026",
+    "host": "Rust Speculative, Universit&#224; Iuav di Venezia",
+    "city": "Venice",
+    "note": ""
+   }
+  ],
   "with": [
    "Marco Mattei",
    "Giorgio Craparo"
   ],
-  "instances": [
-   {
-    "date": "November 2026",
-    "venue": "Universit&#224; Iuav di Venezia, Venice"
-   }
-  ]
+  "href": "../writing/drop-52-the-persona-space.html"
  },
  {
+  "kind": "Lecture",
   "title": "Alchimia",
   "subtitle": "Storia di un&#8217;utopia perduta",
-  "event": "Accademia Albertina",
   "year": 2026,
-  "href": "",
-  "with": [],
   "instances": [
    {
     "date": "January 2026",
-    "venue": "Turin"
+    "host": "Accademia Albertina",
+    "city": "Turin",
+    "note": ""
    }
-  ]
+  ],
+  "with": [],
+  "href": ""
  },
  {
+  "kind": "Lecture",
   "title": "REINCANTAMENTO",
   "subtitle": "A Speculative Walkthrough",
-  "event": "NABA",
   "year": 2025,
-  "href": "",
-  "with": [],
   "instances": [
    {
     "date": "November 2025",
-    "venue": "Milan"
+    "host": "NABA",
+    "city": "Milan",
+    "note": ""
    }
-  ]
+  ],
+  "with": [],
+  "href": ""
  },
  {
+  "kind": "Lecture",
   "title": "Alchemy",
   "subtitle": "Tale of a Forgotten Utopia",
-  "event": "Raise Your Voice",
   "year": 2025,
-  "href": "",
-  "with": [],
   "instances": [
    {
     "date": "November 2025",
-    "venue": "Post-Graduate Design Programme, Vienna"
+    "host": "Raise Your Voice, Post-Graduate Design Programme",
+    "city": "Vienna",
+    "note": ""
    }
-  ]
+  ],
+  "with": [],
+  "href": ""
  },
  {
+  "kind": "Launch",
   "title": "(We Need) A Manifestation, Not a Manifesto",
   "subtitle": "Arcane Affinities",
-  "event": "Launch",
   "year": 2025,
+  "instances": [
+   {
+    "date": "November 2025",
+    "host": "",
+    "city": "",
+    "note": ""
+   }
+  ],
   "with": [
    "Anna Fasolato",
    "Simone Robutti",
    "Giorgio Craparo"
   ],
-  "instances": [
-   {
-    "date": "November 2025",
-    "venue": ""
-   }
-  ],
   "href": "../publishing/arcane-affinities.html"
  },
  {
+  "kind": "Talk",
   "title": "Synthetic Intimacies",
   "subtitle": "",
-  "event": "HackThePromise Festival",
   "year": 2025,
-  "href": "",
-  "with": [],
   "instances": [
    {
     "date": "October 2025",
-    "venue": "Basel"
+    "host": "HackThePromise Festival",
+    "city": "Basel",
+    "note": ""
    }
-  ]
+  ],
+  "with": [],
+  "href": ""
  },
  {
+  "kind": "Talk",
   "title": "The Story of Programma 101",
   "subtitle": "",
-  "event": "MFRU Festival",
   "year": 2025,
-  "href": "../artworks/programma-101.html",
-  "with": [],
   "instances": [
    {
     "date": "September 2025",
-    "venue": "Maribor"
+    "host": "MFRU Festival",
+    "city": "Maribor",
+    "note": ""
    }
-  ]
+  ],
+  "with": [],
+  "href": "../artworks/programma-101.html"
  },
  {
+  "kind": "Talk",
   "title": "La follia del vedere",
   "subtitle": "",
-  "event": "MAST Festival",
   "year": 2025,
-  "href": "../writing/drop-33-the-madness-of-vision.html",
-  "with": [],
   "instances": [
    {
     "date": "August 2025",
-    "venue": "Scicli"
+    "host": "MAST Festival",
+    "city": "Scicli",
+    "note": ""
    }
-  ]
+  ],
+  "with": [],
+  "href": "../writing/drop-33-the-madness-of-vision.html"
  },
  {
+  "kind": "Launch",
   "title": "nCHANT #01",
   "subtitle": "On Digital Gardens",
-  "event": "Launch",
   "year": 2025,
+  "instances": [
+   {
+    "date": "July 2025",
+    "host": "",
+    "city": "Milan",
+    "note": "Production by Merge"
+   },
+   {
+    "date": "May 2025",
+    "host": "",
+    "city": "Berlin",
+    "note": "Music by Kinked"
+   }
+  ],
   "with": [
    "Edin Barbi Cinti",
    "Giorgio Craparo",
    "Marco Mattei",
    "Elisa Carini"
   ],
-  "instances": [
-   {
-    "date": "July 2025",
-    "venue": "Milan &#183; Production by Merge"
-   },
-   {
-    "date": "May 2025",
-    "venue": "Berlin &#183; Music by Kinked"
-   }
-  ],
   "href": "../publishing/nchant-01.html"
  },
  {
+  "kind": "Talk",
   "title": "A Road to Nowhere",
   "subtitle": "",
-  "event": "FMR 2026 Prolog",
   "year": 2025,
-  "with": [
-   "Anna Fasolato"
-  ],
   "instances": [
    {
     "date": "May 2025",
-    "venue": "Linz"
+    "host": "FMR 2026 Prolog",
+    "city": "Linz",
+    "note": ""
    }
+  ],
+  "with": [
+   "Anna Fasolato"
   ],
   "href": ""
  },
  {
+  "kind": "Talk",
   "title": "Re-Enchanting the World?",
   "subtitle": "Looking for Fireflies in Times of Fascism",
-  "event": "Casting a Spell",
   "year": 2024,
-  "href": "../writing/drop-18-looking-for-fireflies-in.html",
-  "with": [],
   "instances": [
    {
     "date": "October 2024",
-    "venue": "Somos Gallery, Berlin"
+    "host": "Casting a Spell, Somos Gallery",
+    "city": "Berlin",
+    "note": ""
    }
-  ]
+  ],
+  "with": [],
+  "href": "../writing/drop-18-looking-for-fireflies-in.html"
  },
  {
+  "kind": "Talk",
   "title": "Scraps from the Imaginary of Labour",
   "subtitle": "",
-  "event": "L ABOR",
   "year": 2024,
-  "href": "",
-  "with": [],
   "instances": [
    {
     "date": "July 2024",
-    "venue": "SAVVY Contemporary, Berlin"
+    "host": "L ABOR, SAVVY Contemporary",
+    "city": "Berlin",
+    "note": ""
    }
-  ]
+  ],
+  "with": [],
+  "href": ""
  }
 ]
