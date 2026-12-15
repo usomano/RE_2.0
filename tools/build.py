@@ -1289,8 +1289,7 @@ def course_syllabus(c):
         cur += fg[4]
     at = {s: k for k, s in enumerate(starts)}
 
-    out = [f'            <h2 class="blk blk--row blk-heading c-narrow is-spaced">{c["sessions_label"]}</h2>',
-           '            <div class="syllabus c-wide">']
+    out = ['            <div class="syllabus c-wide is-spaced">']
     for i, s in enumerate(sessions):
         meta = ' &#183; '.join(x for x in (s['date'], s['place']) if x)
         if s['guests']:
@@ -1350,11 +1349,19 @@ for i, c in enumerate(courses):
     intro = "\n".join(f'                <p class="blk-text">{t}</p>' for t in c['intro'])
     main = (title_row(c['title'], 'index.html', 'Back to Learning') + f"""
             {course_cover(c)}
-            <div class="blk course-intro is-spaced">
+            <div class="course-side is-spaced">
+                <div class="blk course-intro">
 {intro}
+                </div>
+                <div class="blk course-credits">
+""" + "\n".join(f'''                    <dl class="blk-credit">
+                        <dt>{label}</dt>
+''' + "\n".join(f'                        <dd>{v}</dd>' for v in values) + '''
+                    </dl>''' for label, values in c['credits']) + """
+                </div>
             </div>
 
-""" + credit_blocks(c['credits']) + "\n\n" + course_syllabus(c) + "\n"
+""" + course_syllabus(c) + "\n"
             + (next_band('Next', nxt['title'], nxt['slug'] + '.html', aria='Next course') if len(courses) > 1 else '\n        </div>\n    </main>\n'))
     made.append(page('learning/%s.html' % c['slug'], 'REINCANTAMENTO &#8212; %s' % c['title'],
                      re.sub(r'<[^>]+>', '', c['intro'][0])[:150], 'Learning', '../', main, switch=False))
