@@ -1244,50 +1244,69 @@ def course_syllabus(c):
     the page reads as text and pictures side by side rather than one long
     column. Guests live here, never in the course's Credits.
 
+    A session with `photos` is followed by a row of its own: the photos side
+    by side across the whole width, all one height, nothing beside them.
+
     --r and --span place each item on the syllabus grid on a wide screen only;
     in one column the items simply follow the DOM, so each image lands among
     the sessions it sat beside."""
     sessions, n = c['sessions'], len(c['sessions'])
-    # Figures: rows tall at 4 cells, spanning ceil(rows / 2) sessions (each
-    # session is at least two rows), cropped if the list runs out.
-    figs = []
-    # An entry is [file, alt] or [file, alt, rows]: a stated row count crops
-    # the image to it and is left alone below. A file with a folder in its
-    # name is taken from the site root (an image shared with Workshops).
-    fixed = set()
+    # A figure entry is [file, alt], [file, alt, rows] or [file, alt, rows,
+    # session no]: a stated row count crops the image to it, a session number
+    # pins it beside that session. Rows are counted at 4 cells wide, and an
+    # image spans ceil(rows / 2) sessions (each session is at least two rows).
+    # A path starting assets/ is taken from the site root as it is.
+    figs, fixed, pinned = [], set(), {}
     for entry in c['figures']:
         f, alt = entry[0], entry[1]
-        rel = f if '/' in f else 'assets/images/learning/' + f
+        rel = f if f.startswith('assets/') else 'assets/images/learning/' + f
         size = webp_size(os.path.join(ROOT, rel))
-        if size:
-            r = size[1] / size[0]
-            rows = entry[2] if len(entry) > 2 else max(1, round(4 * r))
-            if len(entry) > 2:
-                fixed.add(len(figs))
-            figs.append([rel, alt, r, rows, -(-rows // 2)])
-    # Too many to fit beside the list: trim a row off the tallest odd ones
-    # (never the first, usually the poster) before cropping at the bottom.
-    for fg in sorted((fg for k, fg in enumerate(figs) if k and k not in fixed), key=lambda fg: -fg[3]):
-        if sum(x[4] for x in figs) <= len(sessions):
-            break
-        if fg[3] % 2 and fg[3] > 2:
-            fg[3] -= 1
-            fg[4] = fg[3] // 2
-    # Spread what the images leave free evenly above, between and below them.
-    m = len(figs)
-    free = max(0, n - sum(fg[4] for fg in figs))
-    starts, cur = [], 0
-    for k, fg in enumerate(figs):
-        cur += free * (k + 1) // (m + 1) - free * k // (m + 1)
-        if cur >= n:
-            figs, starts = figs[:k], starts[:k]
-            break
-        if cur + fg[4] > n:
-            fg[4] = n - cur
-            fg[3] = min(fg[3], 2 * fg[4])
-        starts.append(cur)
-        cur += fg[4]
+        if not size:
+            continue
+        r = size[1] / size[0]
+        rows = entry[2] if len(entry) > 2 and entry[2] else max(1, round(4 * r))
+        if len(entry) > 2 and entry[2]:
+            fixed.add(len(figs))
+        if len(entry) > 3:
+            pinned[len(figs)] = [s['no'] for s in sessions].index(entry[3])
+        figs.append([rel, alt, r, rows, -(-rows // 2)])
+    if pinned and len(pinned) == len(figs):
+        starts = [pinned[k] for k in range(len(figs))]
+    else:
+        # Too many to fit beside the list: trim a row off the tallest odd
+        # ones (never the first, usually the poster) before cropping at the
+        # bottom; then spread what is left free above, between and below.
+        for fg in sorted((fg for k, fg in enumerate(figs) if k and k not in fixed), key=lambda fg: -fg[3]):
+            if sum(x[4] for x in figs) <= n:
+                break
+            if fg[3] % 2 and fg[3] > 2:
+                fg[3] -= 1
+                fg[4] = fg[3] // 2
+        m = len(figs)
+        free = max(0, n - sum(fg[4] for fg in figs))
+        starts, cur = [], 0
+        for k, fg in enumerate(figs):
+            cur += free * (k + 1) // (m + 1) - free * k // (m + 1)
+            if cur >= n:
+                figs, starts = figs[:k], starts[:k]
+                break
+            starts.append(cur)
+            cur += fg[4]
+    for k, st in enumerate(starts):
+        if st + figs[k][4] > n:
+            figs[k][4] = n - st
+            figs[k][3] = min(figs[k][3], 2 * figs[k][4])
     at = {s: k for k, s in enumerate(starts)}
+
+    # Grid rows: one per session, plus one after each session with photos.
+    row_of, r = [], 1
+    for s in sessions:
+        row_of.append(r)
+        r += 2 if s.get('photos') else 1
+    for k, st in enumerate(starts):
+        last = st + figs[k][4] - 1
+        assert not any(sessions[i].get('photos') for i in range(st, last)), \
+            'a figure beside the syllabus may not run across a row of photos'
 
     out = ['            <div class="syllabus c-wide is-spaced">']
     for i, s in enumerate(sessions):
@@ -1300,16 +1319,23 @@ def course_syllabus(c):
         text_html = f'\n                    <p class="syllabus__text">{s["text"]}</p>' if s['text'] else ''
         # An Italian title carries its English under it, as a second line.
         en_html = f'\n                    <p class="syllabus__en" lang="en">{s["title_en"]}</p>' if s.get('title_en') else ''
-        out.append(f"""                <div class="syllabus__no" id="session-{s['no']}" style="--r: {i + 1};">{s['no']}</div>
-                <div class="blk syllabus__body" style="--r: {i + 1};">
+        out.append(f"""                <div class="syllabus__no" id="session-{s['no']}" style="--r: {row_of[i]};">{s['no']}</div>
+                <div class="blk syllabus__body" style="--r: {row_of[i]};">
                     <h3 class="syllabus__title"{' lang="it"' if s.get('title_en') else ''}>{s['title']}</h3>{en_html}{meta_html}{text_html}
                 </div>""")
         if i in at:
-            rel, alt, r, rows, span = figs[at[i]]
+            rel, alt, ratio, rows, span = figs[at[i]]
+            span_rows = row_of[i + span - 1] - row_of[i] + 1
             out.append(f'                <div class="blk-figure blk-figure--auto syllabus__fig" '
-                       f'style="--r: {i + 1}; --span: {span}; --fig-rows: {rows}; '
-                       f'--fig-rows-t: {rows}; --fig-rows-m: {max(1, round(11 * r))};">'
+                       f'style="--r: {row_of[i]}; --span: {span_rows}; --fig-rows: {rows}; '
+                       f'--fig-rows-t: {rows}; --fig-rows-m: {max(1, round(11 * ratio))};">'
                        f'{course_img(rel, alt)}</div>')
+        if s.get('photos'):
+            shots = "\n".join(f'                    <div class="blk-figure syllabus__photo">{course_img(p if p.startswith("assets/") else "assets/images/learning/" + p, alt)}</div>'
+                              for p, alt in s['photos'])
+            out.append(f"""                <div class="syllabus__photos" style="--r: {row_of[i] + 1};">
+{shots}
+                </div>""")
     out.append('            </div>')
     return "\n".join(out)
 

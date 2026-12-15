@@ -143,7 +143,11 @@ every 3s (none under reduced motion). A card with no `href` is a
    Credits.
 3. The course's `figures` run down the four cells beside the syllabus, each
    spanning the sessions it is as tall as (`--r` / `--span`); a third value in
-   a figure entry fixes its height in rows (a crop). On 13 columns the text
+   a figure entry fixes its height in rows (a crop), a fourth pins it beside
+   a session by number. A session with `photos` gets a row of its own after
+   it: the photos side by side across the width, all 3 cells by 4 rows (2 by
+   3 on 13 columns, two a row on mobile); no figure may run across that row.
+   On 13 columns the text
    and images narrow to four cells each; on mobile the images fall into the
    list where they stood.
 
