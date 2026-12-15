@@ -588,6 +588,68 @@ def house_names(html_src):
                    for part in re.split(r'(<[^>]*>)', html_src))
 
 
+# DROPS is written in British English. The export mixes both, so the copy is
+# set British here, at build time: -ise/-yse, -our, -re, doubled l, and a short
+# list of single words. Lowercase words only, so a proper name (World Health
+# Organization, Lincoln Center) keeps its own spelling; quotations
+# (<blockquote>) are left as their authors wrote them. "program" stays, since
+# a computer program is a program in British English too.
+BRITISH_WORDS = {
+    'labor': 'labour', 'labors': 'labours', 'laborer': 'labourer', 'laborers': 'labourers',
+    'labored': 'laboured', 'center': 'centre', 'centers': 'centres', 'epicenter': 'epicentre',
+    'theater': 'theatre', 'theaters': 'theatres', 'specter': 'spectre', 'caliber': 'calibre',
+    'meter': 'metre', 'meters': 'metres', 'kilometer': 'kilometre', 'kilometers': 'kilometres',
+    'nanometer': 'nanometre', 'analog': 'analogue', 'catalog': 'catalogue', 'catalogs': 'catalogues',
+    'defense': 'defence', 'offense': 'offence', 'pretense': 'pretence', 'judgment': 'judgement',
+    'aging': 'ageing', 'artifact': 'artefact', 'artifacts': 'artefacts', 'cozy': 'cosy',
+    'aluminum': 'aluminium', 'mold': 'mould', 'skeptical': 'sceptical', 'skeptic': 'sceptic',
+    'skepticism': 'scepticism', 'fulfill': 'fulfil', 'gray': 'grey',
+    'canceled': 'cancelled', 'canceling': 'cancelling', 'channeled': 'channelled',
+    'channeling': 'channelling', 'fueled': 'fuelled', 'fueling': 'fuelling',
+    'labeled': 'labelled', 'labeling': 'labelling', 'modeled': 'modelled', 'modeling': 'modelling',
+    'signaled': 'signalled', 'signaling': 'signalling', 'totaling': 'totalling',
+    'traveled': 'travelled', 'traveling': 'travelling', 'traveler': 'traveller', 'travelers': 'travellers',
+}
+OUR = r'(color|behavior|favor|honor|neighbor|humor|rumor|vapor|flavor|harbor|endeavor|odor|armor|savior|vigor|valor|rigor|glamor|clamor|parlor|candor|fervor|splendor)'
+OUR_KEEP = {'humorous', 'rigorous', 'rigorously', 'vigorous', 'vigorously', 'valorous', 'glamorous', 'odorous', 'honorum', 'honorary', 'honorific'}
+IZE_KEEP = {'size', 'sizes', 'sized', 'prize', 'prizes', 'seize', 'seized', 'seizes', 'seizing', 'capsize', 'maize', 'baize'}
+
+
+def british_word(w):
+    if w in BRITISH_WORDS:
+        return BRITISH_WORDS[w]
+    if w in IZE_KEEP or w in OUR_KEEP:
+        return w
+    m = re.fullmatch(r'([a-z]+)(iz|yz)(e|es|ed|ing|ation|ations|er|ers|able)', w)
+    if m:
+        return m.group(1) + ('is' if m.group(2) == 'iz' else 'ys') + m.group(3)
+    m = re.fullmatch(r'(un|dis)?' + OUR + r'(s|ed|ing|ful|less|able|ably|ite|ites|hood|hoods|al|ally|ism|ist|ists|er|ers)?', w)
+    if m:
+        return (m.group(1) or '') + m.group(2)[:-2] + 'our' + (m.group(3) or '')
+    return w
+
+
+def british(html_src):
+    out, depth = [], 0
+    for part in re.split(r'(<[^>]*>)', html_src):
+        if part.startswith('<'):
+            if re.match(r'<blockquote\b', part):
+                depth += 1
+            elif part.startswith('</blockquote'):
+                depth = max(0, depth - 1)
+            out.append(part)
+        elif depth:
+            out.append(part)
+        else:
+            # A bare URL or path in the copy keeps its spelling, and so does a
+            # smart meter, which is a meter in British English as well.
+            out.append(''.join(
+                tok if ('/' in tok or 'www' in tok or 'smart-meter' in tok) else
+                re.sub(r"(?<![A-Za-z’'])[a-z]+(?![A-Za-z’'])", lambda m: british_word(m.group(0)), tok)
+                for tok in re.split(r'(\s+)', part)))
+    return ''.join(out)
+
+
 def convert_body(html_src):
     """Substack markup -> our blocks. Paragraphs gather into a text block, a
     heading opens a new group, quotes and figures become their own blocks.
@@ -864,7 +926,7 @@ def render_blocks(blocks):
 src_dir = os.path.join(CONTENT, 'drops-source')
 for i, d in enumerate(drops):
     src_path = os.path.join(src_dir, d['slug'] + '.html')
-    blocks = convert_body(house_names(io.open(src_path, encoding='utf-8').read())) if os.path.exists(src_path) else []
+    blocks = convert_body(british(house_names(io.open(src_path, encoding='utf-8').read()))) if os.path.exists(src_path) else []
     blocks = editorial_cuts(blocks, d['slug'])
     nxt = drops[(i + 1) % len(drops)]
     kicker = d['number'] + (' &#183; ' + d['date'] if d['date'] else '')
