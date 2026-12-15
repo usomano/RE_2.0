@@ -75,7 +75,7 @@ def header(current, up):
         return ' aria-current="page"' if current == name else ''
     return f"""
     <header class="plugin-header">
-      <a class="plugin-logo" href="{up}index.html" aria-label="Reincantamento home">
+      <a class="plugin-logo" href="{up}index.html" aria-label="REINCANTAMENTO home">
         <img class="plugin-logo__fallback" src="{up}assets/images/REINC-LOGO-2026.svg" alt="" aria-hidden="true">
         <canvas class="plugin-logo__canvas" id="blink-logo" aria-hidden="true"></canvas>
         <video class="plugin-logo__source" id="blink-source" muted playsinline preload="auto" aria-hidden="true"><source src="{up}assets/videos/blink.mp4" type="video/mp4"></video>
@@ -104,7 +104,7 @@ def footer(up, switch=True):
     <button class="theme-switch" type="button" aria-pressed="false" aria-label="Acid mode" title="Acid mode">&#9791;</button>
 ''' if switch else '')
     return f"""
-    <footer class="site-footer site-footer--redesign" aria-label="Reincantamento footer">
+    <footer class="site-footer site-footer--redesign" aria-label="REINCANTAMENTO footer">
       <nav class="footer-redesign__social" aria-label="Social media">
         <a href="https://www.instagram.com/re.incantamento/" target="_blank" rel="noopener noreferrer">INSTAGRAM</a>
         <span aria-hidden="true">-</span>
@@ -477,7 +477,7 @@ main = """
     </main>
 """ % archive_years[-1]
 made.append(page('writing/index.html', 'REINCANTAMENTO &#8212; Drops',
-                 'DROPS is Reincantamento\u2019s online publication on technology, '
+                 'DROPS is REINCANTAMENTO\u2019s online publication on technology, '
                  'culture, and the worlds they produce together.',
                  'Writings', '../', main))
 
@@ -840,7 +840,10 @@ def render_blocks(blocks):
 src_dir = os.path.join(CONTENT, 'drops-source')
 for i, d in enumerate(drops):
     src_path = os.path.join(src_dir, d['slug'] + '.html')
-    blocks = convert_body(io.open(src_path, encoding='utf-8').read()) if os.path.exists(src_path) else []
+    # The collective's name is always set in capitals; the export says Reincantamento.
+    # Only the word in the copy: URLs (reincantamento.xyz, invito-reincantamento-…) are lowercase.
+    blocks = convert_body(re.sub(r'\bReincantamento\b', 'REINCANTAMENTO',
+                                 io.open(src_path, encoding='utf-8').read())) if os.path.exists(src_path) else []
     blocks = editorial_cuts(blocks, d['slug'])
     nxt = drops[(i + 1) % len(drops)]
     kicker = d['number'] + (' &#183; ' + d['date'] if d['date'] else '')
@@ -914,7 +917,7 @@ main = """
     </main>
 """
 made.append(page('publishing/index.html', 'REINCANTAMENTO &#8212; Publishing',
-                 'nCHANT magazine and Arcane Affinities — printed matter published by Reincantamento.',
+                 'nCHANT magazine and Arcane Affinities — printed matter published by REINCANTAMENTO.',
                  'Publishing', '../', main))
 
 def pub_figure(p, n, cls, shape):
@@ -1011,7 +1014,7 @@ main = """
     </main>
 """
 made.append(page('artworks/index.html', 'REINCANTAMENTO &#8212; Artworks',
-                 'Artworks, video essays, games and performances by Reincantamento.',
+                 'Artworks, video essays, games and performances by REINCANTAMENTO.',
                  'Artworks', '../', main))
 
 FIG_PAIRS = ['            <div class="blk-figure r-4x4 c-l4 is-spaced"></div>\n'

@@ -164,7 +164,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const assetRoot = nested ? '../' : '';
   const el = document.createElement('footer');
   el.className = 'site-footer site-footer--redesign';
-  el.setAttribute('aria-label', 'Reincantamento footer');
+  el.setAttribute('aria-label', 'REINCANTAMENTO footer');
   el.innerHTML = `
     <nav class="footer-redesign__social" aria-label="Social media">
       <a href="https://www.instagram.com/re.incantamento/" target="_blank" rel="noopener noreferrer">INSTAGRAM</a>
