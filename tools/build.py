@@ -564,6 +564,30 @@ def strip_support(html, chrome):
     return kept + ''.join('</%s>' % t for t in reversed(opened))
 
 
+# The collective's own names, spelled one way on every page. The export spells
+# them as each issue happened to (Drops, Formicaio, MacTe, Harvesting The Net …).
+# Applied to text only, never inside a tag, so URLs and file names keep theirs.
+HOUSE_NAMES = [
+    (r'\bReincantamento\b', 'REINCANTAMENTO'),
+    (r'\bDrops\b', 'DROPS'),
+    (r'\bFormicaio\b', 'FORMICAIO'),
+    (r'\bMacTe\b', 'MACTE'),
+    (r'\bnChant\b', 'nCHANT'),
+    (r'\bHarvesting The Net\b', 'Harvesting the Net'),
+    (r'\bTransmediale\b', 'transmediale'),
+    (r'we are all users until we are not', 'we are all users, till we are not'),
+]
+
+
+def house_names(html_src):
+    def fix(text):
+        for pat, rep in HOUSE_NAMES:
+            text = re.sub(pat, rep, text)
+        return text
+    return ''.join(part if part.startswith('<') else fix(part)
+                   for part in re.split(r'(<[^>]*>)', html_src))
+
+
 def convert_body(html_src):
     """Substack markup -> our blocks. Paragraphs gather into a text block, a
     heading opens a new group, quotes and figures become their own blocks.
@@ -840,10 +864,7 @@ def render_blocks(blocks):
 src_dir = os.path.join(CONTENT, 'drops-source')
 for i, d in enumerate(drops):
     src_path = os.path.join(src_dir, d['slug'] + '.html')
-    # The collective's name is always set in capitals; the export says Reincantamento.
-    # Only the word in the copy: URLs (reincantamento.xyz, invito-reincantamento-…) are lowercase.
-    blocks = convert_body(re.sub(r'\bReincantamento\b', 'REINCANTAMENTO',
-                                 io.open(src_path, encoding='utf-8').read())) if os.path.exists(src_path) else []
+    blocks = convert_body(house_names(io.open(src_path, encoding='utf-8').read())) if os.path.exists(src_path) else []
     blocks = editorial_cuts(blocks, d['slug'])
     nxt = drops[(i + 1) % len(drops)]
     kicker = d['number'] + (' &#183; ' + d['date'] if d['date'] else '')
