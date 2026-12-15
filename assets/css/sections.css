@@ -211,41 +211,24 @@
     object-fit: contain;
 }
 
-/* A talk's slides: stacked in the frame, one shown at a time, crossfaded by
-   site.js. The frame keeps the slides' 16:9, rounded to whole rows. */
+/* A card's slides: stacked in the frame, one shown at a time, crossfaded by
+   site.js. Every card has the same frame, a square of the card's width, and
+   every slide is prepared square for it (tools/square_slides.py). */
 .card__media--slides {
     position: relative;
-    height: calc(var(--cell) * 6 - 1px);
+    height: calc(var(--cell) * 11 - 1px);   /* mobile: the card is 11 cells wide */
 }
 
 @media (min-width: 769px) {
     .card__media--slides {
         --card-cols: calc((var(--cols, 16) - 4) / 3);
-        height: calc(var(--cell) * 2 - 1px);    /* fallback: no round() */
-        height: calc(var(--cell) * round(nearest, var(--card-cols) * 0.5625, 1) - 1px);
-    }
-}
-
-/* Portrait or square runs get a frame of their own shape (build.py,
-   slides_shape): a square of the card's width, or 4:5 rounded to whole rows. */
-@media (min-width: 769px) {
-    .card__media--slides.card__media--sq {
         height: calc(var(--cell) * var(--card-cols) - 1px);
-    }
-
-    .card__media--slides.card__media--4x5 {
-        height: calc(var(--cell) * 5 - 1px);    /* fallback: no round() */
-        height: calc(var(--cell) * round(nearest, var(--card-cols) * 1.25, 1) - 1px);
     }
 }
 
 @media (max-width: 768px) {
-    .card__media--slides.card__media--sq {
-        height: calc(var(--cell) * 11 - 1px);   /* the card is 11 cells wide */
-    }
-
-    .card__media--slides.card__media--4x5 {
-        height: calc(var(--cell) * 14 - 1px);
+    .card__media.card__media--slides {
+        height: calc(var(--cell) * 11 - 1px);
     }
 }
 

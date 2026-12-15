@@ -125,7 +125,14 @@ subtitle, one line per occasion `date · host, city · note`, then `With A, B an
 C`, then the description. An occasion with no host or city just drops it; one
 event in two places is one card with two `instances` (nCHANT #01). A card can
 carry `slides`: images stacked in the media frame and crossfaded by `site.js`
-every 3s (none under reduced motion). A card with no `href` is a
+every 3s (none under reduced motion). The slides frame is one square of the
+card's width on every card (11 cells on mobile): mixed frame sizes were
+rejected, so the images are made square before they are committed, never the
+frame per card. `python3 tools/square_slides.py <files>` pads a poster on a
+flat ground with its edge colour and crops a photo to its centre; a poster on
+a busy ground is cut by hand from the original in REINC so no text is
+clipped. `site.js` still shows whole (`is-fit`) any image that would lose more
+than 30%. A card with no `href` is a
 `div.card__static`; an external `href` opens in a new tab.
 
 **Learning** holds courses only. Each course page (`course_cover`,
