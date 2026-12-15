@@ -15,6 +15,7 @@ No build process. Vanilla HTML + CSS + JS, no framework, no package manager.
 ```
 index.html  about.html  lab.html      hand-maintained
 writing/    publishing/  artworks/    generated from content/
+talks/      workshops/   learning/
 ```
 
 | Section | Contains |
@@ -22,6 +23,9 @@ writing/    publishing/  artworks/    generated from content/
 | `writing/` | The DROPS newsletter (53 issues, 2023 →), one page per drop. `writing/archive.html` holds the pre-2023 essays published elsewhere; those cards link out. |
 | `publishing/` | nCHANT #01 and Arcane Affinities. Copy, specs, availability and shots come from the Metalabel records. |
 | `artworks/` | SOLIDE INCANTI, Programma 101, Formicaio, Harvesting the Net, Tech Collapse, Dolphinology, Vectorial Baptism. |
+| `talks/` | Talks, lectures and launches, one page of cards by year, from `content/talks.json`. |
+| `workshops/` | Workshops, same card and page as Talks, from `content/workshops.json`. |
+| `learning/` | Courses only (never workshops): an index like Artworks and a page per course, from `content/learning.json`. Now Architectures of Change and Il Cielo Ha Un Limite. |
 
 **One header, on every page.** The home shell's header is the header: the eye in
 the first cell (and the way back to the home page), the five sections on a mask
@@ -31,7 +35,8 @@ page grid instead of floating over the screen (`.page .site-header`). The
 current section is underlined, not punched out of a band.
 
 The menu names sections only — WRITINGS, PUBLISHING, ARTWORKS, WORKSHOPS,
-TALKS. About is the corner cell, so it is never also a menu item, and the logo
+TALKS, LEARNING (Learning only on desktop, `.desktop-learning-only`, and in the
+mobile panel). About is the corner cell, so it is never also a menu item, and the logo
 is the only way home.
 
 WRITINGS holds a cell of its own (`.nav-item`) because Writing is two bodies of
@@ -43,9 +48,9 @@ both names are simply there, indented. The cell stays filled on the Writing
 pages — the current section is a cell that is on, where the other items, being
 text, underline instead. The nav is a row of labels with gaps, so the cell lands
 wherever the words put it: `main.js` / `site.js` shift the item to the nearest
-column (`snapNavItem`) so its square and menu meet the painted lines. Workshops and Talks have no design or content yet, so they
-are `<span class="nav-off">` everywhere — visible, not links. Swap them for
-`<a>` when the frames land.
+column (`snapNavItem`) so its square and menu meet the painted lines.
+Workshops, Talks and Learning are real links on every page: `build.py`'s
+`header()` writes them for the generated pages, `header.js` for the hand pages.
 
 ### Content is data, pages are generated
 
@@ -91,6 +96,61 @@ only once it has one, so 2022 stays text only in the meantime.
 The old site's copy travels as it is, typos included — the one exception so far
 is Episode 9 of 2020, whose English page carries no description at all, so the
 Italian one was translated rather than left standing in an English archive.
+
+## House style — editorial rules
+
+Decided by Ale; `build.py` enforces the first two on the drops (`house_names`,
+`british`), the rest are applied by hand in the JSON.
+
+- English, British spelling (-ise/-yse, -our, -re, doubled l). Dates are month
+  and year, never a time.
+- REINCANTAMENTO always in capitals. DROPS, MACTE, nCHANT as written;
+  transmediale and osiom (Matteo Osio) in lower case. Titles already in
+  capitals stay so (FORMICAIO, SOLIDE INCANTI). Jeein without a surname.
+  Kinked and Lapo Sorride are two different people.
+- Drop titles and subtitles in Title Case.
+- Artwork pages carry one metadata row: Media | Commission | Credits.
+  Commission is two lines (event or programme, then institution and city);
+  Credits lists each person once with the role under the name
+  (`.blk-credit__role`), curators as "Curator", special thanks last.
+- Never add copy of our own to a page (labels, captions, counters, taglines).
+  Text comes from the sources or from Ale.
+
+## Talks, Workshops, Learning
+
+**Talks and Workshops** share one card (`talk_card` in `build.py`) and one page
+(`listing_page`): cards by year, newest first. Every card carries the same
+metadata, in this order: kind (Talk / Lecture / Launch / Workshop), title,
+subtitle, one line per occasion `date · host, city · note`, then `With A, B and
+C`, then the description. An occasion with no host or city just drops it; one
+event in two places is one card with two `instances` (nCHANT #01). A card can
+carry `slides`: images stacked in the media frame and crossfaded by `site.js`
+every 3s (none under reduced motion). A card with no `href` is a
+`div.card__static`; an external `href` opens in a new tab.
+
+**Learning** holds courses only. Each course page (`course_cover`,
+`course_syllabus`):
+
+1. Title row, then the course's own image whole on four cells
+   (`<slug>-poster.webp`) with, beside it on seven, the introduction and under
+   it Format | Host | Credits as three columns of one block (`.course-side`).
+   `<slug>-cover.webp`, a 16:9 crop, is only the still on the index.
+2. The syllabus (`.syllabus`, a subgrid): one row per session or module, the
+   number on a band-filled square (`id="session-N"`, which Workshops cards link
+   to), then title, `date · place · With guests` and a short account on seven
+   cells. Every row is at least two grid rows (`--min-rows`, read by
+   `site.js`'s snap). Guests belong to their session, never to the course's
+   Credits.
+3. The course's `figures` run down the four cells beside the syllabus, each
+   spanning the sessions it is as tall as (`--r` / `--span`); a third value in
+   a figure entry fixes its height in rows (a crop). On 13 columns the text
+   and images narrow to four cells each; on mobile the images fall into the
+   list where they stood.
+
+Il Cielo Ha Un Limite lists all its sessions; the ones REINCANTAMENTO curated
+are also cards in Workshops, subtitled `Il Cielo Ha Un Limite #N`, ending
+"Part of the programme Il Cielo Ha Un Limite." and linking to
+`learning/il-cielo-ha-un-limite.html#session-N`.
 
 ## Design Source of Truth
 
@@ -176,9 +236,9 @@ The home mark is a flat image, so acid reaches it through a `hue-rotate` filter.
 
 The Figma frames are 1440 wide on a 90px module (16 columns); mobile is 390 on a
 30px module (13 columns). `site.js` keeps the module near 90px and the column
-count valid — `--cols` is always `13, 16, 19, 22 …`, i.e. `(N - 4)` divisible by
-3, so the 12-column content area still splits into three equal cards at any
-window size. It publishes `--cols` and `--cell`; CSS places everything by column
+count valid — 16 on desktop, 13 between 1350 and 1599px and 13 on mobile, so
+`(N - 4)` is divisible by 3 and the content area still splits into three equal
+cards. It publishes `--cols` and `--cell`; CSS places everything by column
 number from there.
 
 Two conventions carry the whole system:
