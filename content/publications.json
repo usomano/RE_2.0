@@ -40,6 +40,7 @@
   "cover_w": 176,
   "cover_h": 250,
   "meta": "176 &#215; 250mm / 92 pages",
+  "figure_classes": ["nchant-figure nchant-figure--wide", "nchant-figure nchant-figure--portrait", "nchant-figure nchant-figure--square", "nchant-figure nchant-figure--wide"],
   "abstract": "nCHANT is REINCANTAMENTO&#8217;s new monographic magazine &#8212; an oblique optical device for exploring unusual ideas, a polyphonic, anti-disciplinary chorus of voices examining concepts at the membrane between culture and technology.",
   "intro": [
    "nCHANT is REINCANTAMENTO&#8217;s new monographic magazine. As an oblique optical device for exploring unusual ideas, nCHANT represents a polyphonic, anti-disciplinary chorus of voices examining concepts at the membrane between culture and technology.",

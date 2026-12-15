@@ -380,12 +380,13 @@ towards the old shape.
    DROPS, REINCANTAMENTO's newsletter.") runs on into the paragraph after it
    (`join_opener`) so the cap has a real paragraph to sit in.
 
-`writing/` is reconciled with `build.py`: the committed pages are the
-generator's output, shell included (static footer, `aria-current` on the
-current section). `publishing/` and `artworks/` still carry a legacy shell the
-generator does not emit, so do not run `build.py` in place — build in a copy and
-bring across `writing/*.html` only, then check that nothing but the intended
-change moved.
+`writing/` and `publishing/` are reconciled with `build.py`: the committed
+pages are the generator's output, shell included (static footer, `aria-current`
+on the current section). nCHANT keeps its own figure sizes through
+`figure_classes` in `publications.json`. `artworks/` still carries a legacy
+shell the generator does not emit, so do not run `build.py` in place — build in
+a copy and bring across only the sections you meant to change, then check that
+nothing but the intended change moved.
 
 The desktop module is 16 columns except between 1350 and 1599px, where the six
 nav cells need more room and both `header.css` and `site.js` switch to 13. The

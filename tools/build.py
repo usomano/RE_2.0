@@ -1092,6 +1092,10 @@ def pub_figure(p, n, cls, shape):
     flat blocks the frame calls for."""
     img = cover_img('assets/images/publications/%s-%d.webp' % (p['slug'], n),
                     '%s &#8212; %s' % (p['title'], shape))
+    # A publication can size its four figures its own way (nCHANT's are the
+    # nchant-figure set in sections.css, which steps down at 13 columns).
+    if p.get('figure_classes'):
+        cls = p['figure_classes'][n - 1] + ' ' + cls.split(' ', 1)[1]
     return f'            <div class="blk-figure {cls} is-spaced">{img}</div>'
 
 
