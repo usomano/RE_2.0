@@ -1,12 +1,79 @@
 [
- {"kind": "Workshop", "title": "Il Cielo Ha Un Limite", "subtitle": "Comunit&#224; di apprendimento per una societ&#224; tecno-cosciente", "year": 2026, "instances": [
-  {"date": "December 2026", "host": "ARCI", "city": "Turin", "note": "#8 Costruire Tecnologie dal Quartiere, with Simone Robutti"},
-  {"date": "November 2026", "host": "ARCI", "city": "Turin", "note": "#7 Intimit&#224; Sintetiche"},
-  {"date": "May 2026", "host": "Jazz Is Dead!", "city": "Turin", "note": "Musica e Piattaforme"},
-  {"date": "April 2026", "host": "ARCI", "city": "Turin", "note": "#3"},
-  {"date": "March 2026", "host": "ARCI", "city": "Turin", "note": "#2"},
-  {"date": "February 2026", "host": "ARCI", "city": "Turin", "note": "#1"}], "with": [], "href": "", "description": "", "slides": []},
- {"kind": "Workshop", "title": "Unmonitoring the Situation", "subtitle": "", "year": 2026, "instances": [{"date": "April 2026", "host": "Salon am Moritzplatz", "city": "Berlin", "note": ""}], "with": [], "href": "", "description": "", "slides": []},
- {"kind": "Workshop", "title": "Three Movements on Aesthetic and Technology", "subtitle": "", "year": 2026, "instances": [{"date": "April 2026", "host": "Mendeseltaren Change Program", "city": "Madrid", "note": ""}], "with": [], "href": "", "description": "", "slides": []},
- {"kind": "Workshop", "title": "Re-Enchanting Desire in Digital Spaces", "subtitle": "", "year": 2025, "instances": [{"date": "March 2025", "host": "Baltan Laboratories", "city": "Eindhoven", "note": ""}], "with": [], "href": "", "description": "", "slides": []}
+ {
+  "kind": "Workshop",
+  "title": "Musica e Piattaforme",
+  "subtitle": "Il Cielo Ha Un Limite &#215; Jazz Is Dead!",
+  "year": 2026,
+  "instances": [
+   {
+    "date": "May 2026",
+    "host": "Jazz Is Dead!, Cascina Falchera",
+    "city": "Turin",
+    "note": ""
+   }
+  ],
+  "with": [
+   "Soda Marem Lo",
+   "Andre Foschiatti",
+   "Arianna Longo",
+   "Carlo Gioia"
+  ],
+  "href": "",
+  "description": "A fishbowl on music, streaming and autonomy, held during the festival.",
+  "slides": []
+ },
+ {
+  "kind": "Workshop",
+  "title": "Unmonitoring the Situation",
+  "subtitle": "",
+  "year": 2026,
+  "instances": [
+   {
+    "date": "April 2026",
+    "host": "Salon am Moritzplatz",
+    "city": "Berlin",
+    "note": ""
+   }
+  ],
+  "with": [],
+  "href": "",
+  "description": "",
+  "slides": []
+ },
+ {
+  "kind": "Workshop",
+  "title": "Three Movements on Aesthetic and Technology",
+  "subtitle": "",
+  "year": 2026,
+  "instances": [
+   {
+    "date": "April 2026",
+    "host": "Mendeseltaren Change Program",
+    "city": "Madrid",
+    "note": ""
+   }
+  ],
+  "with": [],
+  "href": "",
+  "description": "",
+  "slides": []
+ },
+ {
+  "kind": "Workshop",
+  "title": "Re-Enchanting Desire in Digital Spaces",
+  "subtitle": "",
+  "year": 2025,
+  "instances": [
+   {
+    "date": "March 2025",
+    "host": "Baltan Laboratories",
+    "city": "Eindhoven",
+    "note": ""
+   }
+  ],
+  "with": [],
+  "href": "",
+  "description": "",
+  "slides": []
+ }
 ]

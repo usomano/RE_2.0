@@ -1,0 +1,98 @@
+[
+ {
+  "kind": "Programme",
+  "title": "Il Cielo Ha Un Limite",
+  "subtitle": "Comunit&#224; di apprendimento per una societ&#224; tecno-cosciente",
+  "year": 2026,
+  "instances": [
+   {
+    "date": "February&#8211;December 2026",
+    "host": "ARCI Torino",
+    "city": "Turin",
+    "note": ""
+   }
+  ],
+  "with": [
+   "Lorenzo Gerbi (Baltan Laboratories)"
+  ],
+  "href": "https://www.arcitorino.it/notizie/9479/il-cielo-ha-un-limite-comunita-di-apprendimento-per-una-societa-tecno-cosciente.html",
+  "description": "A learning community for a techno-conscious society: a cycle of meetings to reclaim technology and our capacity to act within it, moving from passive users to active participants. Organised by Baltan Laboratories and REINCANTAMENTO with ARCI Torino.",
+  "slides": []
+ },
+ {
+  "kind": "Session",
+  "title": "Costruendo Tecnologie dal Quartiere",
+  "subtitle": "Il Cielo Ha Un Limite #8",
+  "year": 2026,
+  "instances": [
+   {
+    "date": "December 2026",
+    "host": "Circolo ARCI Anatra Zoppa",
+    "city": "Turin",
+    "note": ""
+   }
+  ],
+  "with": [
+   "Simone Robutti"
+  ],
+  "href": "",
+  "description": "",
+  "slides": []
+ },
+ {
+  "kind": "Session",
+  "title": "Intimit&#224; Sintetiche",
+  "subtitle": "Il Cielo Ha Un Limite #7",
+  "year": 2026,
+  "instances": [
+   {
+    "date": "November 2026",
+    "host": "Circolo ARCI Anatra Zoppa",
+    "city": "Turin",
+    "note": ""
+   }
+  ],
+  "with": [
+   "Marco Mattei"
+  ],
+  "href": "",
+  "description": "",
+  "slides": []
+ },
+ {
+  "kind": "Session",
+  "title": "Sopravvivere al Sovraccarico Cognitivo",
+  "subtitle": "Il Cielo Ha Un Limite #3",
+  "year": 2026,
+  "instances": [
+   {
+    "date": "April 2026",
+    "host": "ARCI",
+    "city": "Turin",
+    "note": ""
+   }
+  ],
+  "with": [],
+  "href": "",
+  "description": "",
+  "slides": []
+ },
+ {
+  "kind": "Session",
+  "title": "Cos&#8217;&#232; l&#8217;Innovazione?",
+  "subtitle": "Il Cielo Ha Un Limite #1",
+  "year": 2026,
+  "instances": [
+   {
+    "date": "February 2026",
+    "host": "Stamp&#233;",
+    "city": "Turin",
+    "note": ""
+   }
+  ],
+  "with": [],
+  "href": "",
+  "description": "",
+  "slides": []
+ }
+]

@@ -188,10 +188,11 @@ document.addEventListener('DOMContentLoaded', () => {
 document.addEventListener('DOMContentLoaded', () => {
   const panel = document.getElementById('plugin-mobile-panel');
   if (!panel || Array.from(panel.children).some(node => node.textContent.trim().toLowerCase() === 'learning')) return;
-  const item = document.createElement('span');
+  const about = Array.from(panel.querySelectorAll('a')).find(node => node.textContent.trim().toLowerCase() === 'about');
+  const item = document.createElement('a');
   item.className = 'desktop-learning-only';
   item.textContent = 'Learning';
-  const about = Array.from(panel.querySelectorAll('a')).find(node => node.textContent.trim().toLowerCase() === 'about');
+  item.href = about ? about.getAttribute('href').replace(/about\.html$/, 'learning/index.html') : 'learning/index.html';
   if (about) about.before(item);
   else panel.append(item);
 });

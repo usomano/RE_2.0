@@ -84,7 +84,7 @@ def header(current, up):
         <a href="{up}writing/index.html"{cur('Writings')}>Drops</a>
         <a href="{up}publishing/index.html"{cur('Publishing')}>Publishing</a>
         <a href="{up}artworks/index.html"{cur('Artworks')}>Artworks</a>
-        <a href="{up}workshops/index.html"{cur('Workshops')}>Workshops</a><a href="{up}talks/index.html"{cur('Talks')}>Talks</a><span>Learning</span>
+        <a href="{up}workshops/index.html"{cur('Workshops')}>Workshops</a><a href="{up}talks/index.html"{cur('Talks')}>Talks</a><a href="{up}learning/index.html"{cur('Learning')}>Learning</a>
       </nav>
       <a class="plugin-about" href="{up}about.html">About</a>
       <button class="plugin-menu" id="plugin-menu" type="button" aria-expanded="false" aria-controls="plugin-mobile-panel">Menu</button>
@@ -93,7 +93,7 @@ def header(current, up):
       <a href="{up}writing/index.html"{cur('Writings')}>Drops</a>
       <a href="{up}publishing/index.html"{cur('Publishing')}>Publishing</a>
       <a href="{up}artworks/index.html"{cur('Artworks')}>Artworks</a>
-      <a href="{up}workshops/index.html"{cur('Workshops')}>Workshops</a><a href="{up}talks/index.html"{cur('Talks')}>Talks</a><span class="desktop-learning-only">Learning</span><a href="{up}about.html">About</a>
+      <a href="{up}workshops/index.html"{cur('Workshops')}>Workshops</a><a href="{up}talks/index.html"{cur('Talks')}>Talks</a><a class="desktop-learning-only" href="{up}learning/index.html"{cur('Learning')}>Learning</a><a href="{up}about.html">About</a>
     </nav>
 """
 
@@ -560,7 +560,8 @@ def talk_card(t):
                             {desc}
                         </div>
                     """
-    inner = f'<a href="{t["href"]}">{body}</a>' if t.get('href') else f'<div class="card__static">{body}</div>'
+    ext = ' target="_blank" rel="noopener"' if t.get('href', '').startswith('http') else ''
+    inner = f'<a href="{t["href"]}"{ext}>{body}</a>' if t.get('href') else f'<div class="card__static">{body}</div>'
     return f"""                <li class="card" data-year="{t['year']}">
                     {inner}
                 </li>"""
@@ -600,6 +601,8 @@ def listing_page(name, items, desc):
 made.append(listing_page('Talks', talks, 'Talks and lectures by REINCANTAMENTO.'))
 workshops = json.load(io.open(os.path.join(CONTENT, 'workshops.json'), encoding='utf-8'))
 made.append(listing_page('Workshops', workshops, 'Workshops by REINCANTAMENTO.'))
+learning = json.load(io.open(os.path.join(CONTENT, 'learning.json'), encoding='utf-8'))
+made.append(listing_page('Learning', learning, 'Learning programmes by REINCANTAMENTO.'))
 
 
 # ---- drop pages: convert the exported Substack body into the block system ----
