@@ -130,7 +130,9 @@
   "with": [],
   "href": "",
   "description": "",
-  "slides": []
+  "slides": [
+   "assets/images/talks/synthetic-intimacies-1.webp"
+  ]
  },
  {
   "kind": "Talk",
