@@ -1223,41 +1223,74 @@ def course_img(rel, alt, lazy=True):
     return '<img src="../%s" alt="%s"%s>' % (rel, alt, ' loading="lazy"' if lazy else '')
 
 
-def course_figures(c):
-    """The course's images, closing the page: a row of thirds, as the credits,
-    each figure as tall as its own proportions in whole grid rows."""
-    out = []
-    for n, (f, alt) in enumerate(c['figures']):
+def course_syllabus(c):
+    """The syllabus with the course's images set into it. Each session or
+    module is a row: its number on a band-filled square, then title, date ·
+    place · guests and a short account, over seven cells. The images run down
+    the four cells beside it, each spanning the sessions it is as tall as, so
+    the page reads as text and pictures side by side rather than one long
+    column. Guests live here, never in the course's Credits.
+
+    --r and --span place each item on the syllabus grid on a wide screen only;
+    in one column the items simply follow the DOM, so each image lands among
+    the sessions it sat beside."""
+    sessions, n = c['sessions'], len(c['sessions'])
+    # Figures: rows tall at 4 cells, spanning ceil(rows / 2) sessions (each
+    # session is at least two rows), cropped if the list runs out.
+    figs = []
+    for f, alt in c['figures']:
         rel = 'assets/images/learning/' + f
         size = webp_size(os.path.join(ROOT, rel))
-        if not size:
-            continue
-        r = size[1] / size[0]
-        cls = 'c-third' + (' c-start' if n % 3 == 0 else '') + (' is-spaced' if n < 3 else '')
-        out.append(f'            <div class="blk-figure blk-figure--auto {cls}" '
-                   f'style="--fig-rows: {max(1, round(4 * r))}; --fig-rows-t: {max(1, round(3 * r))}; '
-                   f'--fig-rows-m: {max(1, round(11 * r))};">{course_img(rel, alt)}</div>')
-    return "\n".join(out)
+        if size:
+            r = size[1] / size[0]
+            rows = max(1, round(4 * r))
+            figs.append([rel, alt, r, rows, -(-rows // 2)])
+    # Too many to fit beside the list: trim a row off the tallest odd ones
+    # (never the first, usually the poster) before cropping at the bottom.
+    for fg in sorted(figs[1:], key=lambda fg: -fg[3]):
+        if sum(x[4] for x in figs) <= len(sessions):
+            break
+        if fg[3] % 2 and fg[3] > 2:
+            fg[3] -= 1
+            fg[4] = fg[3] // 2
+    # Spread what the images leave free evenly above, between and below them.
+    m = len(figs)
+    free = max(0, n - sum(fg[4] for fg in figs))
+    starts, cur = [], 0
+    for k, fg in enumerate(figs):
+        cur += free * (k + 1) // (m + 1) - free * k // (m + 1)
+        if cur >= n:
+            figs, starts = figs[:k], starts[:k]
+            break
+        if cur + fg[4] > n:
+            fg[4] = n - cur
+            fg[3] = min(fg[3], 2 * fg[4])
+        starts.append(cur)
+        cur += fg[4]
+    at = {s: k for k, s in enumerate(starts)}
 
-
-def course_sessions(c):
-    """The syllabus: a band-filled number cell beside each session or module,
-    with its title, date, place and guests, and a line on what it covered.
-    Guests live here, never in the course's Credits."""
-    out = [f'            <h2 class="blk blk--row blk-heading c-narrow is-spaced">{c["sessions_label"]}</h2>']
-    for s in c['sessions']:
+    out = [f'            <h2 class="blk blk--row blk-heading c-narrow is-spaced">{c["sessions_label"]}</h2>',
+           '            <div class="syllabus c-wide">']
+    for i, s in enumerate(sessions):
         meta = ' &#183; '.join(x for x in (s['date'], s['place']) if x)
         if s['guests']:
             g = s['guests']
             names = g[0] if len(g) == 1 else ', '.join(g[:-1]) + ' and ' + g[-1]
             meta = (meta + ' &#183; ' if meta else '') + 'With ' + names
-        meta_html = f'\n                <p class="syllabus__meta">{meta}</p>' if meta else ''
-        out.append(f"""            <div class="syllabus__no" id="session-{s['no']}">{s['no']}</div>
-            <div class="blk blk--rows syllabus__body" data-min-rows="2">
-                <h3 class="syllabus__title">{s['title']}</h3>{meta_html}
-                <p class="syllabus__text">{s['text']}</p>
-            </div>""")
-    return "\n\n".join(out)
+        meta_html = f'\n                    <p class="syllabus__meta">{meta}</p>' if meta else ''
+        text_html = f'\n                    <p class="syllabus__text">{s["text"]}</p>' if s['text'] else ''
+        out.append(f"""                <div class="syllabus__no" id="session-{s['no']}" style="--r: {i + 1};">{s['no']}</div>
+                <div class="blk syllabus__body" style="--r: {i + 1};">
+                    <h3 class="syllabus__title">{s['title']}</h3>{meta_html}{text_html}
+                </div>""")
+        if i in at:
+            rel, alt, r, rows, span = figs[at[i]]
+            out.append(f'                <div class="blk-figure blk-figure--auto syllabus__fig" '
+                       f'style="--r: {i + 1}; --span: {span}; --fig-rows: {rows}; '
+                       f'--fig-rows-t: {rows}; --fig-rows-m: {max(1, round(11 * r))};">'
+                       f'{course_img(rel, alt)}</div>')
+    out.append('            </div>')
+    return "\n".join(out)
 
 
 rows = []
@@ -1296,14 +1329,12 @@ for i, c in enumerate(courses):
     nxt = courses[(i + 1) % len(courses)]
     intro = "\n".join(f'                <p class="blk-text">{t}</p>' for t in c['intro'])
     main = (title_row(c['title'], 'index.html', 'Back to Learning') + f"""
-            <div class="title-card title-card--cover c-wide is-spaced">{course_img('assets/images/learning/%s-cover.webp' % c['slug'], c['title'], lazy=False)}</div>
-
-            <div class="blk c-wide is-spaced">
+            <div class="blk-figure blk-figure--auto course-cover is-spaced" style="--fig-rows: 4; --fig-rows-t: 3; --fig-rows-m: 6;">{course_img('assets/images/learning/%s-cover.webp' % c['slug'], c['title'], lazy=False)}</div>
+            <div class="blk course-intro is-spaced">
 {intro}
             </div>
 
-""" + credit_blocks(c['credits']) + "\n\n" + course_sessions(c) + "\n\n"
-            + course_figures(c)
+""" + credit_blocks(c['credits']) + "\n\n" + course_syllabus(c) + "\n"
             + (next_band('Next', nxt['title'], nxt['slug'] + '.html', aria='Next course') if len(courses) > 1 else '\n        </div>\n    </main>\n'))
     made.append(page('learning/%s.html' % c['slug'], 'REINCANTAMENTO &#8212; %s' % c['title'],
                      re.sub(r'<[^>]+>', '', c['intro'][0])[:150], 'Learning', '../', main, switch=False))

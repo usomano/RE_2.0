@@ -94,9 +94,11 @@
             // of a pixel over the row, which would tip it into a second one.
             // Always round up: the copy never runs past its block.
             const exact = needed / cell - 0.02;
-            // data-min-rows keeps a set of blocks on one rhythm (a course's
-            // sessions are two rows each, however short the copy).
-            rows.push(Math.max(+el.dataset.minRows || 1, Math.ceil(exact)));
+            // --min-rows (CSS, so it can change with the layout) keeps a set of
+            // blocks on one rhythm: a course's sessions are two rows each,
+            // however short the copy.
+            const floor = parseInt(getComputedStyle(el).getPropertyValue('--min-rows'), 10) || 1;
+            rows.push(Math.max(floor, Math.ceil(exact)));
         });
         blocks.forEach((el, i) => { el.style.height = (rows[i] * cell - 1) + 'px'; });
     };

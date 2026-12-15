@@ -1655,12 +1655,23 @@
 
 
 /* ---- A course's syllabus ----
-   One row per session or module: its number on a band-filled square in the
-   first column of the content, the title, the date · place · guests line and a
-   short account beside it, out to the end of the reading column. */
+   One row per session or module: its number on a band-filled square, then the
+   title, the date · place · guests line and a short account over seven cells.
+   The course's images run down the four cells beside them, each spanning the
+   sessions it is as tall as (--r, --span, set by build.py), so text and
+   pictures sit side by side. Sessions are two rows at least (data-min-rows). */
+.syllabus {
+    display: grid;
+    grid-template-columns: subgrid;
+    row-gap: 1px;
+    align-items: start;
+}
+
+.syllabus > * { margin-left: 1px; }
+
 .syllabus__no {
-    grid-column: 3 / span 1;
-    align-self: start;
+    grid-column: 1 / span 1;
+    grid-row: var(--r);
     height: calc(var(--cell) - 1px);
     display: flex;
     align-items: center;
@@ -1673,7 +1684,15 @@
     scroll-margin-top: calc(var(--cell) * 2);
 }
 
-.syllabus__body { grid-column: 4 / 11; }
+.syllabus__body {
+    grid-column: 2 / 9;
+    grid-row: var(--r);
+}
+
+.syllabus__fig {
+    grid-column: 9 / span 4;
+    grid-row: var(--r) / span var(--span, 1);
+}
 
 .syllabus__title {
     font-family: var(--font-serif);
@@ -1698,7 +1717,28 @@
     line-height: 1.5;
 }
 
+.syllabus__body { --min-rows: 2; }
+
+/* A course opens on its cover with the introduction beside it: 7 + 4 cells,
+   four rows. */
+.course-cover { grid-column: 3 / 10; }
+.course-intro { grid-column: 11 / -3; --min-rows: 4; }
+
+/* 13-column desktop: nine cells of content, each a little wider. The cover
+   takes five and the introduction four, three rows; the sessions keep four
+   cells of text with the images on the four beside them. */
+@media (min-width: 1350px) and (max-width: 1599px) {
+    .course-cover { grid-column: 3 / 8; }
+    .course-intro { grid-column: 8 / -3; --min-rows: 3; }
+    .syllabus__body { grid-column: 2 / 6; }
+    .syllabus__fig  { grid-column: 6 / span 4; }
+}
+
 @media (max-width: 768px) {
-    .syllabus__no   { grid-column: 2 / span 2; height: calc(var(--cell) * 2 - 1px); }
-    .syllabus__body { grid-column: 4 / -2; }
+    .course-cover, .course-intro { grid-column: 2 / -2; }
+    .article > .course-intro { margin-top: calc(var(--cell) + 1px); --min-rows: 1; }
+    .syllabus__no, .syllabus__body, .syllabus__fig { grid-row: auto; }
+    .syllabus__no   { grid-column: 1 / span 2; height: calc(var(--cell) * 2 - 1px); }
+    .syllabus__body { grid-column: 3 / -1; }
+    .syllabus__fig  { grid-column: 1 / -1; }
 }
