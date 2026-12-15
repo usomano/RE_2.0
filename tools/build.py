@@ -1105,9 +1105,7 @@ for i, p in enumerate(pubs):
         lines.append(f'                    <p class="blk-text"><a href="{p["buy"]}" '
                      'target="_blank" rel="noopener">On Metalabel &#8594;</a></p>')
     body = "\n".join(lines)
-    # A run with no availability on record (a zine given out at the event)
-    # draws no Availability block rather than an empty one.
-    buy = '' if not p['availability'] else f"""
+    buy = f"""
 
             <div class="blk-group c-narrow is-spaced">
                 <h2 class="blk blk--row blk-heading">Availability</h2>
