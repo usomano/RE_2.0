@@ -241,6 +241,14 @@
     font-weight: 400;
 }
 
+/* A talk's description, under its metadata. */
+.card__desc {
+    margin-top: 17px;
+    font-family: var(--font-menu);
+    font-size: 12px;
+    line-height: 17px;
+}
+
 .card__meta {
     font-family: var(--font-menu);
     font-size: 12px;
@@ -1491,6 +1499,7 @@
 .page .next-band__title { font-size: var(--type-card-title); line-height: 1.18; text-wrap: balance; overflow-wrap: anywhere; }
 .page .media-row__title { font-size: var(--type-feature-title); line-height: 1.16; text-wrap: balance; }
 .page .card__abstract,
+.page .card__desc,
 .page .media-row__body p,
 .page .blk-text { font-size: var(--type-body); line-height: 1.5; overflow-wrap: break-word; }
 .page .card__meta,

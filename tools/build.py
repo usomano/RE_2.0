@@ -542,6 +542,7 @@ def talk_card(t):
     w = t.get('with') or []
     names = (", ".join(w[:-1]) + " and " + w[-1]) if len(w) > 1 else (w[0] if w else '')
     withp = f'<p class="card__meta">With {names}</p>' if names else ''
+    desc = f'<p class="card__desc">{t["description"]}</p>' if t.get('description') else ''
     body = f"""
                         <div class="card__body">
                             <p class="card__kicker"><span class="card__no">{t['kind']}</span></p>
@@ -549,6 +550,7 @@ def talk_card(t):
                             {sub}
                             {when}
                             {withp}
+                            {desc}
                         </div>
                     """
     inner = f'<a href="{t["href"]}">{body}</a>' if t.get('href') else f'<div class="card__static">{body}</div>'
