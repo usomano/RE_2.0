@@ -1653,3 +1653,52 @@
     .title-card--cover { height: calc(var(--cell) * 5 - 1px); }
 }
 
+
+/* ---- A course's syllabus ----
+   One row per session or module: its number on a band-filled square in the
+   first column of the content, the title, the date · place · guests line and a
+   short account beside it, out to the end of the reading column. */
+.syllabus__no {
+    grid-column: 3 / span 1;
+    align-self: start;
+    height: calc(var(--cell) - 1px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--band);
+    color: var(--on-band);
+    font-family: var(--font-serif);
+    font-size: clamp(24px, calc(var(--cell) * 0.4), 40px);
+    line-height: 1;
+    scroll-margin-top: calc(var(--cell) * 2);
+}
+
+.syllabus__body { grid-column: 4 / 11; }
+
+.syllabus__title {
+    font-family: var(--font-serif);
+    font-size: clamp(20px, 1.6vw, 26px);
+    line-height: 1.25;
+    font-weight: 400;
+}
+
+.syllabus__meta {
+    margin-top: 6px;
+    font-family: var(--font-menu);
+    font-size: var(--type-meta);
+    line-height: 1.35;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+}
+
+.syllabus__text {
+    margin-top: 10px;
+    font-family: var(--font-menu);
+    font-size: var(--type-body);
+    line-height: 1.5;
+}
+
+@media (max-width: 768px) {
+    .syllabus__no   { grid-column: 2 / span 2; height: calc(var(--cell) * 2 - 1px); }
+    .syllabus__body { grid-column: 4 / -2; }
+}

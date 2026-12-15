@@ -1237,6 +1237,26 @@ def course_figures(c):
     return "\n".join(out)
 
 
+def course_sessions(c):
+    """The syllabus: a band-filled number cell beside each session or module,
+    with its title, date, place and guests, and a line on what it covered.
+    Guests live here, never in the course's Credits."""
+    out = [f'            <h2 class="blk blk--row blk-heading c-narrow is-spaced">{c["sessions_label"]}</h2>']
+    for s in c['sessions']:
+        meta = ' &#183; '.join(x for x in (s['date'], s['place']) if x)
+        if s['guests']:
+            g = s['guests']
+            names = g[0] if len(g) == 1 else ', '.join(g[:-1]) + ' and ' + g[-1]
+            meta = (meta + ' &#183; ' if meta else '') + 'With ' + names
+        meta_html = f'\n                <p class="syllabus__meta">{meta}</p>' if meta else ''
+        out.append(f"""            <div class="syllabus__no" id="session-{s['no']}">{s['no']}</div>
+            <div class="blk blk--row syllabus__body">
+                <h3 class="syllabus__title">{s['title']}</h3>{meta_html}
+                <p class="syllabus__text">{s['text']}</p>
+            </div>""")
+    return "\n\n".join(out)
+
+
 rows = []
 for c in courses:
     lede = re.sub(r'</?a\b[^>]*>', '', c['intro'][0])
@@ -1279,7 +1299,7 @@ for i, c in enumerate(courses):
 {intro}
             </div>
 
-""" + credit_blocks(c['credits']) + "\n\n" + text_sections(c['sections']) + "\n\n"
+""" + credit_blocks(c['credits']) + "\n\n" + course_sessions(c) + "\n\n"
             + course_figures(c)
             + (next_band('Next', nxt['title'], nxt['slug'] + '.html', aria='Next course') if len(courses) > 1 else '\n        </div>\n    </main>\n'))
     made.append(page('learning/%s.html' % c['slug'], 'REINCANTAMENTO &#8212; %s' % c['title'],
