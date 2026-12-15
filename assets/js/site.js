@@ -426,6 +426,30 @@
     }
 })();
 
+/* A slide far off its frame's shape (a landscape group photo in a run of
+   portraits) is shown whole on the media colour rather than losing more than
+   a third of itself to the crop. Checked again on resize, since the frame
+   changes shape between desktop and mobile. */
+(() => {
+    const frames = document.querySelectorAll('.card__media--slides, .slides');
+    if (!frames.length) return;
+    const check = () => frames.forEach((frame) => {
+        const fw = frame.clientWidth, fh = frame.clientHeight;
+        if (!fw || !fh) return;
+        const box = fw / fh;
+        frame.querySelectorAll('img').forEach((img) => {
+            if (!img.naturalWidth) {
+                img.addEventListener('load', check, { once: true });
+                return;
+            }
+            const r = img.naturalWidth / img.naturalHeight;
+            img.classList.toggle('is-fit', Math.min(r, box) / Math.max(r, box) < 0.7);
+        });
+    });
+    check();
+    window.addEventListener('resize', check);
+})();
+
 /* Slides (a talk card, a course's figure): every few seconds the next image
    in the frame fades in. Paused
    for readers who ask for reduced motion — they keep the first slide. */

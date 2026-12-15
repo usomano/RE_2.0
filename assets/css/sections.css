@@ -226,6 +226,29 @@
     }
 }
 
+/* Portrait or square runs get a frame of their own shape (build.py,
+   slides_shape): a square of the card's width, or 4:5 rounded to whole rows. */
+@media (min-width: 769px) {
+    .card__media--slides.card__media--sq {
+        height: calc(var(--cell) * var(--card-cols) - 1px);
+    }
+
+    .card__media--slides.card__media--4x5 {
+        height: calc(var(--cell) * 5 - 1px);    /* fallback: no round() */
+        height: calc(var(--cell) * round(nearest, var(--card-cols) * 1.25, 1) - 1px);
+    }
+}
+
+@media (max-width: 768px) {
+    .card__media--slides.card__media--sq {
+        height: calc(var(--cell) * 11 - 1px);   /* the card is 11 cells wide */
+    }
+
+    .card__media--slides.card__media--4x5 {
+        height: calc(var(--cell) * 14 - 1px);
+    }
+}
+
 .card__media--slides img {
     position: absolute;
     inset: 0;
@@ -1777,3 +1800,9 @@
 }
 
 .slides img.is-on { opacity: 1; }
+
+/* site.js marks a slide far off its frame's shape: shown whole, on the media
+   colour, instead of cropped to a strip. */
+.slides { background: var(--media); }
+.card__media--slides img.is-fit,
+.slides img.is-fit { object-fit: contain; }
