@@ -103,21 +103,6 @@
     };
 
 
-    /* Snap the WRITINGS cell to the grid. The nav is a row of text with gaps,
-       so the item lands wherever the labels put it; its blue square and the
-       menu under it are cell-sized, and a square that misses the painted lines
-       reads as a mistake on a page made of them. Shifting a relatively
-       positioned item leaves the row's spacing untouched. */
-    const navItem = document.querySelector('.nav-item');
-
-    const snapNavItem = (colW) => {
-        if (!navItem) return;
-        navItem.style.left = '';
-        if (window.innerWidth <= MOBILE_BP) return;
-        const x = navItem.getBoundingClientRect().left;
-        navItem.style.left = (Math.round(x / colW) * colW - x) + 'px';
-    };
-
     const fitGrid = () => {
         fitQueued = false;
         // clientWidth, not innerWidth: the page scrolls now that it carries a
@@ -133,7 +118,6 @@
         // Where the colourway switch sits: the last row of the screen. The rows
         // divide the height exactly here, so this is simply the one before last.
         root.style.setProperty('--screen-last-row', ((rows - 1) * rowH) + 'px');
-        snapNavItem(colW);
         placeStatement(colW, rowH);
     };
 
@@ -153,9 +137,8 @@
 
     /* ---- Acid mode ----
        theme.js has already applied the stored choice before first paint; here we
-       only wire the switch and persist what the reader picks. It sits in the
-       footer here as it does on the section pages (site.js runs the same logic);
-       About and Lab, which have no footer, carry it in the header row. */
+       only wire the switch and persist what the reader picks. site.js runs the
+       same logic on the section pages. */
     const themeSwitch = document.querySelector('.theme-switch, .theme-toggle');
 
     if (themeSwitch) {
@@ -180,40 +163,4 @@
             syncSwitch();
         });
     }
-
-    /* ---- Mobile navigation toggle ---- */
-    const toggle = document.querySelector('.nav-toggle');
-    const nav = document.querySelector('#primary-nav');
-    if (!toggle || !nav) return; // markup not present — nothing to enhance
-
-    const setOpen = (open) => {
-        toggle.setAttribute('aria-expanded', String(open));
-        nav.dataset.open = String(open);
-    };
-
-    setOpen(false);
-
-    toggle.addEventListener('click', () => {
-        const open = toggle.getAttribute('aria-expanded') === 'true';
-        setOpen(!open);
-    });
-
-    // Close when a link is chosen.
-    nav.addEventListener('click', (e) => {
-        if (e.target.closest('a')) setOpen(false);
-    });
-
-    // Close on Escape, returning focus to the toggle.
-    document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
-            setOpen(false);
-            toggle.focus();
-        }
-    });
-
-    // Close when clicking outside the header.
-    document.addEventListener('click', (e) => {
-        if (toggle.getAttribute('aria-expanded') !== 'true') return;
-        if (!e.target.closest('.site-header')) setOpen(false);
-    });
 })();

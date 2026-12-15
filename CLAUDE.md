@@ -27,30 +27,29 @@ talks/      workshops/   learning/
 | `workshops/` | Workshops, same card and page as Talks, from `content/workshops.json`. |
 | `learning/` | Courses only (never workshops): an index like Artworks and a page per course, from `content/learning.json`. Now Architectures of Change and Il Cielo Ha Un Limite. |
 
-**One header, on every page.** The home shell's header is the header: the eye in
-the first cell (and the way back to the home page), the five sections on a mask
-of the page fill, then the filled ABOUT cell in the corner. `tools/build.py`
-emits the same markup for the section pages, where it takes the first row of the
-page grid instead of floating over the screen (`.page .site-header`). The
-current section is underlined, not punched out of a band.
+**One header and one footer, on every page, written in the HTML.** The home
+shell's header is the header: the eye in the first cell (and the way back to the
+home page), the six sections, then the filled ABOUT cell in the corner. The
+current section is underlined (`aria-current="page"`).
 
-The menu names sections only — WRITINGS, PUBLISHING, ARTWORKS, WORKSHOPS,
-TALKS, LEARNING (Learning only on desktop, `.desktop-learning-only`, and in the
-mobile panel). About is the corner cell, so it is never also a menu item, and the logo
-is the only way home.
+Both blocks have a single source, `tools/shell.py`. `build.py` uses its
+`header()` and `footer()` for the pages it generates; every other page (index,
+about, lab, and the artwork and publishing pages edited after generation) carries
+them between marker comments, `<!-- shell:header -->` … `<!-- /shell:header -->`
+and `<!-- shell:footer -->` … `<!-- /shell:footer -->`. To change the menu or
+the footer, edit `tools/shell.py` and run `python3 tools/shell.py`: it rewrites
+what sits between the markers on every page, deriving the current section from
+the page's folder. `python3 tools/shell.py --check` fails if any page is out of
+date. Never edit the markup between the markers by hand, and never insert or
+rewrite header or footer from JavaScript: `header.js` only animates the eye and
+opens the menu panel.
 
-WRITINGS holds a cell of its own (`.nav-item`) because Writing is two bodies of
-work on two pages: the cell fills with `--band` on hover and drops DROPS and
-ARCHIVE below it as a column of the same squares, a grid line apart
-(`.nav-menu`). `:focus-within` opens it from the keyboard; a touch screen has no
-hover, so tapping the item just follows it to the drops, and in the mobile panel
-both names are simply there, indented. The cell stays filled on the Writing
-pages — the current section is a cell that is on, where the other items, being
-text, underline instead. The nav is a row of labels with gaps, so the cell lands
-wherever the words put it: `main.js` / `site.js` shift the item to the nearest
-column (`snapNavItem`) so its square and menu meet the painted lines.
-Workshops, Talks and Learning are real links on every page: `build.py`'s
-`header()` writes them for the generated pages, `header.js` for the hand pages.
+The menu names sections only: DROPS, PUBLISHING, ARTWORKS, WORKSHOPS, TALKS,
+LEARNING. In the menu panel Learning carries `.desktop-learning-only`, so it is
+shown on the compact desktop panel and hidden on phones. About is the corner
+cell, so it is never also a menu item in the row, and the logo is the only way
+home. `home-video-test.html` and `legacy-home-2026.html` are experiments outside
+the shell.
 
 ### Content is data, pages are generated
 
@@ -379,8 +378,9 @@ towards the old shape.
 
 `writing/` is reconciled with `build.py`: the committed pages are the
 generator's output, shell included (static footer, `aria-current` on the
-current section). `publishing/` and `artworks/` still carry a legacy shell the
-generator does not emit, so do not run `build.py` in place — build in a copy and
+current section). `publishing/` and `artworks/` carry the same shell, but their
+content was edited after generation and `build.py` would overwrite it (captions,
+galleries, order), so do not run `build.py` in place — build in a copy and
 bring across `writing/*.html` only, then check that nothing but the intended
 change moved.
 
@@ -390,18 +390,12 @@ section index then takes the first two columns instead of its usual margin.
 
 ## Layout — home
 
-- Fixed header (matches Figma HEADER frame): pixel-eye logo
-  (`assets/images/reinc-eye-nero.png`) top-left, nav top-right with five items all
-  in BLU — WRITING / PUBLISHING / ARTWORKS / WORKSHOPS / TALKS — then the filled
-  corner cell (ABOUT on home, HOME elsewhere). Below 768px
-  the nav collapses behind a hamburger toggle (full-screen dropdown panel).
+- The shell header (see "One header and one footer" above), floating over the
+  background video. Below 1350px the row collapses behind the MENU cell.
 - Centered serif statement, one screen tall. Its last row carries the media cell
   in the left corner and the colourway switch in the right one.
-- The footer band follows that row directly (`.site-footer--flush`, a 1px grid
-  line between them) rather than after an empty row: wordmark, newsletter field,
-  nodes, colophon. Its CSS lives in `styles.css` (shared by every page) and is
-  measured in `--fmod` — the section pages' own `--cell`, falling back to
-  `--foot-mod` (the Figma column count) where there is none.
+- The shell footer follows the screen: social links, the eye, SUBSCRIBE TO
+  DROPS. Its CSS is `.site-footer--redesign` in `header.css`.
 - Full-page CSS grid background: two `repeating-linear-gradient`s draw white
   (BIANCO) lines over the GRIGIO fill. Cell size = `--grid-cell` (120px).
 - Responsive via `clamp()`; one breakpoint at 768px.

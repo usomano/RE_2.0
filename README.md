@@ -48,6 +48,7 @@ assets/images/
 
 content/              the site's content, as data
 tools/build.py        regenerates the section pages from content/
+tools/shell.py        the one header and footer, written into every page
 tools/fetch_drops.py  pulls new issues off Substack into content/
 tools/fetch_images.py downloads the images those issues reference
 tools/fetch_articles.py  pulls a year of the archive off the old site
@@ -75,6 +76,10 @@ To add or edit content, change the JSON and run:
 python3 tools/build.py        # regenerate the section pages
 python3 tools/check_links.py  # verify nothing dangles
 ```
+
+The header and the footer live in `tools/shell.py`. After changing them, run
+`python3 tools/shell.py` to rewrite them on every page, hand-maintained ones
+included.
 
 When new issues land on Substack, fetch them first — both scripts only do what
 is still missing, so they are safe to re-run:

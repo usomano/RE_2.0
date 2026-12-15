@@ -63,14 +63,6 @@
 /* ===================== */
 /* HEADER                */
 /* ===================== */
-/* The header is the home shell's own (see styles.css): the eye in the first
-   cell, the five sections on a mask of the page fill, the filled ABOUT cell in
-   the corner. Here it takes the first row of the page grid instead of floating
-   over the screen, so the content below starts on the next line. */
-.page .site-header {
-    position: relative;     /* so the WRITINGS menu drops over the page, not under it */
-    z-index: 100;
-}
 
 /* ===================== */
 /* SECTION TITLE (mobile) */
@@ -153,8 +145,6 @@
 .media-list {
     margin-top: var(--cell);
 }
-
-
 
 .card {
     display: flex;
@@ -396,20 +386,6 @@
     :root {
         --cols: 13;
         --cell: calc(100vw / 13);
-    }
-
-    /* The module is 30px here, so the header is two rows tall and its corner
-       cells take more than one column: two for the eye, three for ABOUT. */
-    .page .site-header {
-        height: calc(var(--cell) * 2);
-    }
-
-    .page .brand {
-        width: calc(var(--cell) * 2);
-    }
-
-    .page .about-btn {
-        width: calc(var(--cell) * 3);
     }
 
     .section-title {
@@ -1007,7 +983,6 @@
     }
 }
 
-
 /* A figure placed straight on the page grid (not inside a group) still needs
    its own 1px inset. */
 .article > .blk-figure,
@@ -1507,7 +1482,6 @@
     }
 }
 
-
 /* ===========================================
    RESPONSIVE TYPE SCALE — shared editorial hierarchy
    Titles / reading text / metadata are sized by function rather than
@@ -1652,7 +1626,6 @@
     /* The 16:9 cover on 9 cells: 9 x 5. */
     .title-card--cover { height: calc(var(--cell) * 5 - 1px); }
 }
-
 
 /* ---- A course's syllabus ----
    One row per session or module: its number on a band-filled square, then the

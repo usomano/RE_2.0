@@ -20,19 +20,6 @@
 
     let queued = false;
 
-    /* Snap the WRITINGS cell to the grid — see the same block in main.js: the
-       nav is a row of text with gaps, its blue square is cell-sized, and a
-       square off the painted lines reads as a mistake on a page made of them. */
-    const navItem = document.querySelector('.nav-item');
-
-    const snapNavItem = (cell) => {
-        if (!navItem) return;
-        navItem.style.left = '';
-        if (window.innerWidth <= MOBILE_BP) return;
-        const x = navItem.getBoundingClientRect().left;
-        navItem.style.left = (Math.round(x / cell) * cell - x) + 'px';
-    };
-
     const fitGrid = () => {
         queued = false;
         // Two widths: the breakpoints read the viewport, as the CSS media
@@ -55,7 +42,6 @@
         // Never above the fourth row: on a short window it would land on the
         // year band, which holds the same column two rows under the header.
         root.style.setProperty('--screen-last-row', (Math.max(rows - 1, 3) * cell) + 'px');
-        snapNavItem(cell);
         snapBlocks(cell);
         fitFigures(cell, cols, rows);
     };
@@ -228,41 +214,6 @@
     // Web fonts change how the copy wraps — re-snap once they have loaded.
     if (document.fonts && document.fonts.ready) {
         document.fonts.ready.then(scheduleFit);
-    }
-
-    /* ---- Mobile navigation ----
-       Same header as the home shell, so the same control: a hamburger that
-       drops a full-screen panel. */
-    const menuBtn = document.querySelector('.nav-toggle');
-    const nav = document.querySelector('.main-nav');
-
-    if (menuBtn && nav) {
-        const setOpen = (open) => {
-            menuBtn.setAttribute('aria-expanded', String(open));
-            nav.dataset.open = String(open);
-        };
-
-        setOpen(false);
-
-        menuBtn.addEventListener('click', () => {
-            setOpen(menuBtn.getAttribute('aria-expanded') !== 'true');
-        });
-
-        nav.addEventListener('click', (e) => {
-            if (e.target.closest('a')) setOpen(false);
-        });
-
-        document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape' && menuBtn.getAttribute('aria-expanded') === 'true') {
-                setOpen(false);
-                menuBtn.focus();
-            }
-        });
-
-        document.addEventListener('click', (e) => {
-            if (menuBtn.getAttribute('aria-expanded') !== 'true') return;
-            if (!e.target.closest('.site-header')) setOpen(false);
-        });
     }
 
     /* ---- Reading progress ----

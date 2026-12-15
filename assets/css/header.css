@@ -202,16 +202,6 @@ body:has(.next-band) .site-footer {
     width:calc(6 * var(--test-cell));
     grid-template-columns:repeat(6,minmax(0,var(--test-cell)));
   }
-  body.has-legacy-header > header.site-header,
-  body.has-legacy-header header.site-header {
-    display:none !important;
-  }
-}
-@media (max-width:768px) {
-  body.has-legacy-header .plugin-header--desktop-only,
-  body.has-legacy-header .plugin-mobile-panel--desktop-only {
-    display:none !important;
-  }
 }
 
 /* All desktop pages use the same header, square-cell grid and eye geometry. */

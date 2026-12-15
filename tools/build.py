@@ -19,17 +19,10 @@ CONTENT = os.path.join(ROOT, 'content')
 CHEV_L = '<svg viewBox="0 0 14 22" aria-hidden="true"><polyline points="12,2 3,11 12,20"/></svg>'
 CHEV_R = '<svg viewBox="0 0 14 22" aria-hidden="true"><polyline points="2,2 11,11 2,20"/></svg>'
 
-# Explicit index.html, never a bare directory: a link to "writing/" only
-# resolves on an HTTP server. Opened from disk (file://) the browser shows a
-# directory listing instead, and the site has to work by double-clicking it.
-# About is not in this run: it is the filled corner cell at the end of the
-# header, on every page. The logo is the way back to the home page.
-# Third field: the entries that drop out of the item on hover, if any. Writing
-# is two bodies of work on two pages, so the menu names them both.
-NAV = [('Drops', 'writing/index.html', ()),
-       ('Publishing', 'publishing/index.html', ()),
-       ('Artworks', 'artworks/index.html', ()),
-       ('Workshops', None, ()), ('Talks', None, ()), ('Learning', None, ())]
+# The header and the footer live in tools/shell.py, shared with the pages
+# written by hand.
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import shell  # noqa: E402
 
 
 def load(name):
@@ -69,33 +62,9 @@ def head(title, desc, up):
 
 
 def header(current, up):
-    """Canonical animated header, identical to the hand-maintained pages.
-    The current section carries aria-current, which is what underlines it."""
-    def cur(name):
-        return ' aria-current="page"' if current == name else ''
-    return f"""
-    <header class="plugin-header">
-      <a class="plugin-logo" href="{up}index.html" aria-label="REINCANTAMENTO home">
-        <img class="plugin-logo__fallback" src="{up}assets/images/REINC-LOGO-2026.svg" alt="" aria-hidden="true">
-        <canvas class="plugin-logo__canvas" id="blink-logo" aria-hidden="true"></canvas>
-        <video class="plugin-logo__source" id="blink-source" muted playsinline preload="auto" aria-hidden="true"><source src="{up}assets/videos/blink.mp4" type="video/mp4"></video>
-      </a>
-      <nav class="plugin-nav" aria-label="Primary navigation">
-        <a href="{up}writing/index.html"{cur('Writings')}>Drops</a>
-        <a href="{up}publishing/index.html"{cur('Publishing')}>Publishing</a>
-        <a href="{up}artworks/index.html"{cur('Artworks')}>Artworks</a>
-        <a href="{up}workshops/index.html"{cur('Workshops')}>Workshops</a><a href="{up}talks/index.html"{cur('Talks')}>Talks</a><a href="{up}learning/index.html"{cur('Learning')}>Learning</a>
-      </nav>
-      <a class="plugin-about" href="{up}about.html">About</a>
-      <button class="plugin-menu" id="plugin-menu" type="button" aria-expanded="false" aria-controls="plugin-mobile-panel">Menu</button>
-    </header>
-    <nav class="plugin-mobile-panel" id="plugin-mobile-panel" data-open="false" aria-label="Mobile navigation">
-      <a href="{up}writing/index.html"{cur('Writings')}>Drops</a>
-      <a href="{up}publishing/index.html"{cur('Publishing')}>Publishing</a>
-      <a href="{up}artworks/index.html"{cur('Artworks')}>Artworks</a>
-      <a href="{up}workshops/index.html"{cur('Workshops')}>Workshops</a><a href="{up}talks/index.html"{cur('Talks')}>Talks</a><a class="desktop-learning-only" href="{up}learning/index.html"{cur('Learning')}>Learning</a><a href="{up}about.html">About</a>
-    </nav>
-"""
+    """The shell header. The drop pages say 'Writings', the menu says Drops."""
+    return '\n    ' + shell.header({'Writings': 'Drops'}.get(current, current), up) + '\n'
+
 
 def footer(up, switch=True):
     corner = ('''
@@ -104,17 +73,7 @@ def footer(up, switch=True):
     <button class="theme-switch" type="button" aria-pressed="false" aria-label="Acid mode" title="Acid mode">&#9791;</button>
 ''' if switch else '')
     return f"""
-    <footer class="site-footer site-footer--redesign" aria-label="REINCANTAMENTO footer">
-      <nav class="footer-redesign__social" aria-label="Social media">
-        <a href="https://www.instagram.com/re.incantamento/" target="_blank" rel="noopener noreferrer">INSTAGRAM</a>
-        <span aria-hidden="true">-</span>
-        <a href="https://t.me/+C1fjM6yVcdJmYzI0" target="_blank" rel="noopener noreferrer">TELEGRAM</a>
-        <span aria-hidden="true">-</span>
-        <a href="https://www.are.na/reincantamento/channels/" target="_blank" rel="noopener noreferrer">ARE.NA</a>
-      </nav>
-      <img class="footer-redesign__eye" src="{up}assets/images/REINC-LOGO-2026.svg" alt="" aria-hidden="true">
-      <a class="footer-redesign__subscribe" href="https://reincantamentox.substack.com/subscribe" target="_blank" rel="noopener noreferrer">SUBSCRIBE TO DROPS</a>
-    </footer>
+    {shell.footer(up)}
 {corner}
     <script src="{up}assets/js/site.js?v=drops-audit-20261110" defer></script>
     <script src="{up}assets/js/header.js?v=drops-audit-20261110" defer></script>

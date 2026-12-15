@@ -26,24 +26,34 @@
 
     <a class="skip-link" href="#main">Skip to content</a>
 
+    <!-- shell:header -->
     <header class="plugin-header">
- <a class="plugin-logo" href="../index.html" aria-label="REINCANTAMENTO home">
-  <img class="plugin-logo__fallback" src="../assets/images/REINC-LOGO-2026.svg" alt="" aria-hidden="true">
-  <canvas class="plugin-logo__canvas" id="blink-logo" aria-hidden="true"></canvas>
-  <video class="plugin-logo__source" id="blink-source" muted playsinline preload="auto" aria-hidden="true"><source src="../assets/videos/blink.mp4" type="video/mp4"></video>
- </a>
- <nav class="plugin-nav" aria-label="Primary navigation">
-  <a href="../writing/index.html">Drops</a>
-  <a href="../publishing/index.html">Publishing</a>
-  <a href="../artworks/index.html">Artworks</a>
-  <a href="../workshops/index.html">Workshops</a><a href="../talks/index.html">Talks</a><a href="../learning/index.html">Learning</a>
- </nav>
- <a class="plugin-about" href="../about.html">About</a>
- <button class="plugin-menu" id="plugin-menu" type="button" aria-expanded="false" aria-controls="plugin-mobile-panel">Menu</button>
-</header>
-<nav class="plugin-mobile-panel" id="plugin-mobile-panel" data-open="false" aria-label="Mobile navigation">
- <a href="../writing/index.html">Drops</a><a href="../publishing/index.html">Publishing</a><a href="../artworks/index.html">Artworks</a><a href="../workshops/index.html">Workshops</a><a href="../talks/index.html">Talks</a><a href="../about.html">About</a>
-</nav>
+      <a class="plugin-logo" href="../index.html" aria-label="REINCANTAMENTO home">
+        <img class="plugin-logo__fallback" src="../assets/images/REINC-LOGO-2026.svg" alt="" aria-hidden="true">
+        <canvas class="plugin-logo__canvas" id="blink-logo" aria-hidden="true"></canvas>
+        <video class="plugin-logo__source" id="blink-source" muted playsinline preload="auto" aria-hidden="true"><source src="../assets/videos/blink.mp4" type="video/mp4"></video>
+      </a>
+      <nav class="plugin-nav" aria-label="Primary navigation">
+        <a href="../writing/index.html">Drops</a>
+        <a href="../publishing/index.html">Publishing</a>
+        <a href="../artworks/index.html" aria-current="page">Artworks</a>
+        <a href="../workshops/index.html">Workshops</a>
+        <a href="../talks/index.html">Talks</a>
+        <a href="../learning/index.html">Learning</a>
+      </nav>
+      <a class="plugin-about" href="../about.html">About</a>
+      <button class="plugin-menu" id="plugin-menu" type="button" aria-expanded="false" aria-controls="plugin-mobile-panel">Menu</button>
+    </header>
+    <nav class="plugin-mobile-panel" id="plugin-mobile-panel" data-open="false" aria-label="Site navigation">
+      <a href="../writing/index.html">Drops</a>
+      <a href="../publishing/index.html">Publishing</a>
+      <a href="../artworks/index.html" aria-current="page">Artworks</a>
+      <a href="../workshops/index.html">Workshops</a>
+      <a href="../talks/index.html">Talks</a>
+      <a class="desktop-learning-only" href="../learning/index.html">Learning</a>
+      <a href="../about.html">About</a>
+    </nav>
+    <!-- /shell:header -->
 
     <main id="main" tabindex="-1">
 
@@ -140,35 +150,19 @@
         </div>
     </main>
 
-    <footer class="site-footer">
-        <p class="site-footer__mark">REINCANTAMENTO</p>
-
-        <div class="footer-cols">
-            <form class="newsletter" action="https://reincantamentox.substack.com/subscribe" method="get" target="_blank">
-                <label class="newsletter__label" for="nl-email">Subscribe to drops</label>
-                <div class="newsletter__field">
-                    <input id="nl-email" type="email" name="email" placeholder="your@email.com" autocomplete="email">
-                    <button type="submit" aria-label="Subscribe">&#8594;</button>
-                </div>
-            </form>
-
-            <nav class="footer-social" aria-label="Nodes">
-                <a href="mailto:reincantamento@proton.me">Email</a>
-                <a href="https://www.instagram.com/re.incantamento/" target="_blank" rel="noopener">Instagram</a>
-                <a href="https://t.me/+C1fjM6yVcdJmYzI0" target="_blank" rel="noopener">Telegram</a>
-                <a href="https://reincantamentox.substack.com/" target="_blank" rel="noopener">Newsletter</a>
-                <a href="https://www.are.na/reincantamento/channels/" target="_blank" rel="noopener">Are.na</a>
-            </nav>
-        </div>
-
-        <div class="footer-bottom">
-            <p>2026 REINCANTAMENTO &nbsp;&#183;&nbsp; Berlin / Turin / Venice</p>
-            <div class="footer-legal">
-                <a href="../index.html">Home</a>
-                <a href="../about.html">About</a>
-            </div>
-        </div>
+    <!-- shell:footer -->
+    <footer class="site-footer site-footer--redesign" aria-label="REINCANTAMENTO footer">
+      <nav class="footer-redesign__social" aria-label="Social media">
+        <a href="https://www.instagram.com/re.incantamento/" target="_blank" rel="noopener noreferrer">INSTAGRAM</a>
+        <span aria-hidden="true">-</span>
+        <a href="https://t.me/+C1fjM6yVcdJmYzI0" target="_blank" rel="noopener noreferrer">TELEGRAM</a>
+        <span aria-hidden="true">-</span>
+        <a href="https://www.are.na/reincantamento/channels/" target="_blank" rel="noopener noreferrer">ARE.NA</a>
+      </nav>
+      <img class="footer-redesign__eye" src="../assets/images/REINC-LOGO-2026.svg" alt="" aria-hidden="true">
+      <a class="footer-redesign__subscribe" href="https://reincantamentox.substack.com/subscribe" target="_blank" rel="noopener noreferrer">SUBSCRIBE TO DROPS</a>
     </footer>
+    <!-- /shell:footer -->
 
 
 

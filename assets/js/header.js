@@ -134,7 +134,6 @@
     }
   })();
 document.addEventListener('DOMContentLoaded', () => {
- if (document.body.classList.contains('home-video-test')) return; // homepage already binds its menu
  const menu=document.getElementById('plugin-menu');
  const panel=document.getElementById('plugin-mobile-panel');
  if(!menu||!panel)return;
@@ -153,46 +152,4 @@ document.addEventListener('DOMContentLoaded', () => {
      menu.setAttribute('aria-expanded','false'); panel.dataset.open='false'; menu.focus();
    }
  });
-});
-
-/* Shared responsive footer: replaces older generated footers without changing
-   article content, and adds the footer to the home/about pages. */
-document.addEventListener('DOMContentLoaded', () => {
-  const oldFooter = document.querySelector('footer.site-footer');
-  if (oldFooter?.classList.contains('site-footer--redesign')) return;
-  const nested = /\/(?:writing|publishing|artworks)\//.test(location.pathname);
-  const assetRoot = nested ? '../' : '';
-  const el = document.createElement('footer');
-  el.className = 'site-footer site-footer--redesign';
-  el.setAttribute('aria-label', 'REINCANTAMENTO footer');
-  el.innerHTML = `
-    <nav class="footer-redesign__social" aria-label="Social media">
-      <a href="https://www.instagram.com/re.incantamento/" target="_blank" rel="noopener noreferrer">INSTAGRAM</a>
-      <span aria-hidden="true">-</span>
-      <a href="https://t.me/+C1fjM6yVcdJmYzI0" target="_blank" rel="noopener noreferrer">TELEGRAM</a>
-      <span aria-hidden="true">-</span>
-      <a href="https://www.are.na/reincantamento/channels/" target="_blank" rel="noopener noreferrer">ARE.NA</a>
-    </nav>
-    <img class="footer-redesign__eye" src="${assetRoot}assets/images/REINC-LOGO-2026.svg" alt="" aria-hidden="true">
-    <a class="footer-redesign__subscribe" href="https://reincantamentox.substack.com/subscribe" target="_blank" rel="noopener noreferrer">SUBSCRIBE TO DROPS</a>
-  `;
-  if (oldFooter) oldFooter.replaceWith(el);
-  else {
-    // The homepage is a fixed-height, clipped screen. Insert the footer
-    // outside that screen, not beside a switcher nested inside it.
-    document.body.append(el);
-  }
-});
-
-/* Learning is visible in the compact desktop navigation, but mobile remains unchanged. */
-document.addEventListener('DOMContentLoaded', () => {
-  const panel = document.getElementById('plugin-mobile-panel');
-  if (!panel || Array.from(panel.children).some(node => node.textContent.trim().toLowerCase() === 'learning')) return;
-  const about = Array.from(panel.querySelectorAll('a')).find(node => node.textContent.trim().toLowerCase() === 'about');
-  const item = document.createElement('a');
-  item.className = 'desktop-learning-only';
-  item.textContent = 'Learning';
-  item.href = about ? about.getAttribute('href').replace(/about\.html$/, 'learning/index.html') : 'learning/index.html';
-  if (about) about.before(item);
-  else panel.append(item);
 });
