@@ -1805,4 +1805,6 @@
    colour, instead of cropped to a strip. */
 .slides { background: var(--media); }
 .card__media--slides img.is-fit,
-.slides img.is-fit { object-fit: contain; }
+.slides img.is-fit,
+.pub-figure img.is-fit { object-fit: contain; }
+.pub-figure:has(img.is-fit) { background: var(--media); }

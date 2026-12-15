@@ -1112,7 +1112,7 @@ def pub_figure(p, n, cls, shape):
     # nchant-figure set in sections.css, which steps down at 13 columns).
     if p.get('figure_classes'):
         cls = p['figure_classes'][n - 1] + ' ' + cls.split(' ', 1)[1]
-    return f'            <div class="blk-figure {cls} is-spaced">{img}</div>'
+    return f'            <div class="blk-figure pub-figure {cls} is-spaced">{img}</div>'
 
 
 for i, p in enumerate(pubs):

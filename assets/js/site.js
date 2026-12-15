@@ -431,7 +431,7 @@
    a third of itself to the crop. Checked again on resize, since the frame
    changes shape between desktop and mobile. */
 (() => {
-    const frames = document.querySelectorAll('.card__media--slides, .slides');
+    const frames = document.querySelectorAll('.card__media--slides, .slides, .pub-figure');
     if (!frames.length) return;
     const check = () => frames.forEach((frame) => {
         const fw = frame.clientWidth, fh = frame.clientHeight;
