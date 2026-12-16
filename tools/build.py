@@ -542,6 +542,9 @@ def talk_card(t):
     w = t.get('with') or []
     names = (", ".join(w[:-1]) + " and " + w[-1]) if len(w) > 1 else (w[0] if w else '')
     withp = f'<p class="card__meta">With {names}</p>' if names else ''
+    # Who took the photos in the frame, under the With line, when Ale names them.
+    if t.get('photos'):
+        withp += f'\n                            <p class="card__meta">Photos by {t["photos"]}</p>'
     desc = f'<p class="card__desc">{t["description"]}</p>' if t.get('description') else ''
     # A talk can carry a run of slides instead of a still: they sit stacked in
     # the media frame and site.js crossfades them. Without JS the first shows.
