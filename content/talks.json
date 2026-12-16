@@ -135,7 +135,9 @@
   ],
   "href": "",
   "description": "",
-  "slides": []
+  "slides": [
+   "assets/images/talks/alchemy-vienna-1.webp"
+  ]
  },
  {
   "kind": "Launch",
@@ -227,7 +229,9 @@
   ],
   "href": "../writing/drop-33-the-madness-of-vision.html",
   "description": "Built on the essay first published on Not (Nero Editions) in 2021: the optical metaphors and the baroque character of digitality, read against today&#8217;s AI aesthetics, from drone warfare to AI slop.",
-  "slides": []
+  "slides": [
+   "assets/images/talks/la-follia-del-vedere-1.webp"
+  ]
  },
  {
   "kind": "Launch",
@@ -274,7 +278,7 @@
  {
   "kind": "Talk",
   "title": "A Road to Nowhere",
-  "subtitle": "",
+  "subtitle": "Stories of Techno-Escapism",
   "year": 2025,
   "instances": [
    {
@@ -310,7 +314,10 @@
   ],
   "href": "../writing/drop-18-looking-for-fireflies-in.html",
   "description": "A brief journey through the ruins of modernity and a utopian effort to restore glimpses of hope and light. Speaking in what appear to be catastrophic times, Alessandro contextualised REINCANTAMENTO&#8217;s work, suggesting softly embracing the chaos and starting to imagine and manifest different realities.",
-  "slides": []
+  "slides": [
+   "assets/images/talks/re-enchanting-the-world-1.webp",
+   "assets/images/talks/re-enchanting-the-world-2.webp"
+  ]
  },
  {
   "kind": "Talk",
