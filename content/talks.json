@@ -76,6 +76,29 @@
   ]
  },
  {
+  "kind": "Talk",
+  "title": "Primitive Dissipation",
+  "subtitle": "On the Metabolic Theory of Value",
+  "year": 2026,
+  "instances": [
+   {
+    "date": "September 2026",
+    "host": "Critical Legal Conference, University of Westminster",
+    "city": "London",
+    "note": ""
+   }
+  ],
+  "with": [
+   "Alessandro Y. Longo",
+   "Marco Mattei"
+  ],
+  "href": "",
+  "description": "",
+  "slides": [
+   "assets/images/talks/primitive-dissipation-1.webp"
+  ]
+ },
+ {
   "kind": "Lecture",
   "title": "Alchimia",
   "subtitle": "Alchemy: Tale of a Forgotten Utopia",
@@ -255,7 +278,7 @@
     "date": "May 2025",
     "host": "Trust",
     "city": "Berlin",
-    "note": "Music by Kinked"
+    "note": "Music by Kinked, with Christopher Dake-Outhet"
    }
   ],
   "with": [
@@ -263,13 +286,13 @@
    "Edin Barbi Cinti",
    "Giorgio Craparo",
    "Marco Mattei",
-   "Elisa Carini",
-   "Christopher Dake-Outhet"
+   "Elisa Carini"
   ],
   "href": "../publishing/nchant-01.html",
   "description": "The launch of nCHANT&#8217;s inaugural issue, On Digital Gardens: symbolic spaces that embody the desire for a post-capitalist Internet.",
   "slides": [
    "assets/images/talks/nchant-01-launch-1.webp",
+   "assets/images/talks/nchant-01-launch-5.webp",
    "assets/images/talks/nchant-01-launch-2.webp",
    "assets/images/talks/nchant-01-launch-3.webp",
    "assets/images/talks/nchant-01-launch-4.webp"
@@ -294,7 +317,12 @@
   ],
   "href": "",
   "description": "",
-  "slides": []
+  "slides": [
+   "assets/images/talks/a-road-to-nowhere-1.webp",
+   "assets/images/talks/a-road-to-nowhere-2.webp",
+   "assets/images/talks/a-road-to-nowhere-3.webp",
+   "assets/images/talks/a-road-to-nowhere-4.webp"
+  ]
  },
  {
   "kind": "Talk",
